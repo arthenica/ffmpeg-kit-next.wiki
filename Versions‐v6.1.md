@@ -44,7 +44,7 @@ The following table shows the versions of the libraries included in `v6.1.x` rel
 | [rubberband](https://github.com/arthenica/rubberband) | v1.8.2 | v1.8.2 |
 | [sdl](https://github.com/arthenica/SDL) | v2.0.8 | v2.0.8 |
 | [shine](https://github.com/arthenica/shine) | v3.1.1 | v3.1.1 |
-| [snappy](https://github.com/arthenica/snappy) | v1.1.9 | v1.1.9 |
+| [snappy](https://github.com/arthenica/snappy) | 1.1.9 | 1.1.9 |
 | [soxr](https://github.com/arthenica/soxr) | v0.1.3 | v0.1.3 |
 | [speex](https://github.com/arthenica/speex) | v1.2.1 | v1.2.1 |
 | [srt](https://github.com/arthenica/srt) | v1.5.2 | v1.5.2 |
