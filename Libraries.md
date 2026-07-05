@@ -24,7 +24,7 @@ Notes:
 <td align="center">static (.a)</td>
 </tr>
 <tr>
-<td align="center">Apple<br>(iOS, macOS, tvOS)</td>
+<td align="center">Apple<br>(iOS, macOS, iPadOS, tvOS)</td>
 <td align="center">shared (.dylib)</td>
 <td align="center">shared (.dylib)</td>
 <td align="center">static (.a)</td>
@@ -65,7 +65,7 @@ The following table shows how these libraries are linked.
 <td align="center">-</td>
 </tr>
 <tr>
-<td align="center">Apple<br>(iOS, macOS, tvOS)</td>
+<td align="center">Apple<br>(iOS, macOS, iPadOS, tvOS)</td>
 <td align="center">Dynamically linked to FFmpeg</td>
 <td align="center">Dynamically linked to External Libraries</td>
 <td align="center">Statically linked to Supplementary Libraries</td>
@@ -111,7 +111,7 @@ On `Linux`, some libraries are statically linked into `FFmpeg`, while others are
 <td align="center">-</td>
 </tr>
 <tr>
-<td align="center">Apple<br>(iOS, macOS, tvOS)</td>
+<td align="center">Apple<br>(iOS, macOS, iPadOS, tvOS)</td>
 <td align="center">x</td>
 <td align="center">x</td>
 <td align="center">-</td>
