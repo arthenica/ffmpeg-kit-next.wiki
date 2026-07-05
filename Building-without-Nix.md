@@ -10,7 +10,7 @@ export ANDROID_NDK_ROOT=<Android NDK Path>
 ./scripts/start-android.sh
 ```
 
-### iOS
+### iOS / iPadOS
 
 Install `Xcode` (with its command-line tools), then run:
 
