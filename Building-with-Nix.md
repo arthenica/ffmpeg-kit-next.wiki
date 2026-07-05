@@ -13,7 +13,7 @@ Every wrapper requires a Nix profile, passed with `-p`/`--profile`. Run `--list-
 ./nix-android.sh -p android-r27d
 ```
 
-### iOS
+### iOS / iPadOS
 
 ```
 ./nix-ios.sh -p xcode26
