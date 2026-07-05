@@ -5,6 +5,7 @@
   -  [[Project Layout|Project-Layout]]
   -  [[Building]]
      -  [[Libraries]]
+     -  [[Logs]]
   -  Using
      -  [[FFmpegKit Protocols|FFmpegKit-Protocols]]
   -  [[License|License]]
