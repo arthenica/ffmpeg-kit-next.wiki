@@ -40,7 +40,7 @@ The project root includes nine directories, five top-level build scripts (`nix-a
     - NDK build files under the `jni` folder
     - A `README.md` file
 
-- The `apple` directory includes the files necessary to build the `FFmpegKitNext` Objective-C library for iOS, macOS and tvOS. They are:
+- The `apple` directory includes the files necessary to build the `FFmpegKitNext` Objective-C library for iOS, macOS, iPadOS and tvOS. They are:
     - Configuration files required by `Autotools`
     - A documentation configuration for `doxygen`
     - The library source code inside the `src` folder
@@ -75,8 +75,8 @@ The project root includes nine directories, five top-level build scripts (`nix-a
 
 - After compilation, all compiled objects (libraries, frameworks, xcframeworks, Android archives, etc.) are created as bundles under the `prebuilt` directory.
     - The `Android` archive (`.aar`) in local `Maven` format is located under the `bundle-android-aar-${API}-maven` folder
-    - The `iOS` `frameworks` are located under the `bundle-apple-framework-ios-${IOS_MIN_VERSION}` folder
-    - The `iOS` `xcframework` is located under the `bundle-apple-xcframework-ios-${IOS_MIN_VERSION}` folder
+    - The `iOS`/`iPadOS` `frameworks` are located under the `bundle-apple-framework-ios-${IOS_MIN_VERSION}` folder
+    - The `iOS`/`iPadOS` `xcframework` is located under the `bundle-apple-xcframework-ios-${IOS_MIN_VERSION}` folder
     - The `macOS` `frameworks` are located under the `bundle-apple-framework-macos-${MACOS_MIN_VERSION}` folder
     - The `macOS` `xcframework` is located under the `bundle-apple-xcframework-macos-${MACOS_MIN_VERSION}` folder
     - The `tvOS` `frameworks` are located under the `bundle-apple-framework-tvos-${TVOS_MIN_VERSION}` folder
