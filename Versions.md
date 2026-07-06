@@ -64,7 +64,7 @@ For previous releases, see:
 | [twolame](https://github.com/arthenica/twolame) | v0.4.0 | v0.4.0 |
 | [vo-amrwbenc](https://github.com/arthenica/vo-amrwbenc) | v0.1.3 | v0.1.3 |
 | [vvenc](https://github.com/arthenica/vvenc) | v1.14.0 | v1.14.0 |
-| [x264](https://github.com/arthenica/x264) | v20210412 | v20210412 |
+| [x264](https://github.com/arthenica/x264) | v20210412 | v20250608 |
 | [x265](https://github.com/arthenica/x265) | v4.2 | v4.2 |
 | [xvidcore](https://github.com/arthenica/xvidcore) | v1.3.7 | v1.3.7 |
 | [zimg](https://github.com/arthenica/zimg) | v3.0.6 | v3.0.6 |
