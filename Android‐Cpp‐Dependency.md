@@ -1,5 +1,7 @@
-As explained in the [Official Android C++ Library Support Guide](https://developer.android.com/ndk/guides/cpp-support#libc), `libc++` is not a system library and must be included in your apk if you use it.
+As explained in the [Official Android C++ Library Support Guide](https://developer.android.com/ndk/guides/cpp-support#libc), `libc++` is not a system library. Therefore, applications that use it must package it in their APK.
 
-`FFmpegKit` supports twelve external libraries which depend on `libc++`. These libraries are `chromaprint`, `libilbc`, `libjxl`, `libsvtav1`, `openh264`, `rubberband`, `snappy`, `srt`, `tesseract`, `vvenc`, `x265` and `zimg`.
+`FFmpegKit` supports twelve external libraries that depend on `libc++`:
 
-If at least one of these twelve libraries is enabled while building `FFmpegKit`, then `libc++_shared.so` library is added into the `ffmpeg-kit-next.aar` archive created.
+`chromaprint`, `libilbc`, `libjxl`, `libsvtav1`, `openh264`, `rubberband`, `snappy`, `srt`, `tesseract`, `vvenc`, `x265`, and `zimg`.
+
+When at least one of these libraries is enabled during the `FFmpegKit` build, `libc++_shared.so` is automatically included in the generated `ffmpeg-kit-next.aar` archive.
