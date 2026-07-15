@@ -4,7 +4,7 @@
 
 `FFmpegKitNext` build scripts always configure `FFmpeg` with the `--enable-version3` option and never enable non-free libraries. Therefore, `FFmpeg` libraries built by `FFmpegKitNext` are licensed under the `LGPL v3.0` by default. They become subject to the `GPL v3.0` only when the `--enable-gpl` option is enabled.
 
-Refer to the [Licenses](https://github.com/arthenica/ffmpeg-kit-next/wiki/Licenses) page for the licenses of all bundled libraries.
+See [[Licenses and Notices|Licenses-and-Notices]] for full license texts and notices for bundled libraries. For a concise overview, see [[License Summary|License-Summary]].
 
-The [Trademark](https://github.com/arthenica/ffmpeg-kit-next/wiki/Trademark) page lists the trademarks used throughout the `FFmpegKitNext` documentation.
+The [[Trademark]] page lists trademarks referenced throughout the `FFmpegKitNext` documentation.
 
