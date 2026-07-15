@@ -1,4 +1,4 @@
-This page lists licenss and primary/root copyright notices for the external packages that can be built by `FFmpegKitNext` build scripts. Some packages include additional file-level or bundled third-party notices; the license and notice files in each source package are authoritative.
+This page lists licenses and primary/root copyright notices for the external packages that can be built by `FFmpegKitNext` build scripts. Some packages include additional file-level or bundled third-party notices; the license and notice files in each source package are authoritative.
 
 ## FFmpegKitNext
 
