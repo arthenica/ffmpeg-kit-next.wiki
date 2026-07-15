@@ -1,4 +1,4 @@
-You can see the minimum API Level supported by each `FFmpegKit` release below.
+You can see the minimum Android API Level supported by each `FFmpegKit` release below.
 
 |  FFmpegKit Release | Minimum API Level | Target API Level |
 | :----: | :----: | :----: |
