@@ -1,0 +1,8 @@
+You can see the minimum API Level supported by each `FFmpegKit` release below.
+
+|  FFmpegKit Release | Minimum API Level | Target API Level |
+| :----: | :----: | :----: |
+| [8.1.0](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v8.1.0) | 24 | 34 |
+| [7.1.0](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v7.1.0) | 24 | 34 |
+| [6.1.1](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v6.1.1) | 24 | 34 |
+| [6.1.0](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v6.1.0) | 24 | 34 |
