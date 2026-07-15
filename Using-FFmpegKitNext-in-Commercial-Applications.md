@@ -10,7 +10,7 @@ This page is a practical licensing overview, not legal advice. Have your legal c
 - Apple platforms: shared `frameworks` or `xcframeworks`
 - Linux: shared native libraries (`.so`)
 
-This is the recommended mode for proprietary commercial applications. Do not pass `--enable-gpl`, and enable only libraries whose licenses are acceptable for your application.
+This is the recommended mode for proprietary commercial applications. Do not pass `--enable-gpl` and enable only libraries whose licenses are acceptable for your application.
 
 At a minimum, plan to:
 
