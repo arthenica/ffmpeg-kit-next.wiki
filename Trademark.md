@@ -1,6 +1,6 @@
 Trademarks used in the `FFmpegKitNext`<sup>1</sup> documentation:
 
-- `Apple`, `macOS`, `iPadOS` and `tvOS` are registered trademarks of Apple Inc
+- `Apple`, `macOS`, `iPadOS`, `tvOS` and `visionOS` are registered trademarks of Apple Inc
 - `Android` is a trademark of Google LLC
 - `FFmpeg` is a trademark of [Fabrice Bellard](http://www.bellard.org/), the originator of the FFmpeg project
 - `iOS` is a trademark of Cisco
