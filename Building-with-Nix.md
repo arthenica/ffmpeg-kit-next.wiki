@@ -37,6 +37,12 @@ Every wrapper requires a Nix profile, passed with `-p`/`--profile`. Run `--list-
 ./nix-tvos.sh -p xcode26
 ```
 
+### visionOS
+
+```
+./nix-visionos.sh -p xcode26
+```
+
 All wrappers support additional options to enable/disable specific external libraries and/or architectures. Run any wrapper with `--help` to see the full list of options for that platform, for example:
 
 ```
