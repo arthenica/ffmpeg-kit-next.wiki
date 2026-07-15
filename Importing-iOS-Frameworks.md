@@ -1,4 +1,4 @@
-`FFmpegKitNext` artifacts are produced locally. Build the iOS package by following [Building iOS and iPadOS](Building-iOS), then add the generated local package, `xcframeworks`, or `framework` bundles to your Xcode project.
+`FFmpegKitNext` artifacts are produced locally. Build the iOS package by following [Building iOS and iPadOS](Building-iOS), then add the generated local package, `xcframeworks` or `framework` bundles to your Xcode project.
 
 ## Swift Package Manager
 
@@ -25,7 +25,7 @@ For Objective-C sources, include the framework header:
 #include <ffmpegkit/FFmpegKit.h>
 ```
 
-Regenerate the package after changing enabled libraries, architectures, build type, or deployment target. The
+Regenerate the package after changing enabled libraries, architectures, build type or deployment target. The
 `Package.swift` references the local `xcframeworks` by relative path, so keep the generated folder together with the
 framework bundles it was created for.
 
@@ -92,6 +92,6 @@ Some external library combinations may add more link requirements. For example, 
 
 ## Notes
 
-- iPadOS apps use the iOS output.
-- Do not mix frameworks from different builds, deployment targets, or enabled-library sets.
-- Rebuild and re-import the artifacts after changing build options.
+- iPadOS apps use the iOS output
+- Do not mix frameworks from different builds, deployment targets or enabled-library sets
+- Rebuild and re-import the artifacts after changing build options
