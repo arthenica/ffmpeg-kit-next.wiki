@@ -1,83 +1,219 @@
-The size of an `FFmpegKitNext` binary is mainly controlled by four things:
+`FFmpegKitNext` does not provide a dedicated Unity package or C# wrapper. Use the native Android and Apple libraries from a local `FFmpegKitNext` build, then call them from Unity through platform interop.
 
-1. Architectures or slices built into the artifact
-2. Optional external libraries enabled
-3. `FFmpeg` components enabled
-4. Debug, speed and packaging options
+The examples below show the minimal synchronous path. For long-running commands, avoid blocking Unity's main thread; use the async FFmpegKit APIs through a platform bridge or call the synchronous wrapper from a worker thread.
 
-`FFmpegKitNext` already builds for size by default: optional external libraries are disabled unless requested, `FFmpeg` programs and documentation are disabled, `--enable-small` is used, and release builds strip debug information.
+### 1. Android
 
-The examples below use Nix wrappers. If you manage the host SDK/toolchain yourself, pass the same build options to the matching `scripts/start-<target>.sh` script.
+Build the Android AAR locally first. Nix is the recommended build entry point:
 
-### Build fewer architectures
-
-Only build the ABIs or slices your application actually ships.
-
-For example, an Android app that only ships `arm64-v8a` can disable the other Android ABIs:
-
-```
-./nix-android.sh -p android-r27d \
-  --disable-arm-v7a \
-  --disable-arm-v7a-neon \
-  --disable-x86 \
-  --disable-x86-64
+```sh
+./nix-android.sh -p android-r27d
 ```
 
-For Apple platforms, use the matching platform script and disable simulator, Mac Catalyst or extra CPU slices you do not need. Run `--help` on the script you use to see the exact architecture names.
+Calling the direct Android script is also supported when you provide the required Android SDK, NDK, CMake, Java/Kotlin and host tools yourself:
 
-### Enable fewer external libraries
-
-Do not use `--full` unless you really need most external libraries. Start from the default build and add only the libraries required by your commands.
-
-```
-./nix-android.sh -p android-r27d --enable-libwebp
+```sh
+./scripts/start-android.sh
 ```
 
-If you start from `--full`, remove unused libraries with `--disable-lib-LIBRARY`.
+Add any FFmpeg features you need at build time, for example:
 
-```
-./nix-android.sh -p android-r27d --full --disable-lib-tesseract --disable-lib-libjxl
-```
-
-Use the same rule for GPL libraries: enable `--enable-gpl` and GPL libraries only when your application needs them.
-
-### Keep size-oriented defaults
-
-Avoid these options when size is the priority:
-
-- `--speed`: optimizes for speed instead of size.
-- `--debug`: keeps debug information and disables stripping.
-- `--no-link-time-optimization`: disables LTO on platforms that support it.
-- `--prefab`: adds Android Prefab metadata to the AAR for native/CMake consumers.
-
-If you do not use `ffkitmem:`, `ffkitstream:` or Android SAF protocol support, you can also pass `--no-ffmpeg-kit-protocols` for a smaller native build.
-
-### Disable unused FFmpeg components
-
-For the smallest binaries, reduce the `FFmpeg` component set itself. Edit the platform `ffmpeg.sh` script you build with:
-
-- Android: `scripts/android/ffmpeg.sh`
-- Apple platforms: `scripts/apple/ffmpeg.sh`
-- Linux: `scripts/linux/ffmpeg.sh`
-
-Add `FFmpeg` configure flags near the existing configure command, before `${CONFIGURE_POSTFIX}`. A common pattern is to disable everything and enable only the codecs, formats, protocols and filters your commands require.
-
-For example, a build that reads image files and creates an MPEG-4 video can start with:
-
-```
-  --disable-everything \
-  --enable-protocol=file \
-  --enable-demuxer=image2 \
-  --enable-decoder=bmp,jpeg2000,jpegls,mjpeg,mjpegb,smvjpeg \
-  --enable-muxer=mp4 \
-  --enable-encoder=mpeg4 \
-  --enable-filter=scale,format,null \
+```sh
+./nix-android.sh -p android-r27d --enable-freetype --enable-harfbuzz --enable-fontconfig
+./scripts/start-android.sh --enable-freetype --enable-harfbuzz --enable-fontconfig
 ```
 
-Treat this as a starting point. Test every command your app runs and add back the missing parser, demuxer, muxer, encoder, decoder, filter, protocol or bitstream filter reported by `FFmpeg`.
+The build creates a local Maven repository under:
 
-### Flutter and React Native
+```text
+prebuilt/bundle-android-aar-24-maven/
+```
 
-Flutter and React Native packages use the native artifacts you build locally. To reduce their size, rebuild the native Android, iOS or macOS artifacts with the smaller configuration, then run the plugin's `copy_local_binaries.sh` again.
+The AAR is published inside that local repository as:
 
-For final Android app size, also restrict packaged ABIs in the consuming app if you do not ship every ABI contained in the local AAR.
+```text
+com.arthenica:ffmpeg-kit-next:<version>
+```
+
+`FFmpegKitNext` for Android supports API Level 24 or later. Set the Unity Android minimum API level to 24 or higher, unless you intentionally built with a higher `--api-level`.
+
+#### 1.1 Integrate the AAR
+
+Prefer Gradle/Maven integration because it resolves `smart-exception-java`, the runtime dependency declared by the local POM.
+
+Enable a custom Gradle template in Unity, then add the local Maven repository and dependency to the Gradle file that resolves app dependencies. Depending on the Unity version, this may be `mainTemplate.gradle`, `launcherTemplate.gradle`, `baseProjectTemplate.gradle` or a settings-level repository template.
+
+```groovy
+repositories {
+    maven { url "<ffmpeg-kit-next>/prebuilt/bundle-android-aar-24-maven" }
+    mavenCentral()
+}
+
+dependencies {
+    implementation "com.arthenica:ffmpeg-kit-next:<version>"
+}
+```
+
+If you copy the generated `ffmpeg-kit-next-<version>.aar` directly into `Assets/Plugins/Android`, make sure `smart-exception-java:0.2.1` and its transitive dependencies are also available to the Unity Android build. Copying only the AAR can fail at runtime with missing `smart-exception` classes.
+
+#### 1.2 Call FFmpegKit from C#
+
+Disable `SIGXCPU` handling before the first execution. This is required by Mono-based runtimes such as Unity.
+
+```csharp
+using UnityEngine;
+
+public static class FFmpegKitAndroid
+{
+#if UNITY_ANDROID && !UNITY_EDITOR
+    public static void IgnoreSigxcpu()
+    {
+        using (var configClass = new AndroidJavaClass("com.arthenica.ffmpegkit.FFmpegKitConfig"))
+        using (var signalClass = new AndroidJavaClass("com.arthenica.ffmpegkit.Signal"))
+        {
+            AndroidJavaObject sigxcpu = signalClass.GetStatic<AndroidJavaObject>("SIGXCPU");
+            configClass.CallStatic("ignoreSignal", sigxcpu);
+        }
+    }
+
+    public static int Execute(string command)
+    {
+        using (var ffmpegKit = new AndroidJavaClass("com.arthenica.ffmpegkit.FFmpegKit"))
+        using (AndroidJavaObject session = ffmpegKit.CallStatic<AndroidJavaObject>("execute", command))
+        using (AndroidJavaObject returnCode = session.Call<AndroidJavaObject>("getReturnCode"))
+        {
+            return returnCode == null ? -1 : returnCode.Call<int>("getValue");
+        }
+    }
+#endif
+}
+```
+
+Example usage:
+
+```csharp
+#if UNITY_ANDROID && !UNITY_EDITOR
+FFmpegKitAndroid.IgnoreSigxcpu();
+int rc = FFmpegKitAndroid.Execute("-version");
+Debug.Log("FFmpegKit return code: " + rc);
+#endif
+```
+
+For generated commands or paths that may contain spaces, prefer FFmpegKit's argument-array APIs through `executeWithArguments` instead of building one large command string.
+
+### 2. iOS, iPadOS, tvOS and visionOS
+
+Build Apple artifacts locally first. Nix is the recommended entry point:
+
+```sh
+./nix-ios.sh -p xcode26 -x
+./nix-tvos.sh -p xcode26 -x
+./nix-visionos.sh -p xcode26 -x
+```
+
+Calling the direct scripts is also supported when you provide Xcode, command line tools and the required host build tools yourself:
+
+```sh
+./scripts/start-ios.sh -x
+./scripts/start-tvos.sh -x
+./scripts/start-visionos.sh -x
+```
+
+Add any FFmpeg features you need at build time:
+
+```sh
+./nix-ios.sh -p xcode26 -x --enable-freetype --enable-harfbuzz --enable-fontconfig
+./scripts/start-ios.sh -x --enable-freetype --enable-harfbuzz --enable-fontconfig
+```
+
+Unity's iOS build target covers both iPhone and iPad devices. There is no separate FFmpegKitNext build script for iPadOS; use the iOS artifacts for iPadOS.
+
+The generated Apple outputs are under `prebuilt`, for example:
+
+```text
+prebuilt/bundle-apple-xcframework-ios-12.1/
+prebuilt/bundle-apple-xcframework-tvos-11.0/
+prebuilt/bundle-apple-xcframework-visionos-1.0/
+```
+
+Import `ffmpegkit.xcframework` and every generated FFmpeg xcframework it depends on, such as `libavcodec.xcframework`, `libavformat.xcframework`, `libavutil.xcframework`, `libavfilter.xcframework`, `libavdevice.xcframework`, `libswresample.xcframework` and `libswscale.xcframework`. Link every generated external-library framework as well when your build enables optional libraries.
+
+Set Unity's Apple deployment targets to at least:
+
+- iOS and iPadOS: `12.1`
+- tvOS: `11.0`
+- visionOS: `1.0`
+
+#### 2.1 Add a native Unity bridge
+
+Unity C# cannot call Objective-C methods directly. Add a small Objective-C++ bridge file, for example `Assets/Plugins/iOS/FFmpegKitUnityBridge.mm`, and expose C-callable functions. For tvOS or visionOS builds, place the bridge file and plugin import settings where Unity includes native source files for that target.
+
+```objectivec
+#import <ffmpegkit/FFmpegKit.h>
+#import <ffmpegkit/FFmpegKitConfig.h>
+#import <ffmpegkit/ReturnCode.h>
+
+extern "C" {
+
+void FFmpegKitUnityIgnoreSIGXCPU(void) {
+    [FFmpegKitConfig ignoreSignal:SignalXcpu];
+}
+
+int FFmpegKitUnityExecute(const char *command) {
+    @autoreleasepool {
+        NSString *commandString = command == NULL ? @"" : [NSString stringWithUTF8String:command];
+        FFmpegSession *session = [FFmpegKit execute:commandString];
+        ReturnCode *returnCode = [session getReturnCode];
+
+        return returnCode == nil ? -1 : [returnCode getValue];
+    }
+}
+
+}
+```
+
+Call that bridge from C#:
+
+```csharp
+using System.Runtime.InteropServices;
+using UnityEngine;
+
+public static class FFmpegKitApple
+{
+#if (UNITY_IOS || UNITY_TVOS) && !UNITY_EDITOR
+    [DllImport("__Internal")]
+    private static extern void FFmpegKitUnityIgnoreSIGXCPU();
+
+    [DllImport("__Internal")]
+    private static extern int FFmpegKitUnityExecute(string command);
+
+    public static void IgnoreSigxcpu()
+    {
+        FFmpegKitUnityIgnoreSIGXCPU();
+    }
+
+    public static int Execute(string command)
+    {
+        return FFmpegKitUnityExecute(command);
+    }
+#endif
+}
+```
+
+Example usage:
+
+```csharp
+#if (UNITY_IOS || UNITY_TVOS) && !UNITY_EDITOR
+FFmpegKitApple.IgnoreSigxcpu();
+int rc = FFmpegKitApple.Execute("-version");
+Debug.Log("FFmpegKit return code: " + rc);
+#endif
+```
+
+For asynchronous execution, expose a separate native bridge around `executeAsync` and send completion/log/statistics events back to Unity, for example with `UnitySendMessage`.
+
+### 3. Notes
+
+- `FFmpegKit.execute()` parses command strings by spaces and quote characters. For paths or filter values generated at runtime, prefer argument arrays
+- If Android packaging reports duplicate `libc++_shared.so` files, resolve it in the Unity Gradle template with Android Gradle Plugin packaging options
+- Check `build.log` in the `FFmpegKitNext` project root when a local native build fails
