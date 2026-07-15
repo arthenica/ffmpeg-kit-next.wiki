@@ -10,7 +10,7 @@ releases.
 
 | FFmpegKitNext release | FFmpeg release | Source page |
 | :--- | :--- | :--- |
-| `v8.1.0` | `8.1.2` | [Source v8.1.0](Source-v8.1.0) |
-| `v7.1.0` | `7.1.5` | [Source v7.1.0](Source-v7.1.0) |
-| `v6.1.1` | `6.1.6` | [Source v6.1.1](Source-v6.1.1) |
-| `v6.1.0` | `6.1.2` | [Source v6.1.0](Source-v6.1.0) |
+| `v8.1.0` | `8.1.2` | [Source v8.1.0](Source‐v8.1.0) |
+| `v7.1.0` | `7.1.5` | [Source v7.1.0](Source‐v7.1.0) |
+| `v6.1.1` | `6.1.6` | [Source v6.1.1](Source‐v6.1.1) |
+| `v6.1.0` | `6.1.2` | [Source v6.1.0](Source‐v6.1.0) |
