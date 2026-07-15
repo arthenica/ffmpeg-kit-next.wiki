@@ -1,4 +1,4 @@
-`FFmpegKitNext` artifacts are produced locally. Build the macOS package by following [Building macOS](Building-macOS), then add the generated local package, `xcframeworks`, or `framework` bundles to your Xcode project.
+`FFmpegKitNext` artifacts are produced locally. Build the macOS package by following [Building macOS](Building-macOS), then add the generated local package, `xcframeworks` or `framework` bundles to your Xcode project.
 
 ## Swift Package Manager
 
@@ -25,7 +25,7 @@ For Objective-C sources, include the framework header:
 #include <ffmpegkit/FFmpegKit.h>
 ```
 
-Regenerate the package after changing enabled libraries, architectures, build type, or deployment target. The
+Regenerate the package after changing enabled libraries, architectures, build type or deployment target. The
 `Package.swift` references the local `xcframeworks` by relative path, so keep the generated folder together with the
 framework bundles it was created for.
 
@@ -47,7 +47,7 @@ libswresample.xcframework
 libswscale.xcframework
 ```
 
-In `General` -> `Frameworks, Libraries, and Embedded Content`, set the generated `xcframeworks` to `Embed & Sign` for
+In `General` -> `Frameworks, Libraries and Embedded Content`, set the generated `xcframeworks` to `Embed & Sign` for
 the final app target. If they are not copied into the Xcode project, make sure `Framework Search Paths` points to the
 generated output folder.
 
@@ -88,6 +88,6 @@ Some external library combinations may add more link requirements. For example, 
 
 ## Notes
 
-- Mac Catalyst apps use the iOS output, not the macOS output.
-- Do not mix frameworks from different builds, deployment targets, or enabled-library sets.
-- Rebuild and re-import the artifacts after changing build options.
+- Mac Catalyst apps use the iOS output, not the macOS output
+- Do not mix frameworks from different builds, deployment targets or enabled-library sets
+- Rebuild and re-import the artifacts after changing build options
