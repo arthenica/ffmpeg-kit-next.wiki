@@ -1,0 +1,16 @@
+The source code of `FFmpegKitNext`, `FFmpeg`, and the external source packages used by `FFmpegKitNext` build scripts is available from this page.
+
+Each frozen `FFmpegKitNext` release has its own source page. Use those pages when you need the exact source inputs for a
+released version.
+
+The `main` branch includes the latest frozen source release. Therefore, there is no separate page for it.
+
+Development branches are omitted because they are continuously being worked on and do not represent frozen source
+releases.
+
+| FFmpegKitNext release | FFmpeg release | Source page |
+| :--- | :--- | :--- |
+| `v8.1.0` | `8.1.2` | [Source v8.1.0](Source-v8.1.0) |
+| `v7.1.0` | `7.1.5` | [Source v7.1.0](Source-v7.1.0) |
+| `v6.1.1` | `6.1.6` | [Source v6.1.1](Source-v6.1.1) |
+| `v6.1.0` | `6.1.2` | [Source v6.1.0](Source-v6.1.0) |
