@@ -6,11 +6,11 @@ Build scripts try to enable available CPU optimizations. The table below records
 | `ffmpeg` | all except `x86`: Yes; `x86`: No<sup>1</sup> | all except `x86-64`, `x86-64-mac-catalyst`: Yes; `x86-64`, `x86-64-mac-catalyst`: No | `arm64`: Yes; `x86-64`: No | `arm64`, `arm64-simulator`: Yes; `x86-64`: No | all: Yes | `x86-64`: Yes |
 | `gmp` | all: No | all: No | all: No | all: No | all: No | `linux-gmp`: Dep |
 | `gnutls` | all except `x86`: Yes; `x86`: No | all: Yes | all: Yes | all: Yes | all: Yes | `linux-gnutls`: Dep |
-| `jpeg` / `libjpeg-turbo` | all: Yes | arm slices: Yes; `i386`, `x86-64`, `x86-64-mac-catalyst`: No; `arm64e`: Yes<sup>2</sup> | all: Yes | all: Yes | all: Yes | Not built |
 | `kvazaar` | Not specified | all except `x86-64`, `x86-64-mac-catalyst`: Yes; `x86-64`, `x86-64-mac-catalyst`: No | `arm64`: Yes; `x86-64`: No | `arm64`, `arm64-simulator`: Yes; `x86-64`: No | all: Yes | Not specified |
 | `libaom` | `arm-v7a`: Partial; others: Yes | arm slices: Yes; `i386`: Partial; `x86-64`, `x86-64-mac-catalyst`: No<sup>3</sup> | `arm64`: Yes; `x86-64`: No | `arm64`, `arm64-simulator`: Yes; `x86-64`: No | all: Yes | `x86-64`: Yes |
 | `libass` | `arm-v7a`, `arm-v7a-neon`, `arm64-v8a`, `x86`: No; `x86-64`: Yes<sup>4</sup> | arm slices: No; `x86-64`, `x86-64-mac-catalyst`: No; `i386`: Yes | all: No | all: No | all: No | `linux-libass`: Dep |
 | `libjxl` | all: Partial<sup>5</sup> | all: Partial<sup>5</sup> | all: Partial<sup>5</sup> | all: Partial<sup>5</sup> | all: Partial<sup>5</sup> | `x86-64`: Partial<sup>5</sup> |
+| `libjpeg-turbo` | all: Yes | arm slices: Yes; `i386`, `x86-64`, `x86-64-mac-catalyst`: No; `arm64e`: Yes<sup>2</sup> | all: Yes | all: Yes | all: Yes | Not built |
 | `libpng` | `arm-v7a`: Partial<sup>6</sup>; others: Yes | all: Yes | all: Yes | all: Yes | all: Yes | `linux-zlib`/system png deps: Dep |
 | `libtheora` | all: Yes | Not specified | Not specified | Not specified | Not specified | `linux-libtheora`: Dep |
 | `libvpx` | `arm-v7a`: Partial<sup>7</sup>; others: Yes | `armv7`, `armv7s`, `i386`: Yes; arm64-family: Partial<sup>8</sup>; x86-64-family: Partial | `arm64`: Partial<sup>8</sup>; `x86-64`: Partial | `arm64`, `arm64-simulator`: Partial<sup>8</sup>; `x86-64`: Partial | all: Partial<sup>8</sup> | `linux-libvpx`: Dep |
