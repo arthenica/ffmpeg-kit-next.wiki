@@ -6,5 +6,5 @@
 
 See [[Licenses and Notices|Licenses-and-Notices]] for full license texts and notices for bundled libraries. For a concise overview, see [[License Summary|License-Summary]].
 
-The [[Trademark]] page lists trademarks referenced throughout the `FFmpegKitNext` documentation.
+The [[Trademarks]] page lists trademarks referenced throughout the `FFmpegKitNext` documentation.
 
