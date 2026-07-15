@@ -114,7 +114,7 @@
   ./scripts/start-ios.sh --enable-gnutls --reconf-gnutls --rebuild-gnutls
   ```
 
-  On Apple Homebrew installations, replace `/usr/local/opt/gettext` with `/opt/homebrew/opt/gettext`. On Linux, use the gettext and `autopoint` paths installed by your distribution.
+  On Apple Silicon Homebrew installations, replace `/usr/local/opt/gettext` with `/opt/homebrew/opt/gettext`. On Linux, use the gettext and `autopoint` paths installed by your distribution.
 
 ### Library-specific issues
 
