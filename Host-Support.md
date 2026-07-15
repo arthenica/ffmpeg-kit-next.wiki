@@ -49,12 +49,12 @@ The direct scripts remain supported. They are useful when the host already has a
 | FFmpegKitNext library / output | Direct script | Supported non-Nix host |
 | :---- | :---- | :---- |
 | Android | `./scripts/start-android.sh` | Linux, macOS |
-| Android | `./scripts/start-android.sh` | Windows: no<sup>1</sup> |
+| Android | `./scripts/start-android.sh` | Windows: no <sup>1</sup> |
 | iOS / iPadOS | `./scripts/start-ios.sh` | macOS |
 | macOS | `./scripts/start-macos.sh` | macOS |
 | tvOS | `./scripts/start-tvos.sh` | macOS |
 | visionOS | `./scripts/start-visionos.sh` | macOS |
-| Apple umbrella xcframework | `./scripts/start-apple.sh` | macOS<sup>2</sup> |
+| Apple umbrella xcframework | `./scripts/start-apple.sh` | macOS <sup>2</sup> |
 | Linux | `./scripts/start-linux.sh` | Linux |
 
 Other direct-script host combinations should be treated as unsupported.
