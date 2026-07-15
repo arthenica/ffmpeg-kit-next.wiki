@@ -74,5 +74,5 @@
   -  [[License|License]]
      -  [[Summary|License-Summary]]
      -  [[Licenses and Notices|Licenses-and-Notices]]
-     -  [[Trademark]]
+     -  [[Trademarks]]
      -  [[Using FFmpegKit in Commercial Applications|Using-FFmpegKitNext-in-Commercial-Applications]]
