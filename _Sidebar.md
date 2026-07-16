@@ -19,7 +19,7 @@
         - [[ProGuard|ProGuard-Configuration]]
         - [[Smart Exception Dependency|Smart-Exception-Dependency]]
      -  [[Flutter|Using-FFmpegKitNext-on-Flutter]]
-     -  [[iOS|Using-FFmpegKitNext-on-iOS]]
+     -  [[iOS / iPadOS|Using-FFmpegKitNext-on-iOS]]
         - [[Frameworks|Importing-iOS-Frameworks]]
         - [[Xcode Compatibility|Xcode-Compatibility]]
         - [[Multiple FFmpeg Implementations|Using-Multiple-FFmpeg-Implementations-In-The-Same-Application-on-Apple-Platforms]]
