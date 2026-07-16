@@ -39,6 +39,27 @@
 
 ### Host tool errors
 
+- If a build wrapper cannot find GNU sed, it fails before the build starts:
+
+  ```
+  ./scripts/start-android.sh --enable-openssl
+  ERROR: GNU sed is required. Provide GNU sed via SED= or build inside the project's Nix shell, which includes it
+  ```
+
+  The Nix wrappers include GNU sed:
+
+  ```
+  ./nix-android.sh -p android-r27d --enable-openssl
+  ```
+
+  With host tools, install GNU sed and assign its path to the `SED` environment variable before running the platform script:
+
+  ```
+  export SED=/path/to/gsed
+  "$SED" --version
+  ./scripts/start-android.sh --enable-openssl
+  ```
+
 - If `gnutls` or another Autotools-based source fails with a missing generated file, such as:
 
   ```
