@@ -27,7 +27,7 @@ Direct Linux builds are supported on `x86_64` Linux. You must install and mainta
 Install the host build tools used by the scripts. Package names vary by distribution, but the tools are:
 
 ```
-bash git curl wget zip unzip tar gzip xz make sed grep which autoconf automake libtool pkg-config gettext cmake bison meson ninja nasm yasm gperf python3 perl ruby patch file find doxygen clang llvm lld gcc gawk rsync tcl texinfo ragel groff gtk-doc
+bash git curl wget zip unzip tar gzip xz-utils make sed grep which autoconf automake libtool pkg-config gettext cmake bison meson ninja-build nasm yasm gperf python3 perl ruby patch file find doxygen clang llvm lld gcc gawk rsync tcl texinfo ragel groff gtk-doc-tools
 ```
 
 RapidJSON is downloaded by `scripts/start-linux.sh`; a distro-provided RapidJSON development package is not required for the normal build flow.
