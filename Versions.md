@@ -2,11 +2,11 @@ The table below lists the library versions used by the active branches.
 
 For previous releases, see:
 
-[[Versions v8.1.x|Versions‐v8.1]]
+[[Versions v8.1.x|Versions-v8.1]]
 
-[[Versions v7.1.x|Versions‐v7.1]]
+[[Versions v7.1.x|Versions-v7.1]]
 
-[[Versions v6.1.x|Versions‐v6.1]]
+[[Versions v6.1.x|Versions-v6.1]]
 
 
 `Flutter` and `React Native` packages depend on the corresponding native libraries. To determine the library versions included in a Flutter or React Native release, first identify the native release it depends on.
