@@ -52,6 +52,7 @@ For previous releases, see:
 | [openh264](https://github.com/arthenica/openh264) | v2.3.1 | v2.3.1 |
 | [openssl](https://github.com/arthenica/openssl) | v3.5.7 | v3.5.7 |
 | [opus](https://github.com/arthenica/opus) | v1.5.2 | v1.5.2 |
+| [rapidjson](https://github.com/arthenica/rapidjson) | 24b5e7a8b27f42fa16b96fc70aade9106cf7102f | 24b5e7a8b27f42fa16b96fc70aade9106cf7102f |
 | [rubberband](https://github.com/arthenica/rubberband) | v4.0.0 | v4.0.0 |
 | [sdl](https://github.com/arthenica/SDL) | v2.32.10 | v2.32.10 |
 | [shine](https://github.com/arthenica/shine) | v3.1.1 | v3.1.1 |
@@ -64,7 +65,7 @@ For previous releases, see:
 | [twolame](https://github.com/arthenica/twolame) | v0.4.0 | v0.4.0 |
 | [vo-amrwbenc](https://github.com/arthenica/vo-amrwbenc) | v0.1.3 | v0.1.3 |
 | [vvenc](https://github.com/arthenica/vvenc) | v1.14.0 | v1.14.0 |
-| [x264](https://github.com/arthenica/x264) | v20210412 | v20250608 |
+| [x264](https://github.com/arthenica/x264) | v20250608 | v20250608 |
 | [x265](https://github.com/arthenica/x265) | v4.2 | v4.2 |
 | [xvidcore](https://github.com/arthenica/xvidcore) | v1.3.7 | v1.3.7 |
 | [zimg](https://github.com/arthenica/zimg) | v3.0.6 | v3.0.6 |

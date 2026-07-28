@@ -1,6 +1,6 @@
 This page shows how to use `FFmpegKitNext` in a Flutter application after the `ffmpeg_kit_next_flutter` plugin and its native binaries have already been added to the app.
 
-The plugin supports Android, iOS, iPadOS and macOS. Android-only APIs are marked below.
+The plugin supports Android, iOS, iPadOS, macOS and Linux. Android-only APIs are marked below.
 
 ## 1. Import the API
 
@@ -10,6 +10,7 @@ Import only the classes your app uses.
 import 'package:ffmpeg_kit_next_flutter/ffmpeg_kit.dart';
 import 'package:ffmpeg_kit_next_flutter/ffmpeg_kit_config.dart';
 import 'package:ffmpeg_kit_next_flutter/ffprobe_kit.dart';
+import 'package:ffmpeg_kit_next_flutter/packages.dart';
 ```
 
 Most API calls initialize the plugin automatically. If you want to suppress the native load confirmation, initialize before the first FFmpegKit call.
@@ -356,6 +357,13 @@ final quietSession = await FFprobeSession.create(
 await FFmpegKitConfig.asyncFFprobeExecute(quietSession);
 ```
 
+Flutter API calls can also be made from Dart isolates. Initialize the plugin in the isolate before issuing FFmpegKit calls when you need to choose the native load-confirmation behavior explicitly.
+
+```dart
+await FFmpegKitConfig.init(printLoadConfirmation: false);
+final session = await FFmpegKit.execute('-version');
+```
+
 ## 8. Use Fonts and drawtext
 
 The FFmpeg `drawtext` filter requires native binaries that include `freetype` and `libharfbuzz`. If you want to use font family names through fontconfig, the native binaries must also include `fontconfig`. Without fontconfig, use an explicit `fontfile` path.
@@ -506,8 +514,11 @@ final platform = await FFmpegKitConfig.getPlatform();
 final ffmpegVersion = await FFmpegKitConfig.getFFmpegVersion();
 final ffmpegKitVersion = await FFmpegKitConfig.getVersion();
 final buildDate = await FFmpegKitConfig.getBuildDate();
+final packageName = await Packages.getPackageName();
 final externalLibraries = await Packages.getExternalLibraries();
 ```
+
+`Packages.getPackageName()` returns the custom package name configured at build time.
 
 Set native environment variables before running the command that needs them.
 

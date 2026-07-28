@@ -8,6 +8,7 @@ This page shows how to use `FFmpegKitNext` in an Android application after the A
 import com.arthenica.ffmpegkit.FFmpegKit;
 import com.arthenica.ffmpegkit.FFmpegKitConfig;
 import com.arthenica.ffmpegkit.FFprobeKit;
+import com.arthenica.ffmpegkit.Packages;
 ```
 
 ## 2. Execute FFmpeg
@@ -478,7 +479,10 @@ Read version information when reporting diagnostics.
 String ffmpegVersion = FFmpegKitConfig.getFFmpegVersion();
 String ffmpegKitVersion = FFmpegKitConfig.getVersion();
 String buildDate = FFmpegKitConfig.getBuildDate();
+String packageName = Packages.getPackageName();
 ```
+
+`Packages.getPackageName()` returns the custom package name configured at build time.
 
 Set native environment variables before running the command that needs them.
 

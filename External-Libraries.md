@@ -73,7 +73,7 @@ Supplementary packages are built only to satisfy dependencies of enabled librari
 | `libsndfile` | Audio file I/O dependency for `twolame` and `rubberband`. |
 | `libuuid` | UUID support used by `fontconfig` and `libass`. |
 | `nettle` | Crypto dependency for `gnutls`; built against `gmp` in this project. |
-| `rapidjson` | Header-only JSON parser used by the Linux FFmpegKit C++ API/media information parser; downloaded by Linux builds. |
+| `rapidjson` | Header-only JSON parser used by the Linux and Web FFmpegKit C++ API/media information parser; downloaded by Linux and Web builds. |
 | `tiff` | TIFF image support; depends on `jpeg`. |
 | `zlib` | Compression support used by several libraries and platform builds. |
 
@@ -82,5 +82,9 @@ Supplementary packages are built only to satisfy dependencies of enabled librari
 Some options enable platform or system libraries instead of downloading a third-party source package.
 
 - Android: `android-zlib`, `android-media-codec`
-- Apple platforms: `bzip2`, `AudioToolbox`, `iconv`, `VideoToolbox`, `zlib`; `AVFoundation` on iOS/macOS; `Core Image`, `OpenCL` and `OpenGL` on macOS
+- iOS / iPadOS: `AudioToolbox`, `AVFoundation`, `bzip2`, `libiconv`, `VideoToolbox`, `zlib`
+- macOS: `AudioToolbox`, `AVFoundation`, `bzip2`, `Core Image`, `libiconv`, `OpenCL`, `OpenGL`, `VideoToolbox`, `zlib`
+- tvOS: `AudioToolbox`, `bzip2`, `libiconv`, `VideoToolbox`, `zlib`
+- visionOS: `AudioToolbox`, `bzip2`, `libiconv`, `VideoToolbox`, `zlib`
 - Linux: `linux-*` options link supported libraries from the host `pkg-config` environment, such as ALSA, VAAPI, V4L2 and system-provided codec/filter libraries. Linux builds also download `rapidjson` for FFmpegKit's C++ API.
+- Web: `web-libiconv`, `web-zlib`. Web builds also download `rapidjson` for FFmpegKit's C++ API.

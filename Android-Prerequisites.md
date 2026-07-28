@@ -1,6 +1,6 @@
 This page lists the tools required to build `FFmpegKitNext` for Android.
 
-For build commands, see [Building Android](Building-Android). For Android build options, see [nix‐android.sh](nix‐android.sh).
+For build commands, see [Building Android](Building-Android). For Android build options, see [nix-android.sh](nix-android.sh).
 
 ### Requirements With Nix
 

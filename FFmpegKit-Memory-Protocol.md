@@ -171,6 +171,33 @@ try {
 }
 ```
 
+## Web
+
+Web exchanges binary data as `Uint8Array` values.
+
+```js
+const input = await FFmpegKitInputBuffer.fromByteArray(bytes, 'mp3');
+
+try {
+  await FFmpegKit.execute(`-i ${input.getUrl()} -c:a aac out.m4a`);
+} finally {
+  await input.close();
+}
+```
+
+For output:
+
+```js
+const output = await FFmpegKitOutputBuffer.create('mp4');
+
+try {
+  await FFmpegKit.execute(`-i input.mov -c:v mpeg4 ${output.getUrl()}`);
+  const result = await output.toByteArray();
+} finally {
+  await output.close();
+}
+```
+
 ## Notes
 
 - Input buffers are finite. Reading beyond the registered data ends the input.

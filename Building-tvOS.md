@@ -1,6 +1,6 @@
 `FFmpegKitNext` for tvOS can be built with the recommended Nix wrapper or by calling the direct tvOS build script.
 
-Before building, review [tvOS Prerequisites](tvOS-Prerequisites). For the full tvOS option reference, see [nix‐tvos.sh](nix‐tvos.sh).
+Before building, review [tvOS Prerequisites](tvOS-Prerequisites). For the full tvOS option reference, see [nix-tvos.sh](nix-tvos.sh).
 
 ### Build With Nix
 
@@ -36,7 +36,7 @@ The same tvOS build options can be passed to both commands. For example:
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`.
 
-The complete option list is documented in [nix‐tvos.sh](nix‐tvos.sh).
+The complete option list is documented in [nix-tvos.sh](nix-tvos.sh).
 
 ### Build Flow
 

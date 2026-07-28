@@ -42,4 +42,20 @@ Install `Xcode` (with its command-line tools), then run:
 ./scripts/start-tvos.sh
 ```
 
+### visionOS
+
+Install `Xcode` (with its command-line tools), then run:
+
+```
+./scripts/start-visionos.sh
+```
+
+### Web
+
+Install Emscripten, CMake and the required host build tools, then run:
+
+```
+./scripts/start-web.sh
+```
+
 The `start-<platform>.sh` scripts accept the same build options as the Nix wrappers (minus the `-p`/`--profile` argument). Run any of them with `--help` to see the available options.

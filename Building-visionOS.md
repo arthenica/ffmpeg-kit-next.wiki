@@ -1,6 +1,6 @@
 `FFmpegKitNext` for visionOS can be built with the recommended Nix wrapper or by calling the direct visionOS build script.
 
-Before building, review [visionOS Prerequisites](visionOS-Prerequisites). For the full visionOS option reference, see [nix‐visionos.sh](nix‐visionos.sh).
+Before building, review [visionOS Prerequisites](visionOS-Prerequisites). For the full visionOS option reference, see [nix-visionos.sh](nix-visionos.sh).
 
 ### Build With Nix
 
@@ -36,7 +36,7 @@ The same visionOS build options can be passed to both commands. For example:
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`.
 
-The complete option list is documented in [nix‐visionos.sh](nix‐visionos.sh).
+The complete option list is documented in [nix-visionos.sh](nix-visionos.sh).
 
 ### Build Flow
 

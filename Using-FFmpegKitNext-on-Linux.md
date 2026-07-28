@@ -408,6 +408,7 @@ Use the configuration and package helpers to inspect the runtime your applicatio
 std::cout << "FFmpegKit version: " << FFmpegKitConfig::getVersion() << std::endl;
 std::cout << "FFmpeg version: " << FFmpegKitConfig::getFFmpegVersion() << std::endl;
 std::cout << "Build date: " << FFmpegKitConfig::getBuildDate() << std::endl;
+std::cout << "Package name: " << Packages::getPackageName() << std::endl;
 std::cout << "Architecture: " << ArchDetect::getArch() << std::endl;
 
 auto libraries = Packages::getExternalLibraries();
@@ -419,6 +420,8 @@ if (libraries->find("freetype") != libraries->end() &&
 
 `Packages::getExternalLibraries()` returns enabled external library identifiers such as `freetype`, `harfbuzz`,
 `fontconfig`, `x264`, `x265`, or `gnutls`.
+
+`Packages::getPackageName()` returns the custom package name configured at build time.
 
 Set process environment variables before running sessions when an FFmpeg library or protocol needs them:
 
@@ -437,4 +440,3 @@ FFmpegKitConfig::ignoreSignal(SignalXcpu);
 
 For runnable Linux examples, see the test applications in the [ffmpeg-kit-next-test](https://github.com/arthenica/ffmpeg-kit-next-test) project. It contains C++ examples for command execution, audio/video operations, subtitles, pipes, concurrent execution, HTTPS,
 `ffkitmem:`/`ffkitstream:` protocols, media information parsing and other runtime API features.
-

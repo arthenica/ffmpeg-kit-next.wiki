@@ -1,6 +1,6 @@
 `FFmpegKitNext` for macOS can be built with the recommended Nix wrapper or by calling the direct macOS build script.
 
-Before building, review [macOS Prerequisites](macOS-Prerequisites). For the full macOS option reference, see [nix‐macos.sh](nix‐macos.sh).
+Before building, review [macOS Prerequisites](macOS-Prerequisites). For the full macOS option reference, see [nix-macos.sh](nix-macos.sh).
 
 ### Build With Nix
 
@@ -36,7 +36,7 @@ The same macOS build options can be passed to both commands. For example:
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`.
 
-The complete option list is documented in [nix‐macos.sh](nix‐macos.sh).
+The complete option list is documented in [nix-macos.sh](nix-macos.sh).
 
 ### Build Flow
 

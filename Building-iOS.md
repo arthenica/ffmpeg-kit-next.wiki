@@ -2,7 +2,7 @@
 
 iPadOS uses the same build artifacts as iOS.
 
-Before building, review [iOS Prerequisites](iOS-Prerequisites). For the full iOS option reference, see [nix‐ios.sh](nix‐ios.sh).
+Before building, review [iOS Prerequisites](iOS-Prerequisites). For the full iOS option reference, see [nix-ios.sh](nix-ios.sh).
 
 ### Build With Nix
 
@@ -38,7 +38,7 @@ The same iOS build options can be passed to both commands. For example:
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`.
 
-The complete option list is documented in [nix‐ios.sh](nix‐ios.sh).
+The complete option list is documented in [nix-ios.sh](nix-ios.sh).
 
 ### Build Flow
 

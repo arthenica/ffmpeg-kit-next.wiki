@@ -6,7 +6,7 @@ Nix is the safest and recommended build path. The Nix wrappers enter a pinned `n
 
 Nix does not make unsupported host combinations valid. Apple platform builds still require macOS with the required Xcode and SDKs installed. Windows and WSL are not recommended host environments for documented builds.
 
-The project flake currently provides local Nix profiles for `aarch64-darwin`, `x86_64-darwin` and `x86_64-linux`.
+The project flake currently provides local Nix profiles for `aarch64-darwin`, `aarch64-linux`, `x86_64-darwin` and `x86_64-linux`.
 
 | FFmpegKitNext library / output | Safe and recommended Nix host | Nix wrapper | Profile |
 | :---- | :---- | :---- | :---- |
@@ -16,7 +16,8 @@ The project flake currently provides local Nix profiles for `aarch64-darwin`, `x
 | tvOS | macOS | `./nix-tvos.sh` | `xcode26` |
 | visionOS | macOS | `./nix-visionos.sh` | `xcode26` |
 | Apple umbrella xcframework | macOS | `./nix-apple.sh` | `xcode26` |
-| Linux | x86_64 Linux | `./nix-linux.sh` | Use the profile printed by `--list-profiles` |
+| Linux | x86_64 or arm64 Linux | `./nix-linux.sh` | Use the profile printed by `--list-profiles` e.g. `linux-arm64-glibc-2_40` |
+| Web | macOS or Linux | `./nix-web.sh` | `web-wasm32-emscripten` |
 
 Use `--list-profiles` to see the profiles available on the current host:
 
@@ -31,6 +32,7 @@ Then pass the selected profile with `-p` or `--profile`:
 ./nix-android.sh -p android-r27d
 ./nix-ios.sh -p xcode26 -x
 ./nix-linux.sh -p <profile-from-list>
+./nix-web.sh -p web-wasm32-emscripten
 ```
 
 Build options are passed after the profile in the same way as the direct scripts:
@@ -56,6 +58,7 @@ The direct scripts remain supported. They are useful when the host already has a
 | visionOS | `./scripts/start-visionos.sh` | macOS |
 | Apple umbrella xcframework | `./scripts/start-apple.sh` | macOS <sup>2</sup> |
 | Linux | `./scripts/start-linux.sh` | Linux |
+| Web | `./scripts/start-web.sh` | Linux, macOS |
 
 Other direct-script host combinations should be treated as unsupported.
 

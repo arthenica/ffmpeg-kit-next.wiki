@@ -6,7 +6,7 @@ This summary is for documentation convenience only and is not legal advice. The 
 
 | Component | Source version ref | License | Notes |
 | :-- | :-- | :-- | :-- |
-| [FFmpegKitNext](https://github.com/arthenica/ffmpeg-kit-next) | 8.1.0 | LGPL-3.0-or-later | Applies to the FFmpegKitNext wrapper library itself. Bundled artifacts also include FFmpeg and any enabled external libraries |
+| [FFmpegKitNext](https://github.com/arthenica/ffmpeg-kit-next) | 8.1.1 | LGPL-3.0-or-later | Applies to the FFmpegKitNext wrapper library itself. Bundled artifacts also include FFmpeg and any enabled external libraries |
 
 ## External sources
 

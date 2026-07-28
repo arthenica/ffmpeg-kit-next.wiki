@@ -1,6 +1,6 @@
 `FFmpegKitNext` for Android can be built with the recommended Nix wrapper or by calling the direct Android build script.
 
-Before building, review [Android Prerequisites](Android-Prerequisites). For the full Android option reference, see [nix‐android.sh](nix‐android.sh).
+Before building, review [Android Prerequisites](Android-Prerequisites). For the full Android option reference, see [nix-android.sh](nix-android.sh).
 
 ### Build With Nix
 
@@ -34,15 +34,18 @@ The same Android build options can be passed to both commands. For example:
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`.
 
-The complete option list is documented in [nix‐android.sh](nix‐android.sh).
+Use `--prefab` when the generated AAR should include Android Prefab metadata for native/CMake consumers. See [Android Prefab](Android-Prefab) for the generated modules, CMake integration pattern and test app.
+
+The complete option list is documented in [nix-android.sh](nix-android.sh).
 
 ### Build Flow
 
-The Android build has three phases:
+The Android build has these phases:
 
 1. Build `FFmpeg` and enabled external libraries with the Android NDK toolchain.
 2. Build the native `FFmpegKitNext` Android library with `ndk-build`.
 3. Package the Kotlin/Java API and native libraries into an Android Archive (`.aar`) with the Gradle wrapper.
+4. If `--prefab` is enabled, inject the generated Prefab package into the AAR.
 
 ### Build Output
 
@@ -58,3 +61,5 @@ prebuilt/bundle-android-aar-24-maven/
 ```
 
 Use the generated local Maven repository from your Android application or copy it into your own artifact repository.
+
+When `--prefab` is enabled, the AAR inside that repository also contains a `prefab/` directory for Android Gradle Plugin native consumers.

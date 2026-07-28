@@ -222,6 +222,48 @@ const chunkBase64 = await stream.read(32 * 1024, 1000);
 React Native returns an empty string when no base64 data is returned by the
 native layer, including end-of-output.
 
+## Web
+
+Web stream input writes `Uint8Array` chunks. `write` is non-blocking and returns
+the number of bytes accepted, which can be smaller than the offered chunk.
+
+```js
+const stream = await FFmpegKitStreamInput.create('mp3');
+
+await FFmpegKit.executeAsync(`-i ${stream.getUrl()} -c:a aac out.m4a`);
+
+let offset = 0;
+while (offset < bytes.length) {
+  offset += await stream.write(bytes.subarray(offset));
+}
+await stream.closeInput();
+await stream.close();
+```
+
+For streaming output:
+
+```js
+const stream = await FFmpegKitStreamOutput.create('mp3');
+
+await FFmpegKit.executeAsync(`-i input.wav -f mp3 ${stream.getUrl()}`);
+
+while (true) {
+  const chunk = await stream.read(32 * 1024);
+  if (chunk === null) {
+    continue;
+  }
+  if (chunk.length === 0) {
+    break;
+  }
+
+  consumeOutput(chunk);
+}
+await stream.close();
+```
+
+Web reads return `null` when nothing is ready yet and an empty `Uint8Array` at
+end-of-output.
+
 ## Notes
 
 - Default stream capacity is 1 MiB unless you pass a custom capacity.

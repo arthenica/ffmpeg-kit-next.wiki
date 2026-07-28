@@ -1,6 +1,6 @@
 `FFmpegKitNext` for Linux can be built with the recommended Nix wrapper or by calling the direct Linux build script.
 
-Before building, review [Linux Prerequisites](Linux-Prerequisites). For the full Linux option reference, see [nix‐linux.sh](nix‐linux.sh).
+Before building, review [Linux Prerequisites](Linux-Prerequisites). For the full Linux option reference, see [nix-linux.sh](nix-linux.sh).
 
 ### Build With Nix
 
@@ -34,14 +34,14 @@ The same Linux build options can be passed to both commands. For example:
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `linux-x265`, `linux-xvidcore`, `linux-libvidstab` or `linux-rubberband`.
 
-The complete option list is documented in [nix‐linux.sh](nix‐linux.sh).
+The complete option list is documented in [nix-linux.sh](nix-linux.sh).
 
 ### Build Flow
 
 The Linux build has three phases:
 
 1. Download `FFmpeg`, RapidJSON and enabled external-library sources when they are not already available locally.
-2. Build `FFmpeg`, `FFmpegKitNext` and enabled source-built external libraries for `x86_64`.
+2. Build `FFmpeg`, `FFmpegKitNext` and enabled source-built external libraries for the native Linux host architecture, either `x86_64` or `arm64`.
 3. Create a Linux bundle containing headers, shared libraries and `pkg-config` files.
 
 ### Build Output

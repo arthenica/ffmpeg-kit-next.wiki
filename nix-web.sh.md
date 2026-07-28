@@ -1,22 +1,22 @@
-`FFmpegKitNext` uses these Linux entrypoints:
+`FFmpegKitNext` uses these Web entrypoints:
 
-- Recommended Nix wrapper: `./nix-linux.sh -p PROFILE [OPTION]... [VAR=VALUE]...`
-- Direct script: `./scripts/start-linux.sh [OPTION]... [VAR=VALUE]...`
+- Recommended Nix wrapper: `./nix-web.sh -p PROFILE [OPTION]... [VAR=VALUE]...`
+- Direct script: `./scripts/start-web.sh [OPTION]... [VAR=VALUE]...`
 
 The build options are the same for both entrypoints. The Nix wrapper also supports `-p`, `--profile` and `--list-profiles`.
 
-By default, the Linux build enables only `x86-64`. No optional external libraries are enabled by default.
+By default, the Web build enables `wasm32`, WebAssembly SIMD and pthreads. No optional external libraries are enabled by default.
 
 Usage with Nix:
 
 ```
-./nix-linux.sh -p <linux-profile> [OPTION]... [VAR=VALUE]...
+./nix-web.sh -p web-wasm32-emscripten [OPTION]... [VAR=VALUE]...
 ```
 
 Usage without Nix:
 
 ```
-./scripts/start-linux.sh [OPTION]... [VAR=VALUE]...
+./scripts/start-web.sh [OPTION]... [VAR=VALUE]...
 ```
 
 Specify environment variables as `VARIABLE=VALUE` to override default build options.
@@ -31,6 +31,7 @@ Specify environment variables as `VARIABLE=VALUE` to override default build opti
 | `-s`, `--speed` | Optimize for speed instead of size |
 | `-f`, `--force` | Ignore warnings |
 | `--jobs=N` | Number of jobs to run, default is auto |
+| `--package-name=name` | Set FFmpegKit package name in the native build |
 | `--no-ffmpeg-kit-protocols` | Disable custom `ffkitmem` and `ffkitstream` protocols |
 
 ### Nix Wrapper Options
@@ -50,77 +51,80 @@ Specify environment variables as `VARIABLE=VALUE` to override default build opti
 
 | Option | Description |
 | :---- | :---- |
-| `--disable-x86-64` | Do not build `x86-64` |
+| `--disable-wasm32` | Do not build `wasm32` |
 
-### Linux System Libraries
+### Web Options
 
-These options use system development packages found by `pkg-config`.
+| Option | Description |
+| :---- | :---- |
+| `--static` | Build static archives and link one main WebAssembly module |
+| `--enable-pthreads` | Build with Emscripten pthread support. Enabled by default |
+| `--disable-pthreads` | Build FFmpeg core without pthread support. Requires `--skip-ffmpeg-kit` |
+| `--enable-relaxed-simd` | Add `-mrelaxed-simd` for experimental optimized builds |
 
-```
---enable-linux-alsa
---enable-linux-fontconfig
---enable-linux-freetype
---enable-linux-fribidi
---enable-linux-gmp
---enable-linux-gnutls
---enable-linux-harfbuzz
---enable-linux-lame
---enable-linux-libass
---enable-linux-libiconv
---enable-linux-libtheora
---enable-linux-libvorbis
---enable-linux-libvpx
---enable-linux-libwebp
---enable-linux-libxml2
---enable-linux-opencl
---enable-linux-opencore-amr
---enable-linux-opus
---enable-linux-sdl
---enable-linux-shine
---enable-linux-snappy
---enable-linux-soxr
---enable-linux-speex
---enable-linux-tesseract
---enable-linux-twolame
---enable-linux-vaapi
---enable-linux-v4l2
---enable-linux-vo-amrwbenc
---enable-linux-zlib
+### Platform Libraries
+
+```text
+--enable-web-libiconv
+--enable-web-zlib
 ```
 
-### Source-Built External Libraries
+### Common External Libraries
 
-These options download and build the matching external library source.
+Each option enables the matching external library.
 
-```
+```text
 --full
 --enable-chromaprint
 --enable-dav1d
+--enable-fontconfig
+--enable-freetype
+--enable-fribidi
+--enable-gmp
+--enable-gnutls
+--enable-harfbuzz
 --enable-kvazaar
+--enable-lame
 --enable-libaom
+--enable-libass
 --enable-libjxl
 --enable-liblc3
 --enable-libsvtav1
 --enable-libilbc
+--enable-libtheora
+--enable-libvorbis
+--enable-libvpx
+--enable-libwebp
+--enable-libxml2
+--enable-opencore-amr
 --enable-openh264
 --enable-openssl
+--enable-opus
+--enable-sdl
+--enable-shine
+--enable-snappy
+--enable-soxr
+--enable-speex
 --enable-srt
+--enable-tesseract
+--enable-twolame
+--enable-vo-amrwbenc
 --enable-vvenc
 --enable-zimg
 ```
 
-`--full` enables all non-GPL Linux and external library options. With `--enable-gpl`, it also enables GPL libraries.
+`--full` enables all non-GPL external libraries. With `--enable-gpl`, it also enables GPL libraries.
 
 ### GPL Libraries
 
 These options require `--enable-gpl`.
 
-```
---enable-linux-libvidstab
---enable-linux-rubberband
---enable-linux-x265
---enable-linux-xvidcore
+```text
+--enable-libvidstab
+--enable-rubberband
 --enable-x264
+--enable-x265
+--enable-xvidcore
 ```
 
 ### Custom Libraries
@@ -149,7 +153,6 @@ Custom library indexes start at `1` and must be consecutive.
 | `--version-LIBRARY=n` | Override default `LIBRARY` version |
 | `--no-output-redirection` | Print build output directly instead of redirecting detailed output to `build.log` |
 | `--no-workspace-cleanup-LIBRARY` | Keep `LIBRARY` workspace files after the build |
-| `--no-link-time-optimization` | Disable link-time optimization |
 | `--extra-cflags=value` | Append extra C compiler flags |
-| `--extra-cxxflags=value` | Append extra C++ compiler flags |
+| `--extra-cxxflags=value` | Append extra C++ flags |
 | `--extra-ldflags=value` | Append extra linker flags |

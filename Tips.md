@@ -232,7 +232,7 @@ FFmpegKitConfig::setFontDirectoryList(
 );
 ```
 
-The font directory helpers require a build with `fontconfig` support. They generate a temporary `fonts.conf` file and set `FONTCONFIG_PATH` for the native FFmpeg process.
+The font directory helpers require a build with `fontconfig` support. They generate a temporary `fonts.conf` file, include a `cachedir` entry for Fontconfig cache files, and set `FONTCONFIG_PATH` for the native FFmpeg process.
 
 <br/>
 
@@ -265,7 +265,7 @@ Flutter and React Native expose the same SAF helpers, but they are Android-only.
 `FFmpegKitNext` adds custom protocols on top of FFmpeg:
 
 - Android: `ffkitsaf:`, `ffkitmem:` and `ffkitstream:`
-- Apple and Linux: `ffkitmem:` and `ffkitstream:`
+- Apple, Linux and Web: `ffkitmem:` and `ffkitstream:`
 
 The build option `--no-ffmpeg-kit-protocols` disables these protocols. If a command fails with a protocol error for `ffkitsaf`, `ffkitmem` or `ffkitstream`, make sure your binary was not built with `--no-ffmpeg-kit-protocols`.
 

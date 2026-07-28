@@ -21,17 +21,20 @@ ffmpeg-kit-next/
 ├── nix-linux.sh
 ├── nix-macos.sh
 ├── nix-tvos.sh
+├── nix-visionos.sh
+├── nix-web.sh
 ├── prebuilt/
 ├── react-native/
 ├── scripts/
 │   ├── android/
 │   ├── apple/
-│   └── linux/
+│   ├── linux/
+│   └── web/
 ├── src/
 └── tools/
 ```
 
-The project root includes nine directories, five top-level build scripts (`nix-android.sh`, `nix-ios.sh`, `nix-linux.sh`, `nix-macos.sh` and `nix-tvos.sh`), one combining script (`nix-apple.sh`) for `Apple` platforms, one `LICENSE` file and three markdown files (`README.md`, `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`).
+The project root includes platform directories, top-level build scripts (`nix-android.sh`, `nix-ios.sh`, `nix-linux.sh`, `nix-macos.sh`, `nix-tvos.sh`, `nix-visionos.sh` and `nix-web.sh`), one combining script (`nix-apple.sh`) for `Apple` platforms, one `LICENSE` file and three markdown files (`README.md`, `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`).
 
 - The `android` folder contains the files necessary to build the `FFmpegKitNext` Android library. These files are:
     - Configuration files required by `gradle`
@@ -40,7 +43,7 @@ The project root includes nine directories, five top-level build scripts (`nix-a
     - NDK build files under the `jni` folder
     - A `README.md` file
 
-- The `apple` directory includes the files necessary to build the `FFmpegKitNext` Objective-C library for iOS, macOS, iPadOS and tvOS. They are:
+- The `apple` directory includes the files necessary to build the `FFmpegKitNext` Objective-C library for iOS, macOS, iPadOS, tvOS and visionOS. They are:
     - Configuration files required by `Autotools`
     - A documentation configuration for `doxygen`
     - The library source code inside the `src` folder
@@ -48,7 +51,7 @@ The project root includes nine directories, five top-level build scripts (`nix-a
 
 - The `docs` folder contains the documentation and digital assets.
 
-- The `flutter` folder contains the files of the `flutter` plugin, which supports the `Android`, `iOS` and `macOS` platforms.
+- The `flutter` folder contains the files of the `flutter` plugin, which supports the `Android`, `iOS`, `macOS` and `Linux` platforms.
 
 - The `linux` directory includes the files necessary to build the `FFmpegKitNext` C++ library for Linux. These files are:
     - Configuration files required by `Autotools`
@@ -58,12 +61,18 @@ The project root includes nine directories, five top-level build scripts (`nix-a
 
 - The `react-native` folder contains the files of the `react-native` plugin, which supports the `Android` and `iOS` platforms.
 
+- The `web` directory includes the files necessary to build the `FFmpegKitNext` JavaScript/WebAssembly package for browsers. These files are:
+    - Configuration files required by `Autotools`
+    - The C++ wrapper source code inside the `src` folder
+    - The JavaScript API, worker runtime and TypeScript definitions inside the `js` folder
+    - A `README.md` file
+
 - The `scripts` directory includes all the scripts called by the top-level build scripts.
-    - Scripts responsible for cross-compiling external libraries are grouped by platform name and can be found under the `android`, `apple` and `linux` folders
+    - Scripts responsible for compiling external libraries are grouped by platform name and can be found under the `android`, `apple`, `linux` and `web` folders
     - The `function` scripts contain platform-specific bash functions
     - The `main` scripts are responsible for building an architecture for a platform
-    - The `run` scripts execute the cross-compilation scripts under the `android`, `apple` and `linux` folders
-    - The `start` scripts (`start-android.sh`, `start-ios.sh`, `start-linux.sh`, `start-macos.sh`, `start-tvos.sh` and `start-apple.sh`) are the per-platform build entry points. The top-level `nix-<platform>.sh` wrappers only prepare a `Nix` environment and then invoke them, so these scripts can be run directly to build without `Nix`, as long as the required toolchain is already available on the system
+    - The `run` scripts execute the compilation scripts under the `android`, `apple`, `linux` and `web` folders
+    - The `start` scripts (`start-android.sh`, `start-ios.sh`, `start-linux.sh`, `start-macos.sh`, `start-tvos.sh`, `start-visionos.sh`, `start-web.sh` and `start-apple.sh`) are the per-platform build entry points. The top-level `nix-<platform>.sh` wrappers only prepare a `Nix` environment and then invoke them, so these scripts can be run directly to build without `Nix`, as long as the required toolchain is already available on the system
     - The `source.sh` script contains external library repository URLs and their versions
     - The `variable.sh` script includes common variables used by all platforms
 
@@ -81,4 +90,7 @@ The project root includes nine directories, five top-level build scripts (`nix-a
     - The `macOS` `xcframework` is located under the `bundle-apple-xcframework-macos-${MACOS_MIN_VERSION}` folder
     - The `tvOS` `frameworks` are located under the `bundle-apple-framework-tvos-${TVOS_MIN_VERSION}` folder
     - The `tvOS` `xcframework` is located under the `bundle-apple-xcframework-tvos-${TVOS_MIN_VERSION}` folder
+    - The `visionOS` `frameworks` are located under the `bundle-apple-framework-visionos-${VISIONOS_MIN_VERSION}` folder
+    - The `visionOS` `xcframework` is located under the `bundle-apple-xcframework-visionos-${VISIONOS_MIN_VERSION}` folder
     - The `Linux` headers and libraries are located under the `bundle-linux` folder
+    - The `Web` npm package is located under the `bundle-web-wasm32` folder

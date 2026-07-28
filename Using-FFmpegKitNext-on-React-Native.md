@@ -10,7 +10,8 @@ Import only the classes your app uses.
 import {
   FFmpegKit,
   FFmpegKitConfig,
-  FFprobeKit
+  FFprobeKit,
+  Packages
 } from 'ffmpeg-kit-next-react-native';
 ```
 
@@ -511,8 +512,11 @@ const arch = await ArchDetect.getArch();
 const ffmpegVersion = await FFmpegKitConfig.getFFmpegVersion();
 const ffmpegKitVersion = await FFmpegKitConfig.getVersion();
 const buildDate = await FFmpegKitConfig.getBuildDate();
+const packageName = await Packages.getPackageName();
 const externalLibraries = await Packages.getExternalLibraries();
 ```
+
+`Packages.getPackageName()` returns the custom package name configured at build time.
 
 Set native environment variables before running the command that needs them.
 

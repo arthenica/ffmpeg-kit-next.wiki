@@ -43,6 +43,12 @@ Every wrapper requires a Nix profile, passed with `-p`/`--profile`. Run `--list-
 ./nix-visionos.sh -p xcode26
 ```
 
+### Web
+
+```
+./nix-web.sh -p web-wasm32-emscripten
+```
+
 All wrappers support additional options to enable/disable specific external libraries and/or architectures. Run any wrapper with `--help` to see the full list of options for that platform, for example:
 
 ```

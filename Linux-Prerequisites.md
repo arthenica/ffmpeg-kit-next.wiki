@@ -1,12 +1,12 @@
 This page lists the tools required to build `FFmpegKitNext` for Linux.
 
-For build commands, see [Building Linux](Building-Linux). For Linux build options, see [nix‐linux.sh](nix‐linux.sh).
+For build commands, see [Building Linux](Building-Linux). For Linux build options, see [nix-linux.sh](nix-linux.sh).
 
-Linux builds currently target `x86_64` Linux hosts.
+Linux builds target the native architecture of the Linux host. Supported architectures are `x86_64` and `arm64`.
 
 ### Requirements With Nix
 
-Install [Nix](https://nixos.org/) on an `x86_64` Linux host.
+Install [Nix](https://nixos.org/) on an `x86_64` or `arm64` Linux host.
 
 The Linux Nix profile name is generated from the host glibc version. Use:
 
@@ -22,7 +22,7 @@ Linux `--enable-linux-*` options use system development packages through `pkg-co
 
 ### Requirements Without Nix
 
-Direct Linux builds are supported on `x86_64` Linux. You must install and maintain the compiler toolchain and host build tools yourself.
+Direct Linux builds are supported on `x86_64` and `arm64` Linux. You must install and maintain the compiler toolchain and host build tools yourself.
 
 Install the host build tools used by the scripts. Package names vary by distribution, but the tools are:
 

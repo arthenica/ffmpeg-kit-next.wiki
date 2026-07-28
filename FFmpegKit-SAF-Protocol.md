@@ -28,17 +28,17 @@ For a custom Android file open mode:
 val url = FFmpegKitConfig.getSafParameter(context, uri, "rw")
 ```
 
-SAF URLs are single-use by default. To reuse one:
+SAF URLs are single-use by default. To reuse one, create it with the reusable flag and unregister it after the last command:
 
 ```kotlin
-FFmpegKitConfig.setSafUrlsReusable(true)
-val url = FFmpegKitConfig.getSafParameterForRead(context, uri)
+val url = FFmpegKitConfig.getSafParameterForRead(context, uri, true)
 
 // Use url in one or more FFmpeg commands.
 
 FFmpegKitConfig.unregisterSafProtocolUrl(url)
-FFmpegKitConfig.setSafUrlsReusable(false)
 ```
+
+You can also call `FFmpegKitConfig.setSafUrlsReusable(true)` to change the default for newly created SAF URLs. A per-url reusable flag overrides that default.
 
 SAF support requires Android API level 19 or newer. On older Android versions,
 the helper returns an empty URL.
@@ -59,7 +59,20 @@ Use the returned URL in an FFmpeg command:
 await FFmpegKit.execute('-i $inputUrl -c:v mpeg4 output.mp4');
 ```
 
-These Flutter methods are Android-only. They fail on iOS and macOS.
+Create a reusable URL when the same SAF document must be used in multiple commands:
+
+```dart
+final reusableInputUrl = await FFmpegKitConfig.getSafParameterForRead(uriString, true);
+
+try {
+  await FFprobeKit.execute('-hide_banner -show_streams $reusableInputUrl');
+  await FFprobeKit.execute('-hide_banner -show_format $reusableInputUrl');
+} finally {
+  await FFmpegKitConfig.unregisterSafProtocolUrl(reusableInputUrl);
+}
+```
+
+These Flutter methods are Android-only. They fail on iOS, macOS and Linux.
 
 ## React Native
 
@@ -75,6 +88,19 @@ Use the returned URL in an FFmpeg command:
 
 ```js
 await FFmpegKit.execute(`-i ${inputUrl} -c:v mpeg4 output.mp4`);
+```
+
+Create a reusable URL when the same SAF document must be used in multiple commands:
+
+```js
+const reusableInputUrl = await FFmpegKitConfig.getSafParameterForRead(uriString, true);
+
+try {
+  await FFprobeKit.execute(`-hide_banner -show_streams ${reusableInputUrl}`);
+  await FFprobeKit.execute(`-hide_banner -show_format ${reusableInputUrl}`);
+} finally {
+  await FFmpegKitConfig.unregisterSafProtocolUrl(reusableInputUrl);
+}
 ```
 
 These React Native methods are Android-only.

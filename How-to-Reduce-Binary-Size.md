@@ -59,6 +59,7 @@ For the smallest binaries, reduce the `FFmpeg` component set itself. Edit the pl
 - Android: `scripts/android/ffmpeg.sh`
 - Apple platforms: `scripts/apple/ffmpeg.sh`
 - Linux: `scripts/linux/ffmpeg.sh`
+- Web: `scripts/web/ffmpeg.sh`
 
 Add `FFmpeg` configure flags near the existing configure command, before `${CONFIGURE_POSTFIX}`. A common pattern is to disable everything and enable only the codecs, formats, protocols and filters your commands require.
 
@@ -78,6 +79,6 @@ Treat this as a starting point. Test every command your app runs and add back th
 
 ### Flutter and React Native
 
-Flutter and React Native packages use the native artifacts you build locally. To reduce their size, rebuild the native Android, iOS or macOS artifacts with the smaller configuration, then run the plugin's `copy_local_binaries.sh` again.
+Flutter and React Native packages use the native artifacts you build locally. To reduce their size, rebuild the native Android, iOS, macOS or Linux artifacts with the smaller configuration, then run the plugin's `copy_local_binaries.sh` again.
 
 For final Android app size, also restrict packaged ABIs in the consuming app if you do not ship every ABI contained in the local AAR.

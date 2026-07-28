@@ -1,9 +1,10 @@
-The following table shows the types of libraries produced by the `FFmpegKitNext` build scripts.
+The following table shows the types of libraries distributed in `FFmpegKitNext` bundles.
 
 Notes:
 1. On `Apple` platforms, the primary distribution formats are `xcframeworks` and `frameworks`. The library types listed below are used to create these bundles
 2. On `Linux`, `FFmpeg` is linked against two sets of External Libraries. The first consists of static libraries downloaded and built by the `FFmpegKitNext` build scripts. The second consists of shared libraries installed manually on the host system. The table below shows only the former
 3. Supplementary Libraries are dependencies required to build External Libraries
+4. On `Web`, dynamic linkage builds load FFmpeg side modules at runtime. Static linkage builds link FFmpeg libraries into one main WebAssembly module
 
 <table role="table">
 <thead>
@@ -24,7 +25,7 @@ Notes:
 <td align="center">static (.a)</td>
 </tr>
 <tr>
-<td align="center">Apple<br>(iOS, macOS, iPadOS, tvOS)</td>
+<td align="center">Apple<br>(iOS, macOS, iPadOS, tvOS, visionOS)</td>
 <td align="center">shared (.dylib)</td>
 <td align="center">shared (.dylib)</td>
 <td align="center">static (.a)</td>
@@ -34,6 +35,13 @@ Notes:
 <td align="center">Linux</td>
 <td align="center">shared (.so)</td>
 <td align="center">shared (.so)</td>
+<td align="center">static (.a)</td>
+<td align="center">static (.a)</td>
+</tr>
+<tr>
+<td align="center">Web</td>
+<td align="center">WebAssembly (.wasm), JavaScript (.js) and shared (.so) (if dynamically linked)</td>
+<td align="center">WebAssembly side modules (.so) (when dynamically linked) or linked into the main module (when statically linked)</td>
 <td align="center">static (.a)</td>
 <td align="center">static (.a)</td>
 </tr>
@@ -65,7 +73,7 @@ The following table shows how these libraries are linked.
 <td align="center">-</td>
 </tr>
 <tr>
-<td align="center">Apple<br>(iOS, macOS, iPadOS, tvOS)</td>
+<td align="center">Apple<br>(iOS, macOS, iPadOS, tvOS, visionOS)</td>
 <td align="center">Dynamically linked to FFmpeg</td>
 <td align="center">Dynamically linked to External Libraries</td>
 <td align="center">Statically linked to Supplementary Libraries</td>
@@ -82,6 +90,14 @@ The following table shows how these libraries are linked.
 </tr>
 <tr>
 <td align="center">Dynamically linked to External Libraries on the Host</td>
+</tr>
+<tr>
+<td align="center">Web</td>
+<td align="center">Dynamically linked to FFmpeg side modules by default; statically linked with <code>--static</code></td>
+<td align="center">Statically linked to External Libraries</td>
+<td align="center">Statically linked to Supplementary Libraries</td>
+<td align="center">-</td>
+<td align="center">-</td>
 </tr>
 </tbody>
 </table>
@@ -111,7 +127,7 @@ On `Linux`, some libraries are statically linked into `FFmpeg`, while others are
 <td align="center">-</td>
 </tr>
 <tr>
-<td align="center">Apple<br>(iOS, macOS, iPadOS, tvOS)</td>
+<td align="center">Apple<br>(iOS, macOS, iPadOS, tvOS, visionOS)</td>
 <td align="center">x</td>
 <td align="center">x</td>
 <td align="center">-</td>
@@ -119,6 +135,13 @@ On `Linux`, some libraries are statically linked into `FFmpeg`, while others are
 </tr>
 <tr>
 <td align="center">Linux</td>
+<td align="center">x</td>
+<td align="center">x</td>
+<td align="center">-</td>
+<td align="center">-</td>
+</tr>
+<tr>
+<td align="center">Web</td>
 <td align="center">x</td>
 <td align="center">x</td>
 <td align="center">-</td>

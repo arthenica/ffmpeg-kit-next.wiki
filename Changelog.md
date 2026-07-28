@@ -2,6 +2,24 @@ All notable changes to this project will be documented in this file.
 
 ## [development](https://github.com/arthenica/ffmpeg-kit-next/tree/development)
 
+## [FFmpegKitNext v8.1.1](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v8.1.1) - 28-07-2026
+- Added Web/WebAssembly support with dynamic and static web linkage modes
+- Added visionOS support
+- Added Linux `arm64` support
+- Added Linux platform support to the Flutter plugin
+- Added optional Android Prefab bundle generation
+- Added Android-specific `getSupportedCameraIds()` API support to Flutter and React Native
+- Added per-url reusable SAF protocol URLs and `unregisterSafProtocolUrl()` support to Flutter and React Native
+- Added support for invoking the Flutter API from isolates
+- Changed `getPackageName()` to return the custom package name configured at build time
+- Added `SessionDeleteListener` to propagate session delete events to high-level listeners such as Flutter and React Native
+- Deprecated `isLTSBuild()` across platforms
+- Deprecated Android `getCpuAbi()`
+- Reimplemented media information extraction with `tw_buffer` on native platforms
+- Defined `cachedir` in the generated Fontconfig configuration
+- Replaced the external RapidJSON dependency with a locally downloaded source package for Linux
+- Removed RapidJSON classes and `Signal.h` from the Linux public API
+
 ## [FFmpegKitNext v8.1.0](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v8.1.0) - 02-07-2026
 - Updated to FFmpeg v8.1.2
 - Updated harfbuzz and rubberband to newer upstream releases
