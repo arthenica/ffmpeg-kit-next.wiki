@@ -3,8 +3,7 @@ The [FFmpegKitNext Test](https://github.com/arthenica/ffmpeg-kit-next-test) proj
 <br/>
 
 
-[![Test Application]](https://github.com/user-attachments/assets/40aed097-789c-4666-8be0-9f5353d6d250)
+[![Test Application]](https://github.com/user-attachments/assets/477a465d-1931-467e-beb2-894d973289ed)
 
 ## Notes
 - FFmpegKitNext v8.1.1 running on a web browser
-
