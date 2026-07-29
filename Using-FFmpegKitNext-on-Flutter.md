@@ -538,6 +538,6 @@ Ignore a signal when embedding FFmpegKit in frameworks that also manage signals,
 await FFmpegKitConfig.ignoreSignal(Signal.sigXCpu);
 ```
 
-## 12. Test Applications
+## 12. Test Application
 
 The Flutter test applications in the [ffmpeg-kit-next-test](https://github.com/arthenica/ffmpeg-kit-next-test) project show complete UI examples for commands, FFprobe, SAF, `ffkitmem`, pipes, fonts, concurrent execution and statistics.

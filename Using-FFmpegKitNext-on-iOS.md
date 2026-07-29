@@ -444,6 +444,6 @@ Applications that embed Mono-based runtimes, such as Unity or Xamarin applicatio
 [FFmpegKitConfig ignoreSignal:SignalXcpu];
 ```
 
-## 11. Test application
+## 11. Test Application
 
 See the iOS and iPadOS test applications in the [ffmpeg-kit-next-test](https://github.com/arthenica/ffmpeg-kit-next-test) project for full Objective-C and Swift examples, including command execution, HTTPS media information, pipes, concurrent execution and FFmpegKit protocols.
