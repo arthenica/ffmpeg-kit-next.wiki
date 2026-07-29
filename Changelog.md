@@ -19,6 +19,14 @@ All notable changes to this project will be documented in this file.
 - Defined `cachedir` in the generated Fontconfig configuration
 - Replaced the external RapidJSON dependency with a locally downloaded source package for Linux
 - Removed RapidJSON classes and `Signal.h` from the Linux public API
+- Fixes issues [#8](https://github.com/arthenica/ffmpeg-kit-next/issues/8),
+  [#9](https://github.com/arthenica/ffmpeg-kit-next/issues/9) and
+  [#11](https://github.com/arthenica/ffmpeg-kit-next/issues/11)
+- Fixes FFmpegKit issues [#4](https://github.com/arthenica/ffmpeg-kit/issues/4),
+  [#238](https://github.com/arthenica/ffmpeg-kit/issues/238),
+  [#248](https://github.com/arthenica/ffmpeg-kit/issues/248),
+  [#367](https://github.com/arthenica/ffmpeg-kit/issues/367) and
+  [#823](https://github.com/arthenica/ffmpeg-kit/issues/823)
 
 ## [FFmpegKitNext v8.1.0](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v8.1.0) - 02-07-2026
 - Updated to FFmpeg v8.1.2
