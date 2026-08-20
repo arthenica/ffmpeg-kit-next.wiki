@@ -1,23 +1,25 @@
 Host support means the machine that runs the build scripts. It is separate from the platforms where the generated library can run.
 
+In this documentation, **Nix** means the [Nix package manager](Nix), not the NixOS operating system. NixOS is not required and is not a supported build host.
+
 ## Recommended Nix hosts
 
-Nix is the safest and recommended build path. The Nix wrappers enter a pinned `nix develop` profile and then call the matching direct script, such as `scripts/start-android.sh` or `scripts/start-ios.sh`. This keeps build tools, `pkg-config`, Autotools, Android SDK/NDK/CMake and other host inputs consistent across machines.
+The Nix package manager is the safest and recommended build path. The Nix wrappers enter a pinned `nix develop` profile and then call the matching direct script, such as `scripts/start-android.sh` or `scripts/start-ios.sh`. This keeps build tools, `pkg-config`, Autotools, Android SDK/NDK/CMake and other host inputs consistent across supported machines.
 
-Nix does not make unsupported host combinations valid. Apple platform builds still require macOS with the required Xcode and SDKs installed. Windows and WSL are not recommended host environments for documented builds.
+Nix does not make unsupported host combinations valid. Apple platform builds still require macOS with the required Xcode and SDKs installed. Windows, WSL and NixOS are not recommended host environments for documented builds.
 
 The project flake currently provides local Nix profiles for `aarch64-darwin`, `aarch64-linux`, `x86_64-darwin` and `x86_64-linux`.
 
 | FFmpegKitNext library / output | Safe and recommended Nix host | Nix wrapper | Profile |
 | :---- | :---- | :---- | :---- |
-| Android | macOS or x86_64 Linux | `./nix-android.sh` | `android-r27d` |
+| Android | macOS or conventional x86_64 Linux | `./nix-android.sh` | `android-r27d` |
 | iOS / iPadOS | macOS | `./nix-ios.sh` | `xcode26` |
 | macOS | macOS | `./nix-macos.sh` | `xcode26` |
 | tvOS | macOS | `./nix-tvos.sh` | `xcode26` |
 | visionOS | macOS | `./nix-visionos.sh` | `xcode26` |
 | Apple umbrella xcframework | macOS | `./nix-apple.sh` | `xcode26` |
-| Linux | x86_64 or arm64 Linux | `./nix-linux.sh` | Use the profile printed by `--list-profiles` e.g. `linux-arm64-glibc-2_40` |
-| Web | macOS or Linux | `./nix-web.sh` | `web-wasm32-emscripten` |
+| Linux | conventional x86_64 or arm64 Linux | `./nix-linux.sh` | Use the profile printed by `--list-profiles` e.g. `linux-arm64-glibc-2_40` |
+| Web | macOS or conventional Linux | `./nix-web.sh` | `web-wasm32-emscripten` |
 
 Use `--list-profiles` to see the profiles available on the current host:
 

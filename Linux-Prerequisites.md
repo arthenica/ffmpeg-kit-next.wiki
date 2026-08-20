@@ -6,7 +6,9 @@ Linux builds target the native architecture of the Linux host. Supported archite
 
 ### Requirements With Nix
 
-Install [Nix](https://nixos.org/) on an `x86_64` or `arm64` Linux host.
+Install the [Nix package manager](Nix) on a conventional `x86_64` or `arm64` Linux host with a standard glibc/FHS-compatible runtime.
+
+NixOS is not required and is not a supported build host for this project.
 
 The Linux Nix profile name is generated from the host glibc version. Use:
 

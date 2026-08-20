@@ -49,6 +49,7 @@
      -  [[Web|Using-FFmpegKitNext-on-Web]]
         - [[Test Application|Web-Test-Application]]
   -  [[Building]]
+     -  [[Nix]]
      -  [[ASM Support]]
      -  [[Custom Libraries|Building-FFmpegKitNext-with-Custom-Libraries]]
      -  [[Reducing Binary Size|How-to-Reduce-Binary-Size]]

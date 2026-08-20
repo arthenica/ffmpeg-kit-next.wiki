@@ -4,13 +4,15 @@ For build commands, see [Building Android](Building-Android). For Android build 
 
 ### Requirements With Nix
 
-Install [Nix](https://nixos.org/) on a supported build host.
+Install the [Nix package manager](Nix) on a supported build host. Do not install NixOS for this project; the scripts require Nix, not the NixOS operating system.
 
 The current Android Nix profile supports:
 
 - macOS on Apple Silicon
 - macOS on Intel
-- Linux on x86_64
+- conventional Linux on x86_64 with a standard glibc/FHS-compatible runtime
+
+NixOS is not a supported Android build host. Android Gradle Plugin may download generic Linux tools such as AAPT2, and those tools can fail on stock NixOS runtimes.
 
 The `android-r27d` profile provides the Android toolchain and host build tools used by the build scripts:
 

@@ -1,7 +1,9 @@
-1. Install `Nix` by following the instructions at [nixos.org](https://nixos.org/download/)
+1. Install the `Nix` package manager by following the **Nix** section at [nixos.org/download](https://nixos.org/download/). Do not install NixOS; the scripts require Nix, not the NixOS operating system. See [Nix](Nix) and [Host Support](Host-Support) before choosing a host or CI image.
 2. From the project root, invoke the `nix-<platform>.sh` wrapper for your target platform. Each wrapper prepares the Nix environment and then runs the build for you
 
-Every wrapper requires a Nix profile, passed with `-p`/`--profile`. Run `--list-profiles` to see the profiles available on your system (they differ per operating system).
+Every wrapper requires a Nix profile, passed with `-p`/`--profile`. Run `--list-profiles` to see the profiles available on your supported host (they differ per operating system).
+
+The scripts require the Nix package manager on a supported host. Installing Nix inside an unsupported runtime does not make that runtime supported.
 
 ```
 ./nix-android.sh --list-profiles

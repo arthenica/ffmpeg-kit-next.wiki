@@ -4,7 +4,7 @@ For build commands, see [Building iOS & iPadOS](Building-iOS). For iOS build opt
 
 ### Requirements With Nix
 
-Install [Nix](https://nixos.org/) on macOS.
+Install the [Nix package manager](Nix) on macOS.
 
 The current Apple Nix profile is `xcode26`. It provides the host build tools used by the build scripts, including `autoconf`, `automake`, `libtool`, `pkg-config`, `gettext`, `cmake`, `bison`, `meson`, `ninja`, `nasm`, `yasm`, `gperf`, `python3`, `perl`, `ruby`, `make`, `patch`, `curl`, `wget`, `git`, `zip`, `unzip`, `tar`, `gzip` and `xz`.
 

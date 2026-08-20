@@ -11,7 +11,7 @@ Use the Nix wrapper for normal builds, CI builds and reproducible host environme
 ./nix-android.sh -p android-r27d
 ```
 
-The wrapper enters the selected Nix profile and then calls `scripts/start-android.sh` inside that environment.
+The wrapper enters the selected Nix profile and then calls `scripts/start-android.sh` inside that environment. Nix means the [Nix package manager](Nix), not NixOS. NixOS is not a supported Android build host.
 
 ### Build Without Nix
 

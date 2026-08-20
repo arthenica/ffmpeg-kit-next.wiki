@@ -4,7 +4,9 @@ For build commands, see [Building Web](Building-Web). For Web build options, see
 
 ### Requirements With Nix
 
-Install [Nix](https://nixos.org/) on a supported macOS or Linux host.
+Install the [Nix package manager](Nix) on a supported macOS host or a conventional Linux host with a standard glibc/FHS-compatible runtime.
+
+NixOS is not required and is not a supported Linux build host for this project.
 
 The current Web Nix profile is `web-wasm32-emscripten`. It provides the Emscripten toolchain and host build tools used by the build scripts, including `emcc`, `emar`, `emranlib`, `cmake`, `autoconf`, `automake`, `libtool`, `pkg-config`, `gettext`, `bison`, `meson`, `ninja`, `python3`, `perl`, `ruby`, `make`, `patch`, `curl`, `wget`, `git`, `zip`, `unzip`, `tar`, `gzip`, `xz`, `rsync`, `node` and related command-line tools.
 
