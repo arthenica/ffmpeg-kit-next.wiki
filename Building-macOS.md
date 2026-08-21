@@ -11,7 +11,7 @@ Use the Nix wrapper for normal builds, CI builds and reproducible host environme
 ./nix-macos.sh -p xcode26 -x --spm
 ```
 
-The wrapper enters the selected Nix profile and then calls `scripts/start-macos.sh` inside that environment.
+The wrapper enters the selected Nix profile and then calls `./macos.sh` inside that environment.
 
 Use `-x` or `--xcframework` to build `xcframework` bundles. Use `--spm` with `-x` to create a local `Package.swift` next to the generated `xcframeworks`. Omit both options if you want framework bundles instead.
 
@@ -20,7 +20,7 @@ Use `-x` or `--xcframework` to build `xcframework` bundles. Use `--spm` with `-x
 If you maintain Xcode and the host tools yourself, call the direct script from the project root:
 
 ```
-./scripts/start-macos.sh -x --spm
+./macos.sh -x --spm
 ```
 
 The direct script uses the environment described in [macOS Prerequisites](macOS-Prerequisites).
@@ -30,8 +30,8 @@ The direct script uses the environment described in [macOS Prerequisites](macOS-
 The same macOS build options can be passed to both commands. For example:
 
 ```
-./nix-macos.sh -p xcode26 -x --spm --enable-freetype --enable-macos-avfoundation --disable-arm64
-./scripts/start-macos.sh -x --spm --enable-freetype --enable-macos-avfoundation --disable-arm64
+./nix-macos.sh -p xcode26 -x --spm --enable-lib-freetype --enable-lib-macos-avfoundation --disable-arch-arm64
+./macos.sh -x --spm --enable-lib-freetype --enable-lib-macos-avfoundation --disable-arch-arm64
 ```
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`.

@@ -72,7 +72,7 @@ The project root includes platform directories, top-level build scripts (`nix-an
     - The `function` scripts contain platform-specific bash functions
     - The `main` scripts are responsible for building an architecture for a platform
     - The `run` scripts execute the compilation scripts under the `android`, `apple`, `linux` and `web` folders
-    - The `start` scripts (`start-android.sh`, `start-ios.sh`, `start-linux.sh`, `start-macos.sh`, `start-tvos.sh`, `start-visionos.sh`, `start-web.sh` and `start-apple.sh`) are the per-platform build entry points. The top-level `nix-<platform>.sh` wrappers only prepare a `Nix` environment and then invoke them, so these scripts can be run directly to build without `Nix`, as long as the required toolchain is already available on the system
+    - The root build scripts (`android.sh`, `ios.sh`, `linux.sh`, `macos.sh`, `tvos.sh`, `visionos.sh`, `web.sh` and `apple.sh`) are the per-platform build entry points. The top-level `nix-<platform>.sh` wrappers only prepare a `Nix` environment and then invoke them, so these scripts can be run directly to build without `Nix`, as long as the required toolchain is already available on the system
     - The `source.sh` script contains external library repository URLs and their versions
     - The `variable.sh` script includes common variables used by all platforms
 

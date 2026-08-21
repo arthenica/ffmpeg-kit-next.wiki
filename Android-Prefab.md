@@ -13,7 +13,7 @@ Pass `--prefab` to the Android build entrypoint:
 The same option can be passed to the direct build script:
 
 ```
-./scripts/start-android.sh --prefab
+./android.sh --prefab
 ```
 
 The build still produces the normal local Maven repository under `prebuilt`, for example:

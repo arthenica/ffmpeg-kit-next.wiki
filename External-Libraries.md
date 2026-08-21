@@ -1,4 +1,4 @@
-`FFmpegKitNext` builds `FFmpegKit`, `FFmpeg` and optional external libraries. Enable optional libraries with `--enable-LIBRARY`, or use `--full` to enable the non-GPL set supported by the selected platform.
+`FFmpegKitNext` builds `FFmpegKit`, `FFmpeg` and optional external libraries. Enable optional libraries with `--enable-lib-LIBRARY`, or use `--enable-lib-all` to enable the non-GPL set supported by the selected platform.
 
 Dependencies listed below are enabled automatically by the build scripts when the parent library is enabled.
 
@@ -50,7 +50,7 @@ These libraries require `--enable-gpl`.
 
 | Library | Role | Auto-enabled dependencies |
 | --- | --- | --- |
-| `libvidstab` | Video stabilization filters through vid.stab (`--enable-libvidstab`). | - |
+| `libvidstab` | Video stabilization filters through vid.stab (`--enable-lib-libvidstab`). | - |
 | `rubberband` | Time-stretching and pitch-shifting audio filters. | `libsndfile`, `libsamplerate` |
 | `x264` | H.264 encoder. | - |
 | `x265` | HEVC/H.265 encoder. | - |

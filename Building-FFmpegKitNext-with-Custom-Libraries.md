@@ -7,18 +7,18 @@ Custom libraries work through two pieces:
 
 ### Custom Library Options
 
-Use `--enable-custom-library-[n]-...` options, where `[n]` starts at `1`. Use consecutive indexes when building more than one custom library; the scripts scan `1..20` and stop at the first missing `name`.
+Use `--enable-lib-custom-[n]-...` options, where `[n]` starts at `1`. Use consecutive indexes when building more than one custom library; the scripts scan `1..20` and stop at the first missing `name`.
 
 | Option | Required | Description |
 | --- | --- | --- |
-| `--enable-custom-library-[n]-name=value` | Yes | Library name. The source is downloaded to `src/<name>`, and the build script must be named `<name>.sh`. |
-| `--enable-custom-library-[n]-repo=value` | Yes | Git repository URL. |
-| `--enable-custom-library-[n]-repo-tag=value` | Tag or commit | Git tag to checkout. |
-| `--enable-custom-library-[n]-repo-commit=value` | Tag or commit | Git commit to checkout. |
-| `--enable-custom-library-[n]-package-config-file-name=value` | Yes | Name passed to `pkg-config`, usually the `.pc` file name without `.pc`. |
-| `--enable-custom-library-[n]-ffmpeg-enable-flag=value` | Yes | FFmpeg configure flag without the `--enable-` prefix. For example, `libfoo` becomes `--enable-libfoo`. |
-| `--enable-custom-library-[n]-license-file=value` | Yes | Path to the license file relative to `src/<name>`. |
-| `--enable-custom-library-[n]-uses-cpp` | Android only | Use this when the custom Android library requires `libc++`. |
+| `--enable-lib-custom-[n]-name=value` | Yes | Library name. The source is downloaded to `src/<name>`, and the build script must be named `<name>.sh`. |
+| `--enable-lib-custom-[n]-repo=value` | Yes | Git repository URL. |
+| `--enable-lib-custom-[n]-repo-tag=value` | Tag or commit | Git tag to checkout. |
+| `--enable-lib-custom-[n]-repo-commit=value` | Tag or commit | Git commit to checkout. |
+| `--enable-lib-custom-[n]-package-config-file-name=value` | Yes | Name passed to `pkg-config`, usually the `.pc` file name without `.pc`. |
+| `--enable-lib-custom-[n]-ffmpeg-enable-flag=value` | Yes | FFmpeg configure flag without the `--enable-` prefix. For example, `libfoo` becomes `--enable-libfoo`. |
+| `--enable-lib-custom-[n]-license-file=value` | Yes | Path to the license file relative to `src/<name>`. |
+| `--enable-lib-custom-[n]-uses-cpp` | Android only | Use this when the custom Android library requires `libc++`. |
 
 If the custom library is GPL or makes the resulting FFmpeg build GPL, also pass `--enable-gpl`.
 
@@ -56,32 +56,32 @@ Nix is the recommended way to provide the host toolchain:
 
 ```
 ./nix-android.sh -p android-r27d \
-  --enable-custom-library-1-name=libfoo \
-  --enable-custom-library-1-repo=https://example.com/libfoo.git \
-  --enable-custom-library-1-repo-tag=v1.0.0 \
-  --enable-custom-library-1-package-config-file-name=libfoo \
-  --enable-custom-library-1-ffmpeg-enable-flag=libfoo \
-  --enable-custom-library-1-license-file=LICENSE
+  --enable-lib-custom-1-name=libfoo \
+  --enable-lib-custom-1-repo=https://example.com/libfoo.git \
+  --enable-lib-custom-1-repo-tag=v1.0.0 \
+  --enable-lib-custom-1-package-config-file-name=libfoo \
+  --enable-lib-custom-1-ffmpeg-enable-flag=libfoo \
+  --enable-lib-custom-1-license-file=LICENSE
 ```
 
-If you manage the Android SDK/NDK yourself, pass the same options to the direct start script:
+If you manage the Android SDK/NDK yourself, pass the same options to the direct script:
 
 ```
-./scripts/start-android.sh \
-  --enable-custom-library-1-name=libfoo \
-  --enable-custom-library-1-repo=https://example.com/libfoo.git \
-  --enable-custom-library-1-repo-tag=v1.0.0 \
-  --enable-custom-library-1-package-config-file-name=libfoo \
-  --enable-custom-library-1-ffmpeg-enable-flag=libfoo \
-  --enable-custom-library-1-license-file=LICENSE
+./android.sh \
+  --enable-lib-custom-1-name=libfoo \
+  --enable-lib-custom-1-repo=https://example.com/libfoo.git \
+  --enable-lib-custom-1-repo-tag=v1.0.0 \
+  --enable-lib-custom-1-package-config-file-name=libfoo \
+  --enable-lib-custom-1-ffmpeg-enable-flag=libfoo \
+  --enable-lib-custom-1-license-file=LICENSE
 ```
 
-Use the matching `nix-<target>.sh` wrapper or `scripts/start-<target>.sh` script for other platforms.
+Use the matching `nix-<target>.sh` wrapper or root `<target>.sh` script for other platforms.
 
 ### Rebuilds and Redownloads
 
-- `--redownload-<name>` removes and re-clones `src/<name>`.
-- `--rebuild-<name>` rebuilds the custom library even if it is already installed under `prebuilt`.
-- `--reconf-<name>` sets `RECONF_<name>` for the build; the custom script must use that variable if it needs to regenerate Autotools files.
+- `--redownload-lib-<name>` removes and re-clones `src/<name>`.
+- `--rebuild-lib-<name>` rebuilds the custom library even if it is already installed under `prebuilt`.
+- `--reconf-lib-<name>` sets `RECONF_<name>` for the build; the custom script must use that variable if it needs to regenerate Autotools files.
 
 When a custom library definition is valid, the build prints it in the `Custom libraries:` summary and logs the detailed decisions to `build.log`.

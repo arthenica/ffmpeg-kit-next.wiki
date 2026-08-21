@@ -11,14 +11,14 @@ Use the Nix wrapper for normal builds, CI builds and reproducible host environme
 ./nix-android.sh -p android-r27d
 ```
 
-The wrapper enters the selected Nix profile and then calls `scripts/start-android.sh` inside that environment. Nix means the [Nix package manager](Nix), not NixOS. NixOS is not a supported Android build host.
+The wrapper enters the selected Nix profile and then calls `./android.sh` inside that environment. Nix means the [Nix package manager](Nix), not NixOS. NixOS is not a supported Android build host.
 
 ### Build Without Nix
 
 If you maintain the Android SDK, NDK, JDK and host tools yourself, call the direct script from the project root:
 
 ```
-./scripts/start-android.sh
+./android.sh
 ```
 
 The direct script uses the environment described in [Android Prerequisites](Android-Prerequisites), especially `ANDROID_SDK_ROOT`, `ANDROID_NDK_ROOT` and `JAVA_HOME`.
@@ -28,8 +28,8 @@ The direct script uses the environment described in [Android Prerequisites](Andr
 The same Android build options can be passed to both commands. For example:
 
 ```
-./nix-android.sh -p android-r27d --enable-libwebp --disable-arm-v7a-neon
-./scripts/start-android.sh --enable-libwebp --disable-arm-v7a-neon
+./nix-android.sh -p android-r27d --enable-lib-libwebp --disable-arch-arm-v7a-neon
+./android.sh --enable-lib-libwebp --disable-arch-arm-v7a-neon
 ```
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`.

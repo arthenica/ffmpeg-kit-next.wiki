@@ -1,7 +1,7 @@
 `FFmpegKitNext` uses these tvOS entrypoints:
 
 - Recommended Nix wrapper: `./nix-tvos.sh -p PROFILE [OPTION]... [VAR=VALUE]...`
-- Direct script: `./scripts/start-tvos.sh [OPTION]... [VAR=VALUE]...`
+- Direct script: `./tvos.sh [OPTION]... [VAR=VALUE]...`
 
 The build options are the same for both entrypoints. The Nix wrapper also supports `-p`, `--profile` and `--list-profiles`.
 
@@ -16,7 +16,7 @@ Usage with Nix:
 Usage without Nix:
 
 ```
-./scripts/start-tvos.sh [OPTION]... [VAR=VALUE]...
+./tvos.sh [OPTION]... [VAR=VALUE]...
 ```
 
 Specify environment variables as `VARIABLE=VALUE` to override default build options.
@@ -53,18 +53,18 @@ Specify environment variables as `VARIABLE=VALUE` to override default build opti
 
 | Option | Description |
 | :---- | :---- |
-| `--disable-arm64` | Do not build `arm64` |
-| `--disable-arm64-simulator` | Do not build `arm64-simulator` |
-| `--disable-x86-64` | Do not build `x86-64` |
+| `--disable-arch-arm64` | Do not build `arm64` |
+| `--disable-arch-arm64-simulator` | Do not build `arm64-simulator` |
+| `--disable-arch-x86-64` | Do not build `x86-64` |
 
 ### Platform Libraries
 
 ```
---enable-tvos-audiotoolbox
---enable-tvos-bzip2
---enable-tvos-videotoolbox
---enable-tvos-zlib
---enable-tvos-libiconv
+--enable-lib-tvos-audiotoolbox
+--enable-lib-tvos-bzip2
+--enable-lib-tvos-videotoolbox
+--enable-lib-tvos-zlib
+--enable-lib-tvos-libiconv
 ```
 
 ### Common External Libraries
@@ -72,57 +72,57 @@ Specify environment variables as `VARIABLE=VALUE` to override default build opti
 Each option enables the matching external library.
 
 ```
---full
---enable-chromaprint
---enable-dav1d
---enable-fontconfig
---enable-freetype
---enable-fribidi
---enable-gmp
---enable-gnutls
---enable-harfbuzz
---enable-kvazaar
---enable-lame
---enable-libaom
---enable-libass
---enable-libjxl
---enable-liblc3
---enable-libsvtav1
---enable-libilbc
---enable-libtheora
---enable-libvorbis
---enable-libvpx
---enable-libwebp
---enable-libxml2
---enable-opencore-amr
---enable-openh264
---enable-openssl
---enable-opus
---enable-sdl
---enable-shine
---enable-snappy
---enable-soxr
---enable-speex
---enable-srt
---enable-tesseract
---enable-twolame
---enable-vo-amrwbenc
---enable-vvenc
---enable-zimg
+--enable-lib-all
+--enable-lib-chromaprint
+--enable-lib-dav1d
+--enable-lib-fontconfig
+--enable-lib-freetype
+--enable-lib-fribidi
+--enable-lib-gmp
+--enable-lib-gnutls
+--enable-lib-harfbuzz
+--enable-lib-kvazaar
+--enable-lib-lame
+--enable-lib-libaom
+--enable-lib-libass
+--enable-lib-libjxl
+--enable-lib-liblc3
+--enable-lib-libsvtav1
+--enable-lib-libilbc
+--enable-lib-libtheora
+--enable-lib-libvorbis
+--enable-lib-libvpx
+--enable-lib-libwebp
+--enable-lib-libxml2
+--enable-lib-opencore-amr
+--enable-lib-openh264
+--enable-lib-openssl
+--enable-lib-opus
+--enable-lib-sdl
+--enable-lib-shine
+--enable-lib-snappy
+--enable-lib-soxr
+--enable-lib-speex
+--enable-lib-srt
+--enable-lib-tesseract
+--enable-lib-twolame
+--enable-lib-vo-amrwbenc
+--enable-lib-vvenc
+--enable-lib-zimg
 ```
 
-`--full` enables all non-GPL external libraries. With `--enable-gpl`, it also enables GPL libraries.
+`--enable-lib-all` enables all non-GPL external libraries. With `--enable-gpl`, it also enables GPL libraries.
 
 ### GPL Libraries
 
 These options require `--enable-gpl`.
 
 ```
---enable-libvidstab
---enable-rubberband
---enable-x264
---enable-x265
---enable-xvidcore
+--enable-lib-libvidstab
+--enable-lib-rubberband
+--enable-lib-x264
+--enable-lib-x265
+--enable-lib-xvidcore
 ```
 
 ### Custom Libraries
@@ -131,24 +131,24 @@ Custom library indexes start at `1` and must be consecutive.
 
 | Option | Description |
 | :---- | :---- |
-| `--enable-custom-library-[n]-name=value` | Name of the custom library |
-| `--enable-custom-library-[n]-repo=value` | Git repository of the source code |
-| `--enable-custom-library-[n]-repo-commit=value` | Git commit to download |
-| `--enable-custom-library-[n]-repo-tag=value` | Git tag to download |
-| `--enable-custom-library-[n]-package-config-file-name=value` | Package config file installed by the custom build script |
-| `--enable-custom-library-[n]-ffmpeg-enable-flag=value` | Library name used by FFmpeg configure |
-| `--enable-custom-library-[n]-license-file=value` | License file path relative to the library source folder |
+| `--enable-lib-custom-[n]-name=value` | Name of the custom library |
+| `--enable-lib-custom-[n]-repo=value` | Git repository of the source code |
+| `--enable-lib-custom-[n]-repo-commit=value` | Git commit to download |
+| `--enable-lib-custom-[n]-repo-tag=value` | Git tag to download |
+| `--enable-lib-custom-[n]-package-config-file-name=value` | Package config file installed by the custom build script |
+| `--enable-lib-custom-[n]-ffmpeg-enable-flag=value` | Library name used by FFmpeg configure |
+| `--enable-lib-custom-[n]-license-file=value` | License file path relative to the library source folder |
 
 ### Advanced Options
 
 | Option | Description |
 | :---- | :---- |
-| `--reconf-LIBRARY` | Run autoreconf before building `LIBRARY` |
-| `--redownload-LIBRARY` | Download `LIBRARY` even if it is already downloaded |
-| `--rebuild-LIBRARY` | Build `LIBRARY` even if it is already built |
-| `--skip-LIBRARY` | Skip `LIBRARY` during the build |
-| `--disable-lib-LIBRARY` | Disable `LIBRARY` after enabled-library resolution |
-| `--version-LIBRARY=n` | Override default `LIBRARY` version |
+| `--reconf-lib-LIBRARY` | Run autoreconf before building `LIBRARY` |
+| `--redownload-lib-LIBRARY` | Download `LIBRARY` even if it is already downloaded |
+| `--rebuild-lib-LIBRARY` | Build `LIBRARY` even if it is already built |
+| `--disable-lib-LIBRARY` | Disable `LIBRARY` without disabling its dependencies |
+| `--disable-lib-with-deps-LIBRARY` | Disable `LIBRARY` and its dependencies |
+| `--lib-version-LIBRARY=n` | Override default `LIBRARY` version |
 | `--no-framework` | Do not build framework or `xcframework` bundles |
 | `--no-bitcode` | Do not embed bitcode in bundles |
 | `--no-output-redirection` | Print build output directly instead of redirecting detailed output to `build.log` |

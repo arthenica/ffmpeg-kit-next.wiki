@@ -12,7 +12,7 @@ INFO: Using PKG_CONFIG_LIBDIR at /nix/store/lhv5bqfm5ywzrwqf0zyzk5gr88z5yy71-zli
 INFO: Active path: /Applications/Xcode.app/Contents/Developer
 INFO: CC: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
 INFO: Using SDK 26.2 by Xcode provided at /Applications/Xcode.app/Contents/Developer
-INFO: Build options: --enable-harfbuzz --enable-libass --disable-arm64e -x --spm
+INFO: Build options: --enable-lib-harfbuzz --enable-lib-libass --disable-arch-arm64e -x --spm
 INFO: Disabled armv7 architecture which is not supported with Min iOS Target 12.1 and Min Mac Catalyst Target 14.0 on iOS SDK 26.2
 INFO: Disabled armv7s architecture which is not supported with Min iOS Target 12.1 and Min Mac Catalyst Target 14.0 on iOS SDK 26.2
 INFO: Disabled i386 architecture which is not supported with Min iOS Target 12.1 and Min Mac Catalyst Target 14.0 on iOS SDK 26.2

@@ -13,7 +13,7 @@ Use the Nix wrapper for normal builds, CI builds and reproducible host environme
 ./nix-ios.sh -p xcode26 -x --spm
 ```
 
-The wrapper enters the selected Nix profile and then calls `scripts/start-ios.sh` inside that environment.
+The wrapper enters the selected Nix profile and then calls `./ios.sh` inside that environment.
 
 Use `-x` or `--xcframework` to build `xcframework` bundles. Use `--spm` with `-x` to create a local `Package.swift` next to the generated `xcframeworks`. Omit both options if you want framework bundles instead.
 
@@ -22,7 +22,7 @@ Use `-x` or `--xcframework` to build `xcframework` bundles. Use `--spm` with `-x
 If you maintain Xcode and the host tools yourself, call the direct script from the project root:
 
 ```
-./scripts/start-ios.sh -x --spm
+./ios.sh -x --spm
 ```
 
 The direct script uses the environment described in [iOS Prerequisites](iOS-Prerequisites).
@@ -32,8 +32,8 @@ The direct script uses the environment described in [iOS Prerequisites](iOS-Prer
 The same iOS build options can be passed to both commands. For example:
 
 ```
-./nix-ios.sh -p xcode26 -x --spm --enable-fontconfig --disable-arm64e
-./scripts/start-ios.sh -x --spm --enable-fontconfig --disable-arm64e
+./nix-ios.sh -p xcode26 -x --spm --enable-lib-fontconfig --disable-arch-arm64e
+./ios.sh -x --spm --enable-lib-fontconfig --disable-arch-arm64e
 ```
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`.

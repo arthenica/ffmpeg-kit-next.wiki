@@ -7,7 +7,7 @@ The size of an `FFmpegKitNext` binary is mainly controlled by four things:
 
 `FFmpegKitNext` already builds for size by default: optional external libraries are disabled unless requested, `FFmpeg` programs and documentation are disabled, `--enable-small` is used, and release builds strip debug information.
 
-The examples below use Nix wrappers. If you manage the host SDK/toolchain yourself, pass the same build options to the matching `scripts/start-<target>.sh` script.
+The examples below use Nix wrappers. If you manage the host SDK/toolchain yourself, pass the same build options to the matching root `<target>.sh` script.
 
 ### Build fewer architectures
 
@@ -17,26 +17,26 @@ For example, an Android app that only ships `arm64-v8a` can disable the other An
 
 ```
 ./nix-android.sh -p android-r27d \
-  --disable-arm-v7a \
-  --disable-arm-v7a-neon \
-  --disable-x86 \
-  --disable-x86-64
+  --disable-arch-arm-v7a \
+  --disable-arch-arm-v7a-neon \
+  --disable-arch-x86 \
+  --disable-arch-x86-64
 ```
 
 For Apple platforms, use the matching platform script and disable simulator, Mac Catalyst or extra CPU slices you do not need. Run `--help` on the script you use to see the exact architecture names.
 
 ### Enable fewer external libraries
 
-Do not use `--full` unless you really need most external libraries. Start from the default build and add only the libraries required by your commands.
+Do not use `--enable-lib-all` unless you really need most external libraries. Start from the default build and add only the libraries required by your commands.
 
 ```
-./nix-android.sh -p android-r27d --enable-libwebp
+./nix-android.sh -p android-r27d --enable-lib-libwebp
 ```
 
-If you start from `--full`, remove unused libraries with `--disable-lib-LIBRARY`.
+If you start from `--enable-lib-all`, remove unused libraries and their dependencies with `--disable-lib-with-deps-LIBRARY`.
 
 ```
-./nix-android.sh -p android-r27d --full --disable-lib-tesseract --disable-lib-libjxl
+./nix-android.sh -p android-r27d --enable-lib-all --disable-lib-with-deps-tesseract --disable-lib-with-deps-libjxl
 ```
 
 Use the same rule for GPL libraries: enable `--enable-gpl` and GPL libraries only when your application needs them.

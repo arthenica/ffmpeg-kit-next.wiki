@@ -73,11 +73,11 @@ ${BUILT_PRODUCTS_DIR}/${FRAMEWORKS_FOLDER_PATH}/ffmpegkit.framework/strip-framew
 Always link `ffmpegkit` together with all generated FFmpeg libraries listed above. If your build enables platform/system
 options, Xcode may also need the corresponding Apple framework or system library:
 
-- `--enable-tvos-audiotoolbox`: `AudioToolbox`
-- `--enable-tvos-bzip2`: `libbz2`
-- `--enable-tvos-libiconv`: `libiconv`
-- `--enable-tvos-videotoolbox`: `VideoToolbox`
-- `--enable-tvos-zlib`: `libz`
+- `--enable-lib-tvos-audiotoolbox`: `AudioToolbox`
+- `--enable-lib-tvos-bzip2`: `libbz2`
+- `--enable-lib-tvos-libiconv`: `libiconv`
+- `--enable-lib-tvos-videotoolbox`: `VideoToolbox`
+- `--enable-lib-tvos-zlib`: `libz`
 
 Some external library combinations may add more link requirements. For example, `rubberband` and `tesseract` link
 `Accelerate`.

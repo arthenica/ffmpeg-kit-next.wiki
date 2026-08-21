@@ -2,7 +2,7 @@ There are two ways to build `FFmpegKitNext`:
 
 - **[Building with Nix](https://github.com/arthenica/ffmpeg-kit-next/wiki/Building-with-Nix) (recommended)** — Uses the [Nix package manager](Nix) to provide pinned build tools, inputs and toolchains on supported hosts. NixOS is not required and is not a supported build host.
 
-- **[Building without Nix](https://github.com/arthenica/ffmpeg-kit-next/wiki/Building-without-Nix)** — Runs the `start-<platform>.sh` scripts under the `scripts` folder directly. This works, but it relies on you installing the platform-specific dependencies yourself, and the resulting toolchain is not guaranteed to match ours.
+- **[Building without Nix](https://github.com/arthenica/ffmpeg-kit-next/wiki/Building-without-Nix)** — Runs the root `<platform>.sh` scripts directly. This works, but it relies on you installing the platform-specific dependencies yourself, and the resulting toolchain is not guaranteed to match ours.
 
 After a successful build, the compiled `FFmpeg` and `FFmpegKitNext` libraries are placed under the `prebuilt` directory. The [Project Layout](https://github.com/arthenica/ffmpeg-kit-next/wiki/Project-Layout) wiki page lists where the binaries for each platform end up within `prebuilt`.
 

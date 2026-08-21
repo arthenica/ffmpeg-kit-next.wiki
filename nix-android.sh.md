@@ -1,7 +1,7 @@
 `FFmpegKitNext` uses these Android entrypoints:
 
 - Recommended Nix wrapper: `./nix-android.sh -p PROFILE [OPTION]... [VAR=VALUE]...`
-- Direct script: `./scripts/start-android.sh [OPTION]... [VAR=VALUE]...`
+- Direct script: `./android.sh [OPTION]... [VAR=VALUE]...`
 
 The build options are the same for both entrypoints. The Nix wrapper also supports `-p`, `--profile` and `--list-profiles`.
 
@@ -18,7 +18,7 @@ Usage with Nix:
 Usage without Nix:
 
 ```
-./scripts/start-android.sh [OPTION]... [VAR=VALUE]...
+./android.sh [OPTION]... [VAR=VALUE]...
 ```
 
 Specify environment variables as `VARIABLE=VALUE` to override default build options.
@@ -54,56 +54,56 @@ Specify environment variables as `VARIABLE=VALUE` to override default build opti
 
 | Option | Description |
 | :---- | :---- |
-| `--disable-arm-v7a` | Do not build `armeabi-v7a` |
-| `--disable-arm-v7a-neon` | Do not build `armeabi-v7a-neon` |
-| `--disable-arm64-v8a` | Do not build `arm64-v8a` |
-| `--disable-x86` | Do not build `x86` |
-| `--disable-x86-64` | Do not build `x86_64` |
+| `--disable-arch-arm-v7a` | Do not build `armeabi-v7a` |
+| `--disable-arch-arm-v7a-neon` | Do not build `armeabi-v7a-neon` |
+| `--disable-arch-arm64-v8a` | Do not build `arm64-v8a` |
+| `--disable-arch-x86` | Do not build `x86` |
+| `--disable-arch-x86-64` | Do not build `x86_64` |
 
 ### Libraries
 
 | Option | Description |
 | :---- | :---- |
-| `--full` | Enable all non-GPL external libraries. With `--enable-gpl`, also enables GPL libraries |
-| `--enable-android-media-codec` | Build with built-in Android MediaCodec support |
-| `--enable-android-zlib` | Build with built-in Android zlib support |
-| `--enable-chromaprint` | Build with chromaprint |
-| `--enable-dav1d` | Build with dav1d |
-| `--enable-fontconfig` | Build with fontconfig |
-| `--enable-freetype` | Build with freetype |
-| `--enable-fribidi` | Build with fribidi |
-| `--enable-gmp` | Build with gmp |
-| `--enable-gnutls` | Build with gnutls |
-| `--enable-harfbuzz` | Build with harfbuzz |
-| `--enable-kvazaar` | Build with kvazaar |
-| `--enable-lame` | Build with lame |
-| `--enable-libaom` | Build with libaom |
-| `--enable-libass` | Build with libass |
-| `--enable-libiconv` | Build with libiconv |
-| `--enable-libilbc` | Build with libilbc |
-| `--enable-libjxl` | Build with libjxl |
-| `--enable-liblc3` | Build with liblc3 |
-| `--enable-libsvtav1` | Build with libsvtav1 |
-| `--enable-libtheora` | Build with libtheora |
-| `--enable-libvorbis` | Build with libvorbis |
-| `--enable-libvpx` | Build with libvpx |
-| `--enable-libwebp` | Build with libwebp |
-| `--enable-libxml2` | Build with libxml2 |
-| `--enable-opencore-amr` | Build with opencore-amr |
-| `--enable-openh264` | Build with openh264 |
-| `--enable-openssl` | Build with openssl |
-| `--enable-opus` | Build with opus |
-| `--enable-sdl` | Build with sdl |
-| `--enable-shine` | Build with shine |
-| `--enable-snappy` | Build with snappy |
-| `--enable-soxr` | Build with soxr |
-| `--enable-speex` | Build with speex |
-| `--enable-srt` | Build with srt |
-| `--enable-tesseract` | Build with tesseract |
-| `--enable-twolame` | Build with twolame |
-| `--enable-vo-amrwbenc` | Build with vo-amrwbenc |
-| `--enable-vvenc` | Build with vvenc |
-| `--enable-zimg` | Build with zimg |
+| `--enable-lib-all` | Enable all non-GPL external libraries. With `--enable-gpl`, also enables GPL libraries |
+| `--enable-lib-android-media-codec` | Build with built-in Android MediaCodec support |
+| `--enable-lib-android-zlib` | Build with built-in Android zlib support |
+| `--enable-lib-chromaprint` | Build with chromaprint |
+| `--enable-lib-dav1d` | Build with dav1d |
+| `--enable-lib-fontconfig` | Build with fontconfig |
+| `--enable-lib-freetype` | Build with freetype |
+| `--enable-lib-fribidi` | Build with fribidi |
+| `--enable-lib-gmp` | Build with gmp |
+| `--enable-lib-gnutls` | Build with gnutls |
+| `--enable-lib-harfbuzz` | Build with harfbuzz |
+| `--enable-lib-kvazaar` | Build with kvazaar |
+| `--enable-lib-lame` | Build with lame |
+| `--enable-lib-libaom` | Build with libaom |
+| `--enable-lib-libass` | Build with libass |
+| `--enable-lib-libiconv` | Build with libiconv |
+| `--enable-lib-libilbc` | Build with libilbc |
+| `--enable-lib-libjxl` | Build with libjxl |
+| `--enable-lib-liblc3` | Build with liblc3 |
+| `--enable-lib-libsvtav1` | Build with libsvtav1 |
+| `--enable-lib-libtheora` | Build with libtheora |
+| `--enable-lib-libvorbis` | Build with libvorbis |
+| `--enable-lib-libvpx` | Build with libvpx |
+| `--enable-lib-libwebp` | Build with libwebp |
+| `--enable-lib-libxml2` | Build with libxml2 |
+| `--enable-lib-opencore-amr` | Build with opencore-amr |
+| `--enable-lib-openh264` | Build with openh264 |
+| `--enable-lib-openssl` | Build with openssl |
+| `--enable-lib-opus` | Build with opus |
+| `--enable-lib-sdl` | Build with sdl |
+| `--enable-lib-shine` | Build with shine |
+| `--enable-lib-snappy` | Build with snappy |
+| `--enable-lib-soxr` | Build with soxr |
+| `--enable-lib-speex` | Build with speex |
+| `--enable-lib-srt` | Build with srt |
+| `--enable-lib-tesseract` | Build with tesseract |
+| `--enable-lib-twolame` | Build with twolame |
+| `--enable-lib-vo-amrwbenc` | Build with vo-amrwbenc |
+| `--enable-lib-vvenc` | Build with vvenc |
+| `--enable-lib-zimg` | Build with zimg |
 
 ### GPL Libraries
 
@@ -111,11 +111,11 @@ These options require `--enable-gpl`.
 
 | Option | Description |
 | :---- | :---- |
-| `--enable-libvidstab` | Build with libvidstab |
-| `--enable-rubberband` | Build with rubberband |
-| `--enable-x264` | Build with x264 |
-| `--enable-x265` | Build with x265 |
-| `--enable-xvidcore` | Build with xvidcore |
+| `--enable-lib-libvidstab` | Build with libvidstab |
+| `--enable-lib-rubberband` | Build with rubberband |
+| `--enable-lib-x264` | Build with x264 |
+| `--enable-lib-x265` | Build with x265 |
+| `--enable-lib-xvidcore` | Build with xvidcore |
 
 ### Custom Libraries
 
@@ -123,25 +123,25 @@ Custom library indexes start at `1` and must be consecutive.
 
 | Option | Description |
 | :---- | :---- |
-| `--enable-custom-library-[n]-name=value` | Name of the custom library |
-| `--enable-custom-library-[n]-repo=value` | Git repository of the source code |
-| `--enable-custom-library-[n]-repo-commit=value` | Git commit to download |
-| `--enable-custom-library-[n]-repo-tag=value` | Git tag to download |
-| `--enable-custom-library-[n]-package-config-file-name=value` | Package config file installed by the custom build script |
-| `--enable-custom-library-[n]-ffmpeg-enable-flag=value` | Library name used by FFmpeg configure |
-| `--enable-custom-library-[n]-license-file=value` | License file path relative to the library source folder |
-| `--enable-custom-library-[n]-uses-cpp` | Mark the custom library as requiring libc++ |
+| `--enable-lib-custom-[n]-name=value` | Name of the custom library |
+| `--enable-lib-custom-[n]-repo=value` | Git repository of the source code |
+| `--enable-lib-custom-[n]-repo-commit=value` | Git commit to download |
+| `--enable-lib-custom-[n]-repo-tag=value` | Git tag to download |
+| `--enable-lib-custom-[n]-package-config-file-name=value` | Package config file installed by the custom build script |
+| `--enable-lib-custom-[n]-ffmpeg-enable-flag=value` | Library name used by FFmpeg configure |
+| `--enable-lib-custom-[n]-license-file=value` | License file path relative to the library source folder |
+| `--enable-lib-custom-[n]-uses-cpp` | Mark the custom library as requiring libc++ |
 
 ### Advanced Options
 
 | Option | Description |
 | :---- | :---- |
-| `--reconf-LIBRARY` | Run autoreconf before building `LIBRARY` |
-| `--redownload-LIBRARY` | Download `LIBRARY` even if it is already downloaded |
-| `--rebuild-LIBRARY` | Build `LIBRARY` even if it is already built |
-| `--skip-LIBRARY` | Skip `LIBRARY` during the build |
-| `--disable-lib-LIBRARY` | Disable `LIBRARY` after enabled-library resolution |
-| `--version-LIBRARY=n` | Override default `LIBRARY` version |
+| `--reconf-lib-LIBRARY` | Run autoreconf before building `LIBRARY` |
+| `--redownload-lib-LIBRARY` | Download `LIBRARY` even if it is already downloaded |
+| `--rebuild-lib-LIBRARY` | Build `LIBRARY` even if it is already built |
+| `--disable-lib-LIBRARY` | Disable `LIBRARY` without disabling its dependencies |
+| `--disable-lib-with-deps-LIBRARY` | Disable `LIBRARY` and its dependencies |
+| `--lib-version-LIBRARY=n` | Override default `LIBRARY` version |
 | `--no-archive` | Do not build the Android archive |
 | `--prefab` | Add a Prefab payload to the AAR for native/CMake consumers |
 | `--no-output-redirection` | Print build output directly instead of redirecting detailed output to `build.log` |

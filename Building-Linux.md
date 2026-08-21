@@ -11,14 +11,14 @@ Use the Nix wrapper for normal builds, CI builds and reproducible host environme
 ./nix-linux.sh -p <linux-profile>
 ```
 
-The Linux profile name is generated from the host glibc version and is printed by `--list-profiles`. The wrapper enters the selected Nix profile and then calls `scripts/start-linux.sh` inside that environment.
+The Linux profile name is generated from the host glibc version and is printed by `--list-profiles`. The wrapper enters the selected Nix profile and then calls `./linux.sh` inside that environment.
 
 ### Build Without Nix
 
 If you maintain the compiler toolchain and host tools yourself, call the direct script from the project root:
 
 ```
-./scripts/start-linux.sh
+./linux.sh
 ```
 
 The direct script uses the environment described in [Linux Prerequisites](Linux-Prerequisites).
@@ -28,8 +28,8 @@ The direct script uses the environment described in [Linux Prerequisites](Linux-
 The same Linux build options can be passed to both commands. For example:
 
 ```
-./nix-linux.sh -p <linux-profile> --enable-libjxl --enable-linux-fontconfig
-./scripts/start-linux.sh --enable-libjxl --enable-linux-fontconfig
+./nix-linux.sh -p <linux-profile> --enable-lib-libjxl --enable-lib-linux-fontconfig
+./linux.sh --enable-lib-libjxl --enable-lib-linux-fontconfig
 ```
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `linux-x265`, `linux-xvidcore`, `linux-libvidstab` or `linux-rubberband`.

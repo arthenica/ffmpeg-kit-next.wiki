@@ -11,7 +11,7 @@ Use the Nix wrapper for normal builds, CI builds and reproducible host environme
 ./nix-tvos.sh -p xcode26 -x --spm
 ```
 
-The wrapper enters the selected Nix profile and then calls `scripts/start-tvos.sh` inside that environment.
+The wrapper enters the selected Nix profile and then calls `./tvos.sh` inside that environment.
 
 Use `-x` or `--xcframework` to build `xcframework` bundles. Use `--spm` with `-x` to create a local `Package.swift` next to the generated `xcframeworks`. Omit both options if you want framework bundles instead.
 
@@ -20,7 +20,7 @@ Use `-x` or `--xcframework` to build `xcframework` bundles. Use `--spm` with `-x
 If you maintain Xcode and the host tools yourself, call the direct script from the project root:
 
 ```
-./scripts/start-tvos.sh -x --spm
+./tvos.sh -x --spm
 ```
 
 The direct script uses the environment described in [tvOS Prerequisites](tvOS-Prerequisites).
@@ -30,8 +30,8 @@ The direct script uses the environment described in [tvOS Prerequisites](tvOS-Pr
 The same tvOS build options can be passed to both commands. For example:
 
 ```
-./nix-tvos.sh -p xcode26 -x --spm --enable-dav1d --enable-libvpx --disable-arm64-simulator
-./scripts/start-tvos.sh -x --spm --enable-dav1d --enable-libvpx --disable-arm64-simulator
+./nix-tvos.sh -p xcode26 -x --spm --enable-lib-dav1d --enable-lib-libvpx --disable-arch-arm64-simulator
+./tvos.sh -x --spm --enable-lib-dav1d --enable-lib-libvpx --disable-arch-arm64-simulator
 ```
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`.

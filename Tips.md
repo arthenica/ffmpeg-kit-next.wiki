@@ -114,26 +114,26 @@ On iOS, iPadOS and macOS, Flutter and React Native use the local plugin podspecs
 
 Filters, encoders, decoders, protocols and external-library-backed formats are decided when `FFmpegKitNext` is built. Application code cannot enable a missing FFmpeg feature at runtime.
 
-Use `--enable-<library>` options or `--full` while building. Use `--enable-gpl` when you intentionally enable GPL-licensed libraries.
+Use `--enable-lib-<library>` options or `--enable-lib-all` while building. Use `--enable-gpl` when you intentionally enable GPL-licensed libraries.
 
 Nix wrappers are the recommended entry points because they provide the build environment:
 
 ```sh
-./nix-android.sh -p android-r27d --enable-libass --enable-freetype --enable-fontconfig
-./nix-ios.sh -p xcode26 --enable-libass --enable-freetype --enable-fontconfig
+./nix-android.sh -p android-r27d --enable-lib-libass --enable-lib-freetype --enable-lib-fontconfig
+./nix-ios.sh -p xcode26 --enable-lib-libass --enable-lib-freetype --enable-lib-fontconfig
 ```
 
 Calling the direct platform scripts is still supported when you provide the required SDK, toolchain and host tools yourself:
 
 ```sh
-./scripts/start-android.sh --enable-libass --enable-freetype --enable-fontconfig
-./scripts/start-ios.sh --enable-libass --enable-freetype --enable-fontconfig
+./android.sh --enable-lib-libass --enable-lib-freetype --enable-lib-fontconfig
+./ios.sh --enable-lib-libass --enable-lib-freetype --enable-lib-fontconfig
 ```
 
 Linux built-in feature options use `linux-` names, for example:
 
 ```sh
-./nix-linux.sh -p linux-x86_64-glibc-2_40 --enable-linux-libass --enable-linux-freetype --enable-linux-fontconfig
+./nix-linux.sh -p linux-x86_64-glibc-2_40 --enable-lib-linux-libass --enable-lib-linux-freetype --enable-lib-linux-fontconfig
 ```
 
 At runtime, check what your binary actually contains with `Packages.getExternalLibraries()` rather than assuming a package variant.
@@ -150,7 +150,7 @@ final libraries = await Packages.getExternalLibraries();
 
 #### 5. Burning subtitles requires both the right build and fonts
 
-The `subtitles` filter depends on `libass`. Build with `--enable-libass` when you want to burn subtitle files into video. In the build scripts, enabling `libass` also enables the font-related dependencies it needs, including `fontconfig`, `freetype`, `fribidi` and `harfbuzz`.
+The `subtitles` filter depends on `libass`. Build with `--enable-lib-libass` when you want to burn subtitle files into video. In the build scripts, enabling `libass` also enables the font-related dependencies it needs, including `fontconfig`, `freetype`, `fribidi` and `harfbuzz`.
 
 Android does not provide a default `fontconfig` setup for applications. If fonts are not registered, subtitle rendering may fail or may complete without drawing the expected text. Register system fonts and any custom font directory before running the command.
 
@@ -177,8 +177,8 @@ No such filter: 'drawtext'
 your FFmpeg binary was built without the libraries required by the `drawtext` filter. Rebuild with `freetype` and `harfbuzz` enabled.
 
 ```sh
-./nix-android.sh -p android-r27d --enable-freetype --enable-harfbuzz
-./scripts/start-android.sh --enable-freetype --enable-harfbuzz
+./nix-android.sh -p android-r27d --enable-lib-freetype --enable-lib-harfbuzz
+./android.sh --enable-lib-freetype --enable-lib-harfbuzz
 ```
 
 If the filter exists but font family lookup fails with an error like:

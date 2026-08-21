@@ -20,7 +20,7 @@ The printed Linux profile provides the compiler toolchain and host build tools u
 
 No separate compiler, Autotools, CMake, Meson, Ninja, `pkg-config` or gettext installation is normally required when using this profile.
 
-Linux `--enable-linux-*` options use system development packages through `pkg-config`. If you enable one of those options, install the corresponding system `-dev` package on the host.
+Linux `--enable-lib-linux-*` options use system development packages through `pkg-config`. If you enable one of those options, install the corresponding system `-dev` package on the host.
 
 ### Requirements Without Nix
 
@@ -32,44 +32,44 @@ Install the host build tools used by the scripts. Package names vary by distribu
 bash git curl wget zip unzip tar gzip xz-utils make sed grep which autoconf automake libtool pkg-config gettext cmake bison meson ninja-build nasm yasm gperf python3 perl ruby patch file find doxygen clang llvm lld gcc gawk rsync tcl texinfo ragel groff gtk-doc-tools
 ```
 
-RapidJSON is downloaded by `scripts/start-linux.sh`; a distro-provided RapidJSON development package is not required for the normal build flow.
+RapidJSON is downloaded by `./linux.sh`; a distro-provided RapidJSON development package is not required for the normal build flow.
 
 ### Optional System Libraries
 
-Install these development packages only when enabling the matching `--enable-linux-*` option. Debian/Ubuntu package names are shown as examples.
+Install these development packages only when enabling the matching `--enable-lib-linux-*` option. Debian/Ubuntu package names are shown as examples.
 
 | Build option | Debian/Ubuntu package examples |
 | :---- | :---- |
-| `--enable-linux-alsa` | `libasound2-dev` |
-| `--enable-linux-fontconfig` | `libfontconfig1-dev` |
-| `--enable-linux-freetype` | `libfreetype-dev` |
-| `--enable-linux-fribidi` | `libfribidi-dev` |
-| `--enable-linux-gmp` | `libgmp-dev` |
-| `--enable-linux-gnutls` | `libgnutls28-dev` |
-| `--enable-linux-harfbuzz` | `libharfbuzz-dev` |
-| `--enable-linux-lame` | `libmp3lame-dev` |
-| `--enable-linux-libass` | `libass-dev` |
-| `--enable-linux-libiconv` | provided by glibc on Debian/Ubuntu; no separate package is normally needed |
-| `--enable-linux-libtheora` | `libtheora-dev` |
-| `--enable-linux-libvorbis` | `libvorbis-dev` |
-| `--enable-linux-libvpx` | `libvpx-dev` |
-| `--enable-linux-libwebp` | `libwebp-dev` |
-| `--enable-linux-libxml2` | `libxml2-dev` |
-| `--enable-linux-opencl` | `ocl-icd-opencl-dev`, `opencl-headers` |
-| `--enable-linux-opencore-amr` | `libopencore-amrnb-dev`, `libopencore-amrwb-dev` |
-| `--enable-linux-opus` | `libopus-dev` |
-| `--enable-linux-sdl` | `libsdl2-dev` |
-| `--enable-linux-shine` | `libshine-dev` |
-| `--enable-linux-snappy` | `libsnappy-dev` |
-| `--enable-linux-soxr` | `libsoxr-dev` |
-| `--enable-linux-speex` | `libspeex-dev` |
-| `--enable-linux-tesseract` | `libtesseract-dev` |
-| `--enable-linux-twolame` | `libtwolame-dev` |
-| `--enable-linux-vaapi` | `libva-dev` |
-| `--enable-linux-v4l2` | `libv4l-dev` |
-| `--enable-linux-vo-amrwbenc` | `libvo-amrwbenc-dev` |
-| `--enable-linux-zlib` | `zlib1g-dev` |
-| `--enable-linux-libvidstab` | `libvidstab-dev` |
-| `--enable-linux-rubberband` | `librubberband-dev` |
-| `--enable-linux-x265` | `libx265-dev` |
-| `--enable-linux-xvidcore` | `libxvidcore-dev` |
+| `--enable-lib-linux-alsa` | `libasound2-dev` |
+| `--enable-lib-linux-fontconfig` | `libfontconfig1-dev` |
+| `--enable-lib-linux-freetype` | `libfreetype-dev` |
+| `--enable-lib-linux-fribidi` | `libfribidi-dev` |
+| `--enable-lib-linux-gmp` | `libgmp-dev` |
+| `--enable-lib-linux-gnutls` | `libgnutls28-dev` |
+| `--enable-lib-linux-harfbuzz` | `libharfbuzz-dev` |
+| `--enable-lib-linux-lame` | `libmp3lame-dev` |
+| `--enable-lib-linux-libass` | `libass-dev` |
+| `--enable-lib-linux-libiconv` | provided by glibc on Debian/Ubuntu; no separate package is normally needed |
+| `--enable-lib-linux-libtheora` | `libtheora-dev` |
+| `--enable-lib-linux-libvorbis` | `libvorbis-dev` |
+| `--enable-lib-linux-libvpx` | `libvpx-dev` |
+| `--enable-lib-linux-libwebp` | `libwebp-dev` |
+| `--enable-lib-linux-libxml2` | `libxml2-dev` |
+| `--enable-lib-linux-opencl` | `ocl-icd-opencl-dev`, `opencl-headers` |
+| `--enable-lib-linux-opencore-amr` | `libopencore-amrnb-dev`, `libopencore-amrwb-dev` |
+| `--enable-lib-linux-opus` | `libopus-dev` |
+| `--enable-lib-linux-sdl` | `libsdl2-dev` |
+| `--enable-lib-linux-shine` | `libshine-dev` |
+| `--enable-lib-linux-snappy` | `libsnappy-dev` |
+| `--enable-lib-linux-soxr` | `libsoxr-dev` |
+| `--enable-lib-linux-speex` | `libspeex-dev` |
+| `--enable-lib-linux-tesseract` | `libtesseract-dev` |
+| `--enable-lib-linux-twolame` | `libtwolame-dev` |
+| `--enable-lib-linux-vaapi` | `libva-dev` |
+| `--enable-lib-linux-v4l2` | `libv4l-dev` |
+| `--enable-lib-linux-vo-amrwbenc` | `libvo-amrwbenc-dev` |
+| `--enable-lib-linux-zlib` | `zlib1g-dev` |
+| `--enable-lib-linux-libvidstab` | `libvidstab-dev` |
+| `--enable-lib-linux-rubberband` | `librubberband-dev` |
+| `--enable-lib-linux-x265` | `libx265-dev` |
+| `--enable-lib-linux-xvidcore` | `libxvidcore-dev` |

@@ -11,7 +11,7 @@ Use the Nix wrapper for normal builds, CI builds and reproducible host environme
 ./nix-visionos.sh -p xcode26 -x --spm
 ```
 
-The wrapper enters the selected Nix profile and then calls `scripts/start-visionos.sh` inside that environment.
+The wrapper enters the selected Nix profile and then calls `./visionos.sh` inside that environment.
 
 Use `-x` or `--xcframework` to build `xcframework` bundles. Use `--spm` with `-x` to create a local `Package.swift` next to the generated `xcframeworks`. Omit both options if you want framework bundles instead.
 
@@ -20,7 +20,7 @@ Use `-x` or `--xcframework` to build `xcframework` bundles. Use `--spm` with `-x
 If you maintain Xcode and the host tools yourself, call the direct script from the project root:
 
 ```
-./scripts/start-visionos.sh -x --spm
+./visionos.sh -x --spm
 ```
 
 The direct script uses the environment described in [visionOS Prerequisites](visionOS-Prerequisites).
@@ -30,8 +30,8 @@ The direct script uses the environment described in [visionOS Prerequisites](vis
 The same visionOS build options can be passed to both commands. For example:
 
 ```
-./nix-visionos.sh -p xcode26 -x --spm --enable-visionos-videotoolbox --disable-arm64-simulator
-./scripts/start-visionos.sh -x --spm --enable-visionos-videotoolbox --disable-arm64-simulator
+./nix-visionos.sh -p xcode26 -x --spm --enable-lib-visionos-videotoolbox --disable-arch-arm64-simulator
+./visionos.sh -x --spm --enable-lib-visionos-videotoolbox --disable-arch-arm64-simulator
 ```
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`.

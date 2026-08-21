@@ -11,14 +11,14 @@ Use the Nix wrapper for normal builds, CI builds and reproducible host environme
 ./nix-web.sh -p web-wasm32-emscripten
 ```
 
-The wrapper enters the selected Nix profile and then calls `scripts/start-web.sh` inside that environment.
+The wrapper enters the selected Nix profile and then calls `./web.sh` inside that environment.
 
 ### Build Without Nix
 
 If you maintain Emscripten and the host tools yourself, call the direct script from the project root:
 
 ```
-./scripts/start-web.sh
+./web.sh
 ```
 
 The direct script uses the environment described in [Web Prerequisites](Web-Prerequisites).
@@ -28,8 +28,8 @@ The direct script uses the environment described in [Web Prerequisites](Web-Prer
 The same Web build options can be passed to both commands. For example:
 
 ```
-./nix-web.sh -p web-wasm32-emscripten --enable-web-zlib --enable-freetype
-./scripts/start-web.sh --enable-web-zlib --enable-freetype
+./nix-web.sh -p web-wasm32-emscripten --enable-lib-web-zlib --enable-lib-freetype
+./web.sh --enable-lib-web-zlib --enable-lib-freetype
 ```
 
 By default, Web builds use dynamic linkage: the main `libffmpegkit.wasm` module loads FFmpeg side modules at runtime. Pass `--static` to link the FFmpeg libraries into one main WebAssembly module.

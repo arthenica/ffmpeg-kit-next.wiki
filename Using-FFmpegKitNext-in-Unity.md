@@ -13,14 +13,14 @@ Build the Android AAR locally first. Nix is the recommended build entry point:
 Calling the direct Android script is also supported when you provide the required Android SDK, NDK, CMake, Java/Kotlin and host tools yourself:
 
 ```sh
-./scripts/start-android.sh
+./android.sh
 ```
 
 Add any FFmpeg features you need at build time, for example:
 
 ```sh
-./nix-android.sh -p android-r27d --enable-freetype --enable-harfbuzz --enable-fontconfig
-./scripts/start-android.sh --enable-freetype --enable-harfbuzz --enable-fontconfig
+./nix-android.sh -p android-r27d --enable-lib-freetype --enable-lib-harfbuzz --enable-lib-fontconfig
+./android.sh --enable-lib-freetype --enable-lib-harfbuzz --enable-lib-fontconfig
 ```
 
 The build creates a local Maven repository under:
@@ -114,16 +114,16 @@ Build Apple artifacts locally first. Nix is the recommended entry point:
 Calling the direct scripts is also supported when you provide Xcode, command line tools and the required host build tools yourself:
 
 ```sh
-./scripts/start-ios.sh -x
-./scripts/start-tvos.sh -x
-./scripts/start-visionos.sh -x
+./ios.sh -x
+./tvos.sh -x
+./visionos.sh -x
 ```
 
 Add any FFmpeg features you need at build time:
 
 ```sh
-./nix-ios.sh -p xcode26 -x --enable-freetype --enable-harfbuzz --enable-fontconfig
-./scripts/start-ios.sh -x --enable-freetype --enable-harfbuzz --enable-fontconfig
+./nix-ios.sh -p xcode26 -x --enable-lib-freetype --enable-lib-harfbuzz --enable-lib-fontconfig
+./ios.sh -x --enable-lib-freetype --enable-lib-harfbuzz --enable-lib-fontconfig
 ```
 
 Unity's iOS build target covers both iPhone and iPad devices. There is no separate FFmpegKitNext build script for iPadOS; use the iOS artifacts for iPadOS.

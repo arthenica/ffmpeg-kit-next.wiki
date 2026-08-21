@@ -73,15 +73,15 @@ ${BUILT_PRODUCTS_DIR}/${FRAMEWORKS_FOLDER_PATH}/ffmpegkit.framework/Resources/st
 Always link `ffmpegkit` together with all generated FFmpeg libraries listed above. If your build enables platform/system
 options, Xcode may also need the corresponding Apple framework or system library:
 
-- `--enable-macos-audiotoolbox`: `AudioToolbox`
-- `--enable-macos-avfoundation`: `AVFoundation`
-- `--enable-macos-bzip2`: `libbz2`
-- `--enable-macos-coreimage`: `CoreImage` and `AppKit`
-- `--enable-macos-libiconv`: `libiconv`
-- `--enable-macos-opencl`: `OpenCL`
-- `--enable-macos-opengl`: `OpenGL`
-- `--enable-macos-videotoolbox`: `VideoToolbox`
-- `--enable-macos-zlib`: `libz`
+- `--enable-lib-macos-audiotoolbox`: `AudioToolbox`
+- `--enable-lib-macos-avfoundation`: `AVFoundation`
+- `--enable-lib-macos-bzip2`: `libbz2`
+- `--enable-lib-macos-coreimage`: `CoreImage` and `AppKit`
+- `--enable-lib-macos-libiconv`: `libiconv`
+- `--enable-lib-macos-opencl`: `OpenCL`
+- `--enable-lib-macos-opengl`: `OpenGL`
+- `--enable-lib-macos-videotoolbox`: `VideoToolbox`
+- `--enable-lib-macos-zlib`: `libz`
 
 Some external library combinations may add more link requirements. For example, `rubberband` and `tesseract` link
 `Accelerate`.

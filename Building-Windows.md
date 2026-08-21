@@ -20,13 +20,13 @@ This compiles the native `FFmpeg` and `FFmpegKitNext` shared libraries together 
 
 ### Build Options
 
-Use `--enable-<library name>` to build with an external library and `--full` to enable all of them.
+Use `--enable-lib-<library name>` to build with an external library and `--enable-lib-all` to enable all of them.
 
 ```
-./windows.sh --enable-openssl --enable-dav1d
+./windows.sh --enable-lib-openssl --enable-lib-dav1d
 ```
 
-External libraries are downloaded and built from source, then linked statically into the generated DLLs. Dependencies are enabled automatically: `--enable-libass`, for example, also builds `freetype`, `fribidi`, `fontconfig`, `harfbuzz`, `libpng`, `expat` and `libiconv`. `zlib` is built from source in the same way.
+External libraries are downloaded and built from source, then linked statically into the generated DLLs. Dependencies are enabled automatically: `--enable-lib-libass`, for example, also builds `freetype`, `fribidi`, `fontconfig`, `harfbuzz`, `libpng`, `expat` and `libiconv`.
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`. This relicenses the produced binaries under `GPLv3`.
 
