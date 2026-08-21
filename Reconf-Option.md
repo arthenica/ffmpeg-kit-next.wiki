@@ -29,7 +29,7 @@ Example:
 
 Use `--reconf-lib-LIBRARY` only for libraries that regenerate Autotools-style files. It is not useful for Meson, CMake, or non-Autotools make/configure builds such as `dav1d`, `harfbuzz`, `liblc3`, `rubberband`, `chromaprint`, `jpeg`, `libaom`, `libjxl`, `snappy`, `soxr`, `srt`, `vvenc`, `x265`, `libvpx` and `openh264`.
 
-Nix wrappers provide the required Autotools and `gettext` environment. When using `<target>.sh` directly, install and expose host tools yourself. For Homebrew `gettext`:
+Nix wrappers provide the required Autotools and `gettext` environment. When using `<target>.sh` directly, install and expose host tools yourself. On Windows, use the MSYS2 packages listed in [MinGW Toolchain](MinGW-Toolchain). For Homebrew `gettext`:
 
 ```
 export PATH="$(brew --prefix gettext)/bin:$PATH"

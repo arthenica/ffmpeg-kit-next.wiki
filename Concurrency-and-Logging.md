@@ -10,9 +10,10 @@ If a second session starts on the same thread before the first session has finis
 
 For normal concurrent execution, use the default asynchronous APIs:
 
-- Android: `FFmpegKit.executeAsync(...)`, `FFprobeKit.executeAsync(...)`, and the async media-information APIs use the library's internal executor
+- Android: `FFmpegKit.executeAsync(...)`, `FFprobeKit.executeAsync(...)` and the async media-information APIs use the library's internal executor
 - Apple platforms: the default async APIs use the library's default dispatch queue
-- Linux: the default async APIs run each session on its own native thread
+- Linux and Windows: the default async APIs run each session on its own native thread
+- Web: the JavaScript API routes execution through the package worker; use the provided async APIs instead of calling into the native WebAssembly runtime concurrently from custom worker code
 
 If you provide your own scheduler, make sure each concurrently running session has its own worker thread:
 
@@ -22,6 +23,6 @@ If you provide your own scheduler, make sure each concurrently running session h
 
 ## Scope
 
-This applies to native `FFmpegKit` and `FFmpegKitNext` APIs that execute `FFmpeg`, `FFprobe`, or media-information sessions directly, including Android, iOS, iPadOS, macOS, tvOS, visionOS, and Linux. The same threading constraint also applies to legacy native `FFmpegKit` versions such as `6.0`.
+This applies to native `FFmpegKit` and `FFmpegKitNext` APIs that execute `FFmpeg`, `FFprobe`, or media-information sessions directly, including Android, iOS, iPadOS, macOS, tvOS, visionOS, Linux, Web and Windows.
 
 Flutter and React Native users normally do not need to manage this directly, because the plugins route execution through their native scheduling layer. This warning matters for hybrid apps only if you modify the plugin's native code or bypass the plugin and call the native APIs yourself.

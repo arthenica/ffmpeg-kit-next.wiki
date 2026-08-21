@@ -5,6 +5,7 @@ Notes:
 2. On `Linux`, `FFmpeg` is linked against two sets of External Libraries. The first consists of static libraries downloaded and built by the `FFmpegKitNext` build scripts. The second consists of shared libraries installed manually on the host system. The table below shows only the former
 3. Supplementary Libraries are dependencies required to build External Libraries
 4. On `Web`, dynamic linkage builds load FFmpeg side modules at runtime. Static linkage builds link FFmpeg libraries into one main WebAssembly module
+5. On `Windows`, the bundle contains runtime DLLs and import libraries. External and supplementary libraries built by `FFmpegKitNext` are linked statically into the generated DLLs
 
 <table role="table">
 <thead>
@@ -42,6 +43,13 @@ Notes:
 <td align="center">Web</td>
 <td align="center">WebAssembly (.wasm), JavaScript (.js) and shared (.so) (if dynamically linked)</td>
 <td align="center">WebAssembly side modules (.so) (when dynamically linked) or linked into the main module (when statically linked)</td>
+<td align="center">static (.a)</td>
+<td align="center">static (.a)</td>
+</tr>
+<tr>
+<td align="center">Windows</td>
+<td align="center">shared (.dll) with import libraries (.dll.a and .lib)</td>
+<td align="center">shared (.dll) with import libraries</td>
 <td align="center">static (.a)</td>
 <td align="center">static (.a)</td>
 </tr>
@@ -99,6 +107,14 @@ The following table shows how these libraries are linked.
 <td align="center">-</td>
 <td align="center">-</td>
 </tr>
+<tr>
+<td align="center">Windows</td>
+<td align="center">Dynamically linked to FFmpeg DLLs</td>
+<td align="center">Statically linked to External Libraries</td>
+<td align="center">Statically linked to Supplementary Libraries</td>
+<td align="center">-</td>
+<td align="center">-</td>
+</tr>
 </tbody>
 </table>
 
@@ -107,6 +123,8 @@ The following table shows how these libraries are linked.
 The following table shows the library files included in `FFmpegKitNext` bundles.
 
 On `Linux`, some libraries are statically linked into `FFmpeg`, while others are dynamically linked from the host system. Therefore, they are also not included in `FFmpegKitNext` bundles.
+
+On `Windows`, enabled external and supplementary libraries are linked statically into the generated DLLs. The bundle includes `FFmpegKitNext` and `FFmpeg` DLLs plus import libraries and discovery metadata.
 
 <table role="table">
 <thead>
@@ -142,6 +160,13 @@ On `Linux`, some libraries are statically linked into `FFmpeg`, while others are
 </tr>
 <tr>
 <td align="center">Web</td>
+<td align="center">x</td>
+<td align="center">x</td>
+<td align="center">-</td>
+<td align="center">-</td>
+</tr>
+<tr>
+<td align="center">Windows</td>
 <td align="center">x</td>
 <td align="center">x</td>
 <td align="center">-</td>

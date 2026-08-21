@@ -28,3 +28,5 @@ Example:
 ```
 
 Use this option when a source checkout is corrupted, incomplete, manually changed, or downloaded before the current patch set was applied.
+
+The option works with all platform entry points.

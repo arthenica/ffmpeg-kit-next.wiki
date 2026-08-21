@@ -60,6 +60,7 @@ For the smallest binaries, reduce the `FFmpeg` component set itself. Edit the pl
 - Apple platforms: `scripts/apple/ffmpeg.sh`
 - Linux: `scripts/linux/ffmpeg.sh`
 - Web: `scripts/web/ffmpeg.sh`
+- Windows: `scripts/windows/ffmpeg.sh`
 
 Add `FFmpeg` configure flags near the existing configure command, before `${CONFIGURE_POSTFIX}`. A common pattern is to disable everything and enable only the codecs, formats, protocols and filters your commands require.
 

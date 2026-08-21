@@ -1,6 +1,6 @@
 `FFmpegKitNext` for Windows is built natively with the [MSYS2](https://www.msys2.org/) / [MinGW-w64](https://www.mingw-w64.org/) toolchain by calling the `windows.sh` script in the project root.
 
-Before building, review [Windows Prerequisites](Windows-Prerequisites).
+Before building, review [Windows Prerequisites](Windows-Prerequisites). For step-by-step MSYS2 setup, see [MinGW Toolchain](MinGW-Toolchain).
 
 Nix is the recommended build environment on the other platforms, but it does not provide a native Windows build toolchain, so it is not used here. Windows is built directly under MSYS2.
 

@@ -4,7 +4,7 @@ There are two ways to build `FFmpegKitNext` native libraries, except on Windows:
 
 - **[Building without Nix](https://github.com/arthenica/ffmpeg-kit-next/wiki/Building-without-Nix)** — Runs the root `<platform>.sh` scripts directly after you install the required platform toolchain and host build tools yourself.
 
-Windows is built directly with the MSYS2 / MinGW-w64 toolchain. See [Building Windows](Building-Windows).
+Windows is built directly with the MSYS2 / MinGW-w64 toolchain. See [Building Windows](Building-Windows) and [MinGW Toolchain](MinGW-Toolchain).
 
 After a successful build, the compiled `FFmpeg` and `FFmpegKitNext` libraries are placed under the `prebuilt` directory. The [Project Layout](https://github.com/arthenica/ffmpeg-kit-next/wiki/Project-Layout) wiki page lists where the binaries for each platform end up within `prebuilt`.
 

@@ -1,6 +1,6 @@
 ### FFmpegKitNext
 
-`FFmpegKitNext` is a collection of tools for building and integrating `FFmpeg`<sup>1</sup> into `Android`, `iOS`, `Linux`, `macOS`, `iPadOS`, `tvOS`, `visionOS`, `Web`, `Flutter` and `React Native` applications.
+`FFmpegKitNext` is a collection of tools for building and integrating `FFmpeg`<sup>1</sup> into `Android`, `iOS`, `Linux`, `macOS`, `iPadOS`, `tvOS`, `visionOS`, `Web`, `Windows`, `Flutter` and `React Native` applications.
 
 It provides a reference build infrastructure for `FFmpeg` and supported external libraries, together with a unified API for executing `FFmpeg` and `FFprobe` commands across all supported platforms.
 

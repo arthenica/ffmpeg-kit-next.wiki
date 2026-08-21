@@ -117,9 +117,9 @@ NSData *chunk = [stream read:32768 timeout:1000];
 
 Apple reads return `nil` on timeout and empty `NSData` at end of output.
 
-## Linux
+## Linux / Windows
 
-Linux uses C++ wrappers:
+Linux and Windows use C++ wrappers:
 
 ```cpp
 auto stream = ffmpegkit::FFmpegKitStreamInput::create("mp3");
@@ -148,7 +148,7 @@ ffmpegkit::FFmpegKit::executeAsync(
 auto chunk = stream->read(32768, 1000);
 ```
 
-Linux reads return `nullptr` on timeout and an empty vector at end of output.
+Linux and Windows reads return `nullptr` on timeout and an empty vector at end of output.
 
 ## Flutter
 

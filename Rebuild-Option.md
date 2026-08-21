@@ -13,7 +13,7 @@ Examples:
 ./android.sh --enable-lib-gnutls --rebuild-lib-gnutls
 ```
 
-The option works with all platform entry points: `nix-android.sh`, `nix-ios.sh`, `nix-macos.sh`, `nix-tvos.sh`, `nix-visionos.sh`, `nix-linux.sh` and their matching root `<target>.sh` scripts.
+The option works with all platform entry points: `nix-android.sh`, `nix-ios.sh`, `nix-linux.sh`, `nix-macos.sh`, `nix-tvos.sh`, `nix-visionos.sh`, `nix-web.sh`, their matching root `<target>.sh` scripts and `windows.sh`.
 
 `--rebuild-lib-LIBRARY` only affects the build skip check. It does not enable a library, download sources again or regenerate build files.
 

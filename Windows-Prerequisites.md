@@ -8,6 +8,8 @@ Windows builds target the native architecture of the Windows host. Only `arm64` 
 
 Install [MSYS2](https://www.msys2.org/) and run the build from an MSYS2 shell. On an `arm64` Windows host, use the `CLANGARM64` environment, which provides the native `aarch64-w64-mingw32-clang` toolchain.
 
+For a step-by-step setup guide, see [MinGW Toolchain](MinGW-Toolchain).
+
 Nix is not used on Windows: it does not provide a native Windows build toolchain. The compiler and host tools come from MSYS2 instead.
 
 ### Requirements

@@ -6,7 +6,11 @@ In this documentation, **Nix** means the [Nix package manager](Nix), not the Nix
 
 The Nix package manager is the safest and recommended build path. The Nix wrappers enter a pinned `nix develop` profile and then call the matching direct script, such as `./android.sh` or `./ios.sh`. This keeps build tools, `pkg-config`, Autotools, Android SDK/NDK/CMake and other host inputs consistent across supported machines.
 
-Nix does not make unsupported host combinations valid. Apple platform builds still require macOS with the required Xcode and SDKs installed. Windows, WSL and NixOS are not recommended host environments for documented builds.
+Nix does not make unsupported host combinations valid. Apple platform builds still require macOS with the required Xcode and SDKs installed.
+
+The documented Linux build hosts are conventional Linux distributions with a standard glibc/FHS-compatible runtime. Stock NixOS uses a different runtime layout, so it is not a supported build host for this project.
+
+WSL2 with a normal Linux distribution and the Nix package manager should be technically capable of running the Android, Linux and Web Nix wrappers, because those wrappers use the same Linux flake profiles. However, WSL is not part of the project's tested host matrix, so treat WSL build results as unverified.
 
 The project flake currently provides local Nix profiles for `aarch64-darwin`, `aarch64-linux`, `x86_64-darwin` and `x86_64-linux`.
 
@@ -53,17 +57,17 @@ The direct scripts remain supported. They are useful when the host already has a
 | FFmpegKitNext library / output | Direct script | Supported non-Nix host |
 | :---- | :---- | :---- |
 | Android | `./android.sh` | Linux, macOS |
-| Android | `./android.sh` | Windows: no <sup>1</sup> |
 | iOS / iPadOS | `./ios.sh` | macOS |
 | macOS | `./macos.sh` | macOS |
 | tvOS | `./tvos.sh` | macOS |
 | visionOS | `./visionos.sh` | macOS |
-| Apple umbrella xcframework | `./apple.sh` | macOS <sup>2</sup> |
+| Apple umbrella xcframework | `./apple.sh` | macOS <sup>1</sup> |
 | Linux | `./linux.sh` | Linux |
 | Web | `./web.sh` | Linux, macOS |
+| Windows | `./windows.sh` | native Windows with MSYS2 / MinGW-w64 <sup>2</sup> |
 
 Other direct-script host combinations should be treated as unsupported.
 
-<sup>1</sup> Building the Android library on native Windows is not officially supported. Some external libraries are not compatible with Windows Subsystem for Linux, maintaining Windows-specific patches is substantial, and Windows does not provide a single standard package manager for the required build prerequisites. Use a supported macOS or Linux host instead.
+<sup>1</sup> `apple.sh` and `nix-apple.sh` package existing Apple platform frameworks into an umbrella xcframework. They do not compile iOS, tvOS, macOS or visionOS libraries again. Build the platform-specific Apple frameworks first.
 
-<sup>2</sup> `apple.sh` and `nix-apple.sh` package existing Apple platform frameworks into an umbrella xcframework. They do not compile iOS, tvOS, macOS or visionOS libraries again. Build the platform-specific Apple frameworks first.
+<sup>2</sup> Windows builds target the native architecture of the Windows host. `arm64` (`aarch64`) is supported for now; `x86-64` is implemented but not yet tested.

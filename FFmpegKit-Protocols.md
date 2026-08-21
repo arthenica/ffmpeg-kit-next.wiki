@@ -13,11 +13,11 @@ Use these protocols when you need one of these workflows:
 
 ## Availability
 
-| Protocol | Purpose | Android | Apple | Linux | Web | Flutter | React Native |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `ffkitsaf:` | Android Storage Access Framework documents | yes | no | no | no | Android only | Android only |
-| `ffkitmem:` | Seekable in-memory input/output | yes | yes | yes | yes | yes | yes |
-| `ffkitstream:` | Non-seekable streaming input/output | yes | yes | yes | yes | yes | yes |
+| Protocol | Purpose | Android | Apple | Linux | Web | Windows | Flutter | React Native |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ffkitsaf:` | Android Storage Access Framework documents | yes | no | no | no | no | Android only | Android only |
+| `ffkitmem:` | Seekable in-memory input/output | yes | yes | yes | yes | yes | yes | yes |
+| `ffkitstream:` | Non-seekable streaming input/output | yes | yes | yes | yes | yes | yes | yes |
 
 `Flutter` and `React Native` expose the native platform APIs. Their SAF helpers are
 therefore Android-only, while memory and stream helpers are available on their

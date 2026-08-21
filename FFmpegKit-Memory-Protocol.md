@@ -86,9 +86,9 @@ NSData *bytes = [output toData];
 
 Apple byte data is passed as `NSData`.
 
-## Linux
+## Linux / Windows
 
-Linux uses C++ wrappers:
+Linux and Windows use C++ wrappers:
 
 ```cpp
 auto input = ffmpegkit::FFmpegKitInputBuffer::fromByteArray(data, "mp3");
@@ -111,7 +111,7 @@ auto bytes = output->toByteArray();
 output->close();
 ```
 
-Linux byte data is passed as `std::vector<uint8_t>` or raw byte pointers,
+Linux and Windows byte data is passed as `std::vector<uint8_t>` or raw byte pointers,
 depending on the helper.
 
 ## Flutter

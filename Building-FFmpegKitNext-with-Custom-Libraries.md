@@ -31,6 +31,8 @@ Create one build script per platform family:
 | Android | `scripts/android/<name>.sh` |
 | Linux | `scripts/linux/<name>.sh` |
 | iOS, macOS, tvOS, visionOS | `scripts/apple/<name>.sh` |
+| Web | `scripts/web/<name>.sh` |
+| Windows | `scripts/windows/<name>.sh` |
 
 The script is run once per enabled architecture. It receives the same environment used by built-in library scripts, including:
 
@@ -48,7 +50,7 @@ pkg-config --libs --static <package-config-file-name>
 --enable-<ffmpeg-enable-flag>
 ```
 
-Use existing scripts under `scripts/android`, `scripts/linux` and `scripts/apple` as templates.
+Use existing scripts under `scripts/android`, `scripts/linux`, `scripts/apple`, `scripts/web` and `scripts/windows` as templates.
 
 ### Example
 
@@ -76,7 +78,7 @@ If you manage the Android SDK/NDK yourself, pass the same options to the direct 
   --enable-lib-custom-1-license-file=LICENSE
 ```
 
-Use the matching `nix-<target>.sh` wrapper or root `<target>.sh` script for other platforms.
+Use the matching `nix-<target>.sh` wrapper or root `<target>.sh` script for other platforms. Windows has no Nix wrapper; use `./windows.sh` from the MSYS2 / MinGW-w64 environment.
 
 ### Rebuilds and Redownloads
 

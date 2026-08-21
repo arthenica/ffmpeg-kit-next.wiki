@@ -20,3 +20,5 @@ The Docker section on the Nix download page starts a shell from the `nixos/nix` 
 NixOS and NixOS-like Docker images do not provide the same runtime layout as conventional Linux distributions. Generic dynamically linked Linux executables may fail there unless the user maintains their own compatibility setup. This includes tools downloaded by third-party build systems, such as Android Gradle Plugin's AAPT2 binary. The Nix documentation explains this behaviour in [How to run non-Nix executables](https://nix.dev/permalink/stub-ld).
 
 For the current list of supported build hosts, see [Host Support](Host-Support).
+
+Windows builds do not use Nix. Use the MSYS2 / MinGW-w64 setup described in [MinGW Toolchain](MinGW-Toolchain).

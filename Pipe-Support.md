@@ -90,9 +90,14 @@ if (pipe1 != nullptr) {
 
 The writer must run in another thread or process. If `FFmpegKit::execute` starts first and nothing writes to the pipe, the command will block while waiting for input.
 
+### Windows
+
+Named pipes are not supported on Windows. `FFmpegKitConfig::registerNewFFmpegPipe()` returns `nullptr` and `closeFFmpegPipe()` does nothing.
+
+Use the `ffkitmem:` protocol for finite in-memory input/output or the `ffkitstream:` protocol for producer/consumer streaming flows on Windows.
+
 ### Flutter / React Native
 
 In addition to the standard pipe methods available in all APIs, `FFmpegKitNext` plugins for Flutter and React Native provide a `writeToPipe` method on the `FFmpegKitConfig` class. You can use `writeToPipe` instead of starting another process to feed data into the pipe.
 
 Note: All test applications in the [FFmpegKitNext Test](https://github.com/arthenica/ffmpeg-kit-next-test) repository include a PIPE tab that demonstrates a similar scenario.
-```

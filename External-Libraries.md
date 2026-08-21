@@ -43,6 +43,7 @@ Dependencies listed below are enabled automatically by the build scripts when th
 | `vo-amrwbenc` | AMR-WB audio encoder. | - |
 | `vvenc` | VVC/H.266 encoder. | - |
 | `zimg` | `zscale` and related resize/colorspace filtering. | - |
+| `zlib` | Compression support used by FFmpeg formats/protocols and several external libraries. | - |
 
 ### GPL Libraries
 
@@ -73,9 +74,8 @@ Supplementary packages are built only to satisfy dependencies of enabled librari
 | `libsndfile` | Audio file I/O dependency for `twolame` and `rubberband`. |
 | `libuuid` | UUID support used by `fontconfig` and `libass`. |
 | `nettle` | Crypto dependency for `gnutls`; built against `gmp` in this project. |
-| `rapidjson` | Header-only JSON parser used by the Linux and Web FFmpegKit C++ API/media information parser; downloaded by Linux and Web builds. |
+| `rapidjson` | Header-only JSON parser used by the Linux, Web and Windows FFmpegKit C++ API/media information parser; downloaded by Linux, Web and Windows builds. |
 | `tiff` | TIFF image support; depends on `jpeg`. |
-| `zlib` | Compression support used by several libraries and platform builds. |
 
 ### Platform Libraries
 
@@ -88,3 +88,4 @@ Some options enable platform or system libraries instead of downloading a third-
 - visionOS: `AudioToolbox`, `bzip2`, `libiconv`, `VideoToolbox`, `zlib`
 - Linux: `linux-*` options link supported libraries from the host `pkg-config` environment, such as ALSA, VAAPI, V4L2 and system-provided codec/filter libraries. Linux builds also download `rapidjson` for FFmpegKit's C++ API.
 - Web: `web-libiconv`, `web-zlib`. Web builds also download `rapidjson` for FFmpegKit's C++ API.
+- Windows: Windows builds use source-built libraries and do not expose separate host system-library options. Windows builds also download `rapidjson` for FFmpegKit's C++ API.

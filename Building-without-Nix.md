@@ -58,4 +58,12 @@ Install Emscripten, CMake and the required host build tools, then run:
 ./web.sh
 ```
 
-The root `<platform>.sh` scripts accept the same build options as the Nix wrappers (minus the `-p`/`--profile` argument). Run any of them with `--help` to see the available options.
+### Windows
+
+Install MSYS2 and the MinGW-w64 toolchain described in [MinGW Toolchain](MinGW-Toolchain), then run from the matching MSYS2 shell:
+
+```
+./windows.sh
+```
+
+For platforms with Nix wrappers, the root `<platform>.sh` scripts accept the same build options as the Nix wrappers, minus the `-p`/`--profile` argument. Windows has no Nix wrapper; run `./windows.sh --help` to see its available options.

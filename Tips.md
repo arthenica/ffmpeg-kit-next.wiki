@@ -50,6 +50,8 @@ dependencies {
 
 For Apple platforms, use the generated frameworks, xcframeworks or local Swift package from `prebuilt`. There are no hosted CocoaPods packages to install.
 
+For Windows applications, use the generated headers, DLLs and import libraries from `prebuilt/bundle-windows/ffmpeg-kit-next`. Ship the DLLs from `bin` next to your executable or make them available on `PATH`.
+
 <br/>
 
 #### 3. Flutter and React Native packages are local packages
@@ -128,6 +130,12 @@ Calling the direct platform scripts is still supported when you provide the requ
 ```sh
 ./android.sh --enable-lib-libass --enable-lib-freetype --enable-lib-fontconfig
 ./ios.sh --enable-lib-libass --enable-lib-freetype --enable-lib-fontconfig
+```
+
+Windows builds always use the direct MSYS2 / MinGW-w64 entry point:
+
+```sh
+./windows.sh --enable-lib-libass --enable-lib-freetype --enable-lib-fontconfig
 ```
 
 Linux built-in feature options use `linux-` names, for example:
@@ -216,6 +224,12 @@ On Apple platforms, system fonts are commonly under:
 
 On macOS, application sandboxing and file permissions may affect access to additional locations such as `/Library/Fonts` or `~/Library/Fonts`. For bundled app fonts, register the directory inside your application bundle instead of relying on user font folders.
 
+On Windows, system fonts are commonly under:
+
+```text
+C:\Windows\Fonts
+```
+
 Examples:
 
 ```objectivec
@@ -228,6 +242,13 @@ Examples:
 ```cpp
 FFmpegKitConfig::setFontDirectoryList(
     std::list<std::string>{"/usr/share/fonts"},
+    std::map<std::string, std::string>()
+);
+```
+
+```cpp
+FFmpegKitConfig::setFontDirectoryList(
+    std::list<std::string>{"C:\\Windows\\Fonts"},
     std::map<std::string, std::string>()
 );
 ```
@@ -265,7 +286,7 @@ Flutter and React Native expose the same SAF helpers, but they are Android-only.
 `FFmpegKitNext` adds custom protocols on top of FFmpeg:
 
 - Android: `ffkitsaf:`, `ffkitmem:` and `ffkitstream:`
-- Apple, Linux and Web: `ffkitmem:` and `ffkitstream:`
+- Apple, Linux, Web and Windows: `ffkitmem:` and `ffkitstream:`
 
 The build option `--no-ffmpeg-kit-protocols` disables these protocols. If a command fails with a protocol error for `ffkitsaf`, `ffkitmem` or `ffkitstream`, make sure your binary was not built with `--no-ffmpeg-kit-protocols`.
 
@@ -428,7 +449,7 @@ or change the log redirection strategy. For example, on Android:
 FFmpegKitConfig.setLogRedirectionStrategy(LogRedirectionStrategy.NEVER_PRINT_LOGS);
 ```
 
-The equivalent enum names are `LogRedirectionStrategyNeverPrintLogs` on Apple, `LogRedirectionStrategy.neverPrintLogs` on Flutter and `LogRedirectionStrategy.NEVER_PRINT_LOGS` on React Native.
+The equivalent enum names are `LogRedirectionStrategyNeverPrintLogs` on Apple, Linux and Windows, `LogRedirectionStrategy.neverPrintLogs` on Flutter and `LogRedirectionStrategy.NEVER_PRINT_LOGS` on React Native.
 
 <br/>
 

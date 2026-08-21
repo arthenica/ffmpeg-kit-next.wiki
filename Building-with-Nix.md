@@ -5,6 +5,8 @@ Every wrapper requires a Nix profile, passed with `-p`/`--profile`. Run `--list-
 
 The scripts require the Nix package manager on a supported host. Installing Nix inside an unsupported runtime does not make that runtime supported.
 
+Windows builds do not use Nix. Use [Building Windows](Building-Windows) with the [MinGW Toolchain](MinGW-Toolchain) instead.
+
 ```
 ./nix-android.sh --list-profiles
 ```

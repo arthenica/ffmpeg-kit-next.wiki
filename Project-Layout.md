@@ -2,9 +2,14 @@ Files in this project are organised according to the layout below.
 ```
 ffmpeg-kit-next/
 ├── .tmp/
+├── android.sh
+├── apple.sh
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
+├── ios.sh
 ├── LICENSE
+├── linux.sh
+├── macos.sh
 ├── README.md
 ├── android/
 │   ├── ffmpeg-kit-next-android-lib/
@@ -29,12 +34,22 @@ ffmpeg-kit-next/
 │   ├── android/
 │   ├── apple/
 │   ├── linux/
-│   └── web/
+│   ├── web/
+│   └── windows/
 ├── src/
-└── tools/
+├── tools/
+├── tvos.sh
+├── visionos.sh
+├── web/
+│   ├── js/
+│   └── src/
+├── web.sh
+├── windows/
+│   └── src/
+└── windows.sh
 ```
 
-The project root includes platform directories, top-level build scripts (`nix-android.sh`, `nix-ios.sh`, `nix-linux.sh`, `nix-macos.sh`, `nix-tvos.sh`, `nix-visionos.sh` and `nix-web.sh`), one combining script (`nix-apple.sh`) for `Apple` platforms, one `LICENSE` file and three markdown files (`README.md`, `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`).
+The project root includes platform directories, direct build scripts (`android.sh`, `ios.sh`, `linux.sh`, `macos.sh`, `tvos.sh`, `visionos.sh`, `web.sh`, `windows.sh` and `apple.sh`), Nix wrapper scripts (`nix-android.sh`, `nix-ios.sh`, `nix-linux.sh`, `nix-macos.sh`, `nix-tvos.sh`, `nix-visionos.sh`, `nix-web.sh` and `nix-apple.sh`), one `LICENSE` file and three markdown files (`README.md`, `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`).
 
 - The `android` folder contains the files necessary to build the `FFmpegKitNext` Android library. These files are:
     - Configuration files required by `gradle`
@@ -67,12 +82,17 @@ The project root includes platform directories, top-level build scripts (`nix-an
     - The JavaScript API, worker runtime and TypeScript definitions inside the `js` folder
     - A `README.md` file
 
+- The `windows` directory includes the files necessary to build the `FFmpegKitNext` C/C++ library for Windows. These files are:
+    - Configuration files required by `Autotools`
+    - The public headers, C API and C++ source code inside the `src` folder
+    - A `README.md` file
+
 - The `scripts` directory includes all the scripts called by the top-level build scripts.
-    - Scripts responsible for compiling external libraries are grouped by platform name and can be found under the `android`, `apple`, `linux` and `web` folders
+    - Scripts responsible for compiling external libraries are grouped by platform name and can be found under the `android`, `apple`, `linux`, `web` and `windows` folders
     - The `function` scripts contain platform-specific bash functions
     - The `main` scripts are responsible for building an architecture for a platform
-    - The `run` scripts execute the compilation scripts under the `android`, `apple`, `linux` and `web` folders
-    - The root build scripts (`android.sh`, `ios.sh`, `linux.sh`, `macos.sh`, `tvos.sh`, `visionos.sh`, `web.sh` and `apple.sh`) are the per-platform build entry points. The top-level `nix-<platform>.sh` wrappers only prepare a `Nix` environment and then invoke them, so these scripts can be run directly to build without `Nix`, as long as the required toolchain is already available on the system
+    - The `run` scripts execute the compilation scripts under the `android`, `apple`, `linux`, `web` and `windows` folders
+    - The root build scripts (`android.sh`, `ios.sh`, `linux.sh`, `macos.sh`, `tvos.sh`, `visionos.sh`, `web.sh`, `windows.sh` and `apple.sh`) are the per-platform build entry points. The top-level `nix-<platform>.sh` wrappers only prepare a `Nix` environment and then invoke them for non-Windows platforms, so these scripts can be run directly to build without `Nix`, as long as the required toolchain is already available on the system. Windows always uses the direct `windows.sh` script under MSYS2 / MinGW-w64
     - The `source.sh` script contains external library repository URLs and their versions
     - The `variable.sh` script includes common variables used by all platforms
 
@@ -94,3 +114,4 @@ The project root includes platform directories, top-level build scripts (`nix-an
     - The `visionOS` `xcframework` is located under the `bundle-apple-xcframework-visionos-${VISIONOS_MIN_VERSION}` folder
     - The `Linux` headers and libraries are located under the `bundle-linux` folder
     - The `Web` npm package is located under the `bundle-web-wasm32` folder
+    - The `Windows` headers, DLLs, import libraries, `pkg-config` file and `CMake` package config are located under the `bundle-windows` folder

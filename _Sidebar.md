@@ -89,6 +89,7 @@
         -  [[web.sh]]
      -  [[Windows|Building-Windows]]
         -  [[Prerequisites|Windows-Prerequisites]]
+        -  [[MinGW Toolchain|MinGW-Toolchain]]
         -  [[windows.sh]]
   -  [[External Libraries|External-Libraries]]
   -  [[Patents|Patents]]
