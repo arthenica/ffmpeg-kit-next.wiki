@@ -3,8 +3,9 @@ All notable changes to this project will be documented in this file.
 ## [development](https://github.com/arthenica/ffmpeg-kit-next/tree/development)
 
 ## [FFmpegKitNext Windows v8.1.1](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v8.1.1.windows) - 21-08-2026
-- Added Windows platform support with MSYS2 / MinGW-w64 builds, Windows DLL packaging and native C/C++ API integration
-- Direct native build scripts (`android.sh`, `ios.sh`, `linux.sh`, `macos.sh`, `tvos.sh`, `visionos.sh`, `web.sh`) moved to project root
+- Added Windows platform support with MSYS2 / MinGW-w64 builds, Windows DLL packaging and native C/C++ API support
+- Direct native build scripts (`android.sh`, `ios.sh`, `linux.sh`, `macos.sh`, `tvos.sh`, `visionos.sh`, `web.sh`) moved to the project root
+- Made build-script option names explicit by separating library and architecture flags, e.g. `--enable-lib-*`, `--disable-lib-*`, `--disable-arch-*`
 
 ## [FFmpegKitNext v8.1.1](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v8.1.1) - 28-07-2026
 - Added Web/WebAssembly support with dynamic and static web linkage modes
