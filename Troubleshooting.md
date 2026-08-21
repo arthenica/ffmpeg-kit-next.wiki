@@ -137,6 +137,18 @@
 
   On Apple Silicon Homebrew installations, replace `/usr/local/opt/gettext` with `/opt/homebrew/opt/gettext`. On Linux, use the gettext and `autopoint` paths installed by your distribution.
 
+- On Windows, if a Meson or CMake based library fails to configure with:
+
+  ```
+  ERROR: This python3 seems to be msys/python on MSYS2 Windows, but you are in a MinGW environment
+  ```
+
+  the `msys` build of `meson`, `ninja` or `cmake` is on `PATH` instead of the MinGW one. Install the `${MINGW_PACKAGE_PREFIX}-` builds, which target Windows natively:
+
+  ```
+  pacman -S ${MINGW_PACKAGE_PREFIX}-meson ${MINGW_PACKAGE_PREFIX}-ninja ${MINGW_PACKAGE_PREFIX}-cmake
+  ```
+
 ### Library-specific issues
 
 - If `gnutls` fails with the following error, rebuild its crypto dependencies and then `gnutls`.
