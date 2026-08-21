@@ -1,23 +1,23 @@
-`FFmpegKitNext` for visionOS can be built with the recommended Nix wrapper or by calling the direct visionOS build script.
+`FFmpegKitNext` for visionOS can be built in two ways. The default, recommended and supported workflow uses the [Nix package manager](Nix) through `./nix-visionos.sh`. Building without Nix is also supported by installing the required Apple toolchain yourself and running `./visionos.sh` directly.
 
-Before building, review [visionOS Prerequisites](visionOS-Prerequisites). For the full visionOS option reference, see [nix-visionos.sh](nix-visionos.sh).
+Before building, review [visionOS Prerequisites](visionOS-Prerequisites). For the full visionOS option reference, see [visionos.sh](visionos.sh).
 
 ### Build With Nix
 
-Use the Nix wrapper for normal builds, CI builds and reproducible host environments.
+Use the Nix workflow for normal builds, CI builds and reproducible host environments.
 
 ```
 ./nix-visionos.sh --list-profiles
 ./nix-visionos.sh -p xcode26 -x --spm
 ```
 
-The wrapper enters the selected Nix profile and then calls `./visionos.sh` inside that environment.
+The Nix wrapper enters the selected profile and then calls `./visionos.sh` inside that environment.
 
 Use `-x` or `--xcframework` to build `xcframework` bundles. Use `--spm` with `-x` to create a local `Package.swift` next to the generated `xcframeworks`. Omit both options if you want framework bundles instead.
 
 ### Build Without Nix
 
-If you maintain Xcode and the host tools yourself, call the direct script from the project root:
+To build without Nix, install and maintain Xcode and the host tools yourself, then call the direct script from the project root:
 
 ```
 ./visionos.sh -x --spm
@@ -36,7 +36,7 @@ The same visionOS build options can be passed to both commands. For example:
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`.
 
-The complete option list is documented in [nix-visionos.sh](nix-visionos.sh).
+The complete option list is documented in [visionos.sh](visionos.sh).
 
 ### Build Flow
 

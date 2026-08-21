@@ -1,21 +1,21 @@
-`FFmpegKitNext` for Android can be built with the recommended Nix wrapper or by calling the direct Android build script.
+`FFmpegKitNext` for Android can be built in two ways. The default, recommended and supported workflow uses the [Nix package manager](Nix) through `./nix-android.sh`. Building without Nix is also supported by installing the required Android toolchain yourself and running `./android.sh` directly.
 
-Before building, review [Android Prerequisites](Android-Prerequisites). For the full Android option reference, see [nix-android.sh](nix-android.sh).
+Before building, review [Android Prerequisites](Android-Prerequisites). For the full Android option reference, see [android.sh](android.sh).
 
 ### Build With Nix
 
-Use the Nix wrapper for normal builds, CI builds and reproducible host environments.
+Use the Nix workflow for normal builds, CI builds and reproducible host environments.
 
 ```
 ./nix-android.sh --list-profiles
 ./nix-android.sh -p android-r27d
 ```
 
-The wrapper enters the selected Nix profile and then calls `./android.sh` inside that environment. Nix means the [Nix package manager](Nix), not NixOS. NixOS is not a supported Android build host.
+The Nix wrapper enters the selected profile and then calls `./android.sh` inside that environment. Nix means the [Nix package manager](Nix), not NixOS. NixOS is not a supported Android build host.
 
 ### Build Without Nix
 
-If you maintain the Android SDK, NDK, JDK and host tools yourself, call the direct script from the project root:
+To build without Nix, install and maintain the Android SDK, NDK, JDK and host tools yourself, then call the direct script from the project root:
 
 ```
 ./android.sh
@@ -36,7 +36,7 @@ Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, 
 
 Use `--prefab` when the generated AAR should include Android Prefab metadata for native/CMake consumers. See [Android Prefab](Android-Prefab) for the generated modules, CMake integration pattern and test app.
 
-The complete option list is documented in [nix-android.sh](nix-android.sh).
+The complete option list is documented in [android.sh](android.sh).
 
 ### Build Flow
 

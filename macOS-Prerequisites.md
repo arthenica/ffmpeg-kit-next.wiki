@@ -1,6 +1,6 @@
 This page lists the tools required to build `FFmpegKitNext` for macOS.
 
-For build commands, see [Building macOS](Building-macOS). For macOS build options, see [nix-macos.sh](nix-macos.sh).
+For build commands, see [Building macOS](Building-macOS). For macOS build options, see [macos.sh](macos.sh).
 
 ### Requirements With Nix
 

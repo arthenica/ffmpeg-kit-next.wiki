@@ -1,6 +1,6 @@
 This page lists the tools required to build `FFmpegKitNext` for Linux.
 
-For build commands, see [Building Linux](Building-Linux). For Linux build options, see [nix-linux.sh](nix-linux.sh).
+For build commands, see [Building Linux](Building-Linux). For Linux build options, see [linux.sh](linux.sh).
 
 Linux builds target the native architecture of the Linux host. Supported architectures are `x86_64` and `arm64`.
 

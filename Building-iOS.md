@@ -1,25 +1,25 @@
-`FFmpegKitNext` for iOS and iPadOS can be built with the recommended Nix wrapper or by calling the direct iOS build script.
+`FFmpegKitNext` for iOS and iPadOS can be built in two ways. The default, recommended and supported workflow uses the [Nix package manager](Nix) through `./nix-ios.sh`. Building without Nix is also supported by installing the required Apple toolchain yourself and running `./ios.sh` directly.
 
 iPadOS uses the same build artifacts as iOS.
 
-Before building, review [iOS Prerequisites](iOS-Prerequisites). For the full iOS option reference, see [nix-ios.sh](nix-ios.sh).
+Before building, review [iOS Prerequisites](iOS-Prerequisites). For the full iOS option reference, see [ios.sh](ios.sh).
 
 ### Build With Nix
 
-Use the Nix wrapper for normal builds, CI builds and reproducible host environments.
+Use the Nix workflow for normal builds, CI builds and reproducible host environments.
 
 ```
 ./nix-ios.sh --list-profiles
 ./nix-ios.sh -p xcode26 -x --spm
 ```
 
-The wrapper enters the selected Nix profile and then calls `./ios.sh` inside that environment.
+The Nix wrapper enters the selected profile and then calls `./ios.sh` inside that environment.
 
 Use `-x` or `--xcframework` to build `xcframework` bundles. Use `--spm` with `-x` to create a local `Package.swift` next to the generated `xcframeworks`. Omit both options if you want framework bundles instead.
 
 ### Build Without Nix
 
-If you maintain Xcode and the host tools yourself, call the direct script from the project root:
+To build without Nix, install and maintain Xcode and the host tools yourself, then call the direct script from the project root:
 
 ```
 ./ios.sh -x --spm
@@ -38,7 +38,7 @@ The same iOS build options can be passed to both commands. For example:
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`.
 
-The complete option list is documented in [nix-ios.sh](nix-ios.sh).
+The complete option list is documented in [ios.sh](ios.sh).
 
 ### Build Flow
 

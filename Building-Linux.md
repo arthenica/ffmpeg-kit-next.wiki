@@ -1,21 +1,21 @@
-`FFmpegKitNext` for Linux can be built with the recommended Nix wrapper or by calling the direct Linux build script.
+`FFmpegKitNext` for Linux can be built in two ways. The default, recommended and supported workflow uses the [Nix package manager](Nix) through `./nix-linux.sh`. Building without Nix is also supported by installing the required Linux toolchain yourself and running `./linux.sh` directly.
 
-Before building, review [Linux Prerequisites](Linux-Prerequisites). For the full Linux option reference, see [nix-linux.sh](nix-linux.sh).
+Before building, review [Linux Prerequisites](Linux-Prerequisites). For the full Linux option reference, see [linux.sh](linux.sh).
 
 ### Build With Nix
 
-Use the Nix wrapper for normal builds, CI builds and reproducible host environments.
+Use the Nix workflow for normal builds, CI builds and reproducible host environments.
 
 ```
 ./nix-linux.sh --list-profiles
 ./nix-linux.sh -p <linux-profile>
 ```
 
-The Linux profile name is generated from the host glibc version and is printed by `--list-profiles`. The wrapper enters the selected Nix profile and then calls `./linux.sh` inside that environment.
+The Linux profile name is generated from the host glibc version and is printed by `--list-profiles`. The Nix wrapper enters the selected profile and then calls `./linux.sh` inside that environment.
 
 ### Build Without Nix
 
-If you maintain the compiler toolchain and host tools yourself, call the direct script from the project root:
+To build without Nix, install and maintain the compiler toolchain and host tools yourself, then call the direct script from the project root:
 
 ```
 ./linux.sh
@@ -34,7 +34,7 @@ The same Linux build options can be passed to both commands. For example:
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `linux-x265`, `linux-xvidcore`, `linux-libvidstab` or `linux-rubberband`.
 
-The complete option list is documented in [nix-linux.sh](nix-linux.sh).
+The complete option list is documented in [linux.sh](linux.sh).
 
 ### Build Flow
 

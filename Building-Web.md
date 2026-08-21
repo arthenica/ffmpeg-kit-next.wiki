@@ -1,6 +1,6 @@
 `FFmpegKitNext` for Web can be built with the recommended Nix wrapper or by calling the direct Web build script.
 
-Before building, review [Web Prerequisites](Web-Prerequisites). For the full Web option reference, see [nix-web.sh](nix-web.sh).
+Before building, review [Web Prerequisites](Web-Prerequisites). For the full Web option reference, see [web.sh](web.sh).
 
 ### Build With Nix
 
@@ -36,7 +36,7 @@ By default, Web builds use dynamic linkage: the main `libffmpegkit.wasm` module 
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`.
 
-The complete option list is documented in [nix-web.sh](nix-web.sh).
+The complete option list is documented in [web.sh](web.sh).
 
 ### Build Flow
 

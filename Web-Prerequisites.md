@@ -1,6 +1,6 @@
 This page lists the tools required to build `FFmpegKitNext` for Web/WebAssembly.
 
-For build commands, see [Building Web](Building-Web). For Web build options, see [nix-web.sh](nix-web.sh).
+For build commands, see [Building Web](Building-Web). For Web build options, see [web.sh](web.sh).
 
 ### Requirements With Nix
 

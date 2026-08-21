@@ -1,6 +1,6 @@
 This page lists the tools required to build `FFmpegKitNext` for visionOS.
 
-For build commands, see [Building visionOS](Building-visionOS). For visionOS build options, see [nix-visionos.sh](nix-visionos.sh).
+For build commands, see [Building visionOS](Building-visionOS). For visionOS build options, see [visionos.sh](visionos.sh).
 
 ### Requirements With Nix
 

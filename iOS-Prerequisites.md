@@ -1,6 +1,6 @@
 This page lists the tools required to build `FFmpegKitNext` for iOS and iPadOS.
 
-For build commands, see [Building iOS & iPadOS](Building-iOS). For iOS build options, see [nix-ios.sh](nix-ios.sh).
+For build commands, see [Building iOS & iPadOS](Building-iOS). For iOS build options, see [ios.sh](ios.sh).
 
 ### Requirements With Nix
 

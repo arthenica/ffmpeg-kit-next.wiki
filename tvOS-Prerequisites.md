@@ -1,6 +1,6 @@
 This page lists the tools required to build `FFmpegKitNext` for tvOS.
 
-For build commands, see [Building tvOS](Building-tvOS). For tvOS build options, see [nix-tvos.sh](nix-tvos.sh).
+For build commands, see [Building tvOS](Building-tvOS). For tvOS build options, see [tvos.sh](tvos.sh).
 
 ### Requirements With Nix
 
