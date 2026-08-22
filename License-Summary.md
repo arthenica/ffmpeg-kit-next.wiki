@@ -69,3 +69,4 @@ This summary is for documentation convenience only and is not legal advice. The 
 | [x265](https://github.com/arthenica/x265) | [`4.2`](https://github.com/arthenica/x265/tree/4.2) | GPL-2.0-or-later | Commercial licensing is available from the upstream project |
 | [Xvid](https://github.com/arthenica/xvidcore) | [`release-1_3_7`](https://github.com/arthenica/xvidcore/tree/release-1_3_7) | GPL-2.0-or-later | Listed as `xvidcore` in `scripts/source.sh` |
 | [zimg](https://github.com/arthenica/zimg) | [`release-3.0.6`](https://github.com/arthenica/zimg/tree/release-3.0.6) | WTFPL-2.0 |  |
+| [zlib](https://github.com/arthenica/zlib) | [`v1.3.2`](https://github.com/arthenica/zlib/tree/v1.3.2) | zlib |  |

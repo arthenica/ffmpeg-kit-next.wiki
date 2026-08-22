@@ -9,6 +9,8 @@ This page is a practical licensing overview, not legal advice. Have your legal c
 - Android: `.aar` containing shared native libraries (`.so`)
 - Apple platforms: shared `frameworks` or `xcframeworks`
 - Linux: shared native libraries (`.so`)
+- Web: npm package containing JavaScript, worker runtime, WebAssembly module(s) and, by default, FFmpeg side modules (`.so`)
+- Windows: shared `DLL` bundle with `FFmpegKitNext` and `FFmpeg` `.dll` files plus import libraries
 
 This is the recommended mode for proprietary commercial applications. Do not pass `--enable-gpl` and enable only libraries whose licenses are acceptable for your application.
 
@@ -21,6 +23,8 @@ At a minimum, plan to:
 - Make sure users can exercise the LGPL rights that apply to the distributed libraries
 
 App-store distribution can make LGPL replacement or relinking requirements harder to satisfy. Review that path before release.
+
+For Web, dynamic linkage is the default: the main `libffmpegkit.wasm` module loads FFmpeg side modules at runtime. If you pass `--static`, FFmpeg libraries are linked into one main WebAssembly module. That can change how you satisfy LGPL replacement or relinking requirements, so plan to provide the corresponding source, build configuration and a practical way to rebuild or relink the LGPL-covered WebAssembly components.
 
 ### GPL Builds
 

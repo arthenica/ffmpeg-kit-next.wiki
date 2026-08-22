@@ -87,5 +87,5 @@ Some options enable platform or system libraries instead of downloading a third-
 - tvOS: `AudioToolbox`, `bzip2`, `libiconv`, `VideoToolbox`, `zlib`
 - visionOS: `AudioToolbox`, `bzip2`, `libiconv`, `VideoToolbox`, `zlib`
 - Linux: `linux-*` options link supported libraries from the host `pkg-config` environment, such as ALSA, VAAPI, V4L2 and system-provided codec/filter libraries. Linux builds also download `rapidjson` for FFmpegKit's C++ API.
-- Web: `web-libiconv`, `web-zlib`. Web builds also download `rapidjson` for FFmpegKit's C++ API.
+- Web: `web-iconv`, `web-zlib`. Web builds also download `rapidjson` for FFmpegKit's C++ API.
 - Windows: Windows builds use source-built libraries and do not expose separate host system-library options. Windows builds also download `rapidjson` for FFmpegKit's C++ API.

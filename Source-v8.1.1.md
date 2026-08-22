@@ -64,3 +64,6 @@ Build options and target platforms decide which libraries are built and packaged
 | [x265](https://github.com/arthenica/x265) | [4.2](https://github.com/arthenica/x265/tree/4.2) |
 | [xvidcore](https://github.com/arthenica/xvidcore) | [release-1_3_7](https://github.com/arthenica/xvidcore/tree/release-1_3_7) |
 | [zimg](https://github.com/arthenica/zimg) | [release-3.0.6](https://github.com/arthenica/zimg/tree/release-3.0.6) |
+| [zlib](https://github.com/arthenica/zlib) | [v1.3.2](https://github.com/arthenica/zlib/tree/v1.3.2)<sup>1</sup> |
+
+<sup>1</sup> Only Windows builds use this version. Other native platforms use zlib provided by the system.

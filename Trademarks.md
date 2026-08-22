@@ -8,6 +8,7 @@ Trademarks used in the `FFmpegKitNext`<sup>1</sup> documentation:
 - `Ubuntu` is a registered trademark of Canonical Ltd
 - `Unicode` and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries
 - `UNIX` is a registered trademark of The Open Group
+- `Windows` is a registered trademark of Microsoft Corporation
 
 <br><br>
 
