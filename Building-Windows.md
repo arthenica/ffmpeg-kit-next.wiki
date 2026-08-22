@@ -30,7 +30,7 @@ External libraries are downloaded and built from source, then linked statically 
 
 Use `--enable-gpl` when enabling GPL-licensed libraries such as `x264`, `x265`, `xvidcore`, `libvidstab` or `rubberband`. This relicenses the produced binaries under `GPLv3`.
 
-By default the `MinGW-w64` toolchain runtime (`libc++`, `libwinpthread`) is linked statically into the `FFmpegKitNext` DLL, so the bundle depends only on system DLLs. Use `--no-static-mingw-runtime` to ship the runtime as separate DLLs in the bundle instead.
+By default the `MinGW-w64` toolchain runtime is linked statically into the generated DLLs, so the bundle depends only on system DLLs. Use `--no-static-mingw-runtime` to ship the required MinGW runtime DLLs in the bundle instead. The exact DLL list is resolved from the built artifacts and can vary by MSYS2 environment.
 
 The complete option list is printed by:
 

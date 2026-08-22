@@ -20,7 +20,7 @@ By default, the Windows build enables only the native architecture of the host m
 | `--jobs=N` | Number of jobs to run, default is auto |
 | `--package-name=name` | Set the `FFmpegKit` package name in the native build |
 | `--no-ffmpeg-kit-protocols` | Disable custom `ffkitmem` and `ffkitstream` protocols |
-| `--no-static-mingw-runtime` | Ship `libc++` and `libwinpthread` as DLLs in the bundle instead of linking them statically |
+| `--no-static-mingw-runtime` | Ship required MinGW runtime DLLs in the bundle instead of linking the runtime statically |
 
 ### Licensing Options
 

@@ -71,7 +71,7 @@ Copyright 1992-2021 Free Software Foundation, Inc.
 
 ### MinGW-w64 Toolchain Runtime
 
-Windows builds link the MinGW toolchain runtime - `libc++`, `libunwind`, and `libwinpthread` - into the distributed binaries. By default the runtime is linked statically into the FFmpeg and `FFmpegKitNext` DLLs; when the `--no-static-mingw-runtime` build flag is used it is shipped as separate `libc++`, `libunwind`, and `libwinpthread` DLLs in the bundle instead. Either way the runtime code is redistributed, so its licenses travel with the bundle in both modes.
+Windows builds redistribute MinGW toolchain runtime code in the distributed binaries. By default the runtime is linked statically into the FFmpeg and `FFmpegKitNext` DLLs; when the `--no-static-mingw-runtime` build flag is used, the required MinGW runtime DLLs are shipped in the bundle instead. The exact DLL names depend on the active MSYS2 environment. Either way the runtime code is redistributed, so its licenses travel with the bundle in both modes.
 
 `libc++` is the LLVM C++ standard library and also carries the `libc++abi` runtime. `libunwind` is the LLVM stack unwinder used for C++ exceptions. Both are part of the LLVM Project and are licensed under the `Apache License v2.0 WITH LLVM-exception`. Their sources carry the notice `Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions`.
 

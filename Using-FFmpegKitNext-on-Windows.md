@@ -9,7 +9,7 @@ The bundle ships a separate import library for each toolchain, built against the
 - `pkg-config` (`lib/pkgconfig/ffmpeg-kit-next.pc`) for `MinGW-w64`.
 - a `CMake` package config (`lib/cmake/ffmpeg-kit-next/ffmpeg-kit-next-config.cmake`) for `MSVC` / `clang-cl`.
 
-At runtime, the DLLs from `bin` must be next to your executable (or on `PATH`).
+At runtime, the DLLs from `bin` that your executable uses must be next to your executable (or on `PATH`).
 
 ### MinGW-w64 with pkg-config
 
@@ -19,6 +19,12 @@ Point `pkg-config` at the bundle and let it supply the include and library flags
 export PKG_CONFIG_PATH=<path-to>/prebuilt/bundle-windows/ffmpeg-kit-next/lib/pkgconfig
 
 clang++ -std=c++11 app.cpp $(pkg-config --cflags --libs ffmpeg-kit-next) -o app.exe
+```
+
+If the bundle was built with `--no-static-mingw-runtime`, `pkg-config` exposes the additional MinGW runtime DLL paths through the `runtime_dlls` variable:
+
+```bash
+pkg-config --variable=runtime_dlls ffmpeg-kit-next
 ```
 
 ### MSVC / clang-cl with CMake
@@ -34,16 +40,22 @@ add_executable(app app.cpp)
 target_link_libraries(app PRIVATE ffmpeg-kit-next::ffmpegkit)
 ```
 
-To copy the runtime DLLs next to the executable after a build, use `$<TARGET_RUNTIME_DLLS>`:
+To copy the runtime DLLs next to the executable after a build, use `$<TARGET_RUNTIME_DLLS>` together with `FFMPEG_KIT_NEXT_RUNTIME_DLLS`:
 
 ```cmake
 add_custom_command(TARGET app POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            $<TARGET_RUNTIME_DLLS:app> $<TARGET_FILE_DIR:app>
+            $<TARGET_RUNTIME_DLLS:app>
+            ${FFMPEG_KIT_NEXT_RUNTIME_DLLS}
+            $<TARGET_FILE_DIR:app>
     COMMAND_EXPAND_LISTS)
 ```
 
-If the bundle was built with `--no-static-mingw-runtime`, it also contains `libc++.dll` and `libwinpthread-1.dll`; these are listed by the package config in `FFMPEG_KIT_NEXT_RUNTIME_DLLS` so you can copy them the same way.
+### MinGW runtime DLLs
+
+By default, the MinGW-w64 toolchain runtime is linked statically into the generated DLLs, so the bundle does not need extra MSYS2 runtime DLLs at run time.
+
+When the bundle is built with `--no-static-mingw-runtime`, the required MinGW runtime DLLs are shipped under `bin` and listed in the generated metadata. The exact filenames are toolchain-dependent: `CLANGARM64` and `CLANG64` builds commonly use `libc++.dll`, `libunwind.dll` and `libwinpthread-1.dll`, while `MINGW64` and `UCRT64` builds may use `libstdc++-6.dll`, `libgcc_s_seh-1.dll` and `libwinpthread-1.dll`. Use `runtime_dlls` or `FFMPEG_KIT_NEXT_RUNTIME_DLLS` instead of hardcoding the DLL names.
 
 ## 2. Run FFmpeg
 
