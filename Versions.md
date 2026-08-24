@@ -71,3 +71,6 @@ For previous releases, see:
 | [x265](https://github.com/arthenica/x265) | v4.2 | v4.2 |
 | [xvidcore](https://github.com/arthenica/xvidcore) | v1.3.7 | v1.3.7 |
 | [zimg](https://github.com/arthenica/zimg) | v3.0.6 | v3.0.6 |
+| [zlib](https://github.com/arthenica/zlib)<sup>1</sup> | v1.3.2 | v1.3.2 |
+
+<sup>1</sup> Only Windows builds use this version. Other native platforms use zlib provided by the system.

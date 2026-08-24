@@ -58,6 +58,6 @@ The following table shows the versions of the libraries included in `v9.0.x` rel
 | [x265](https://github.com/arthenica/x265) | v4.2 |
 | [xvidcore](https://github.com/arthenica/xvidcore) | v1.3.7 |
 | [zimg](https://github.com/arthenica/zimg) | v3.0.6 |
-| [zlib](https://github.com/arthenica/zlib) | v1.3.2<sup>1</sup> |
+| [zlib](https://github.com/arthenica/zlib)<sup>1</sup> | v1.3.2 |
 
 <sup>1</sup> Only Windows builds use this version. Other native platforms use zlib provided by the system.

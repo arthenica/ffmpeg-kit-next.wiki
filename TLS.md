@@ -20,7 +20,7 @@ https://filesamples.com/samples/image/webp/sample1.webp: Input/output error
 
 `-tls_verify 0` can be used to revert back to `FFmpeg 8.x` behavior. This disables TLS peer certificate verification and is not recommended for production use.
 
-The recommended approach is to provide a CA certificate bundle explicitly with `-ca_file <path>`. Test applications in the [ffmpeg-kit-next-test](https://github.com/arthenica/ffmpeg-kit-next-test/tree/v9.0.0) repository include examples that place the `Mozilla CA certificate bundle` into the app and pass it to `FFmpeg`/`FFprobe` with `-ca_file`.
+The recommended approach is to provide a CA certificate bundle explicitly with `-ca_file <path>`. Test applications in the [FFmpegKitNext Test](https://github.com/arthenica/ffmpeg-kit-next-test/tree/v9.0.0) repository include examples that place the `Mozilla CA certificate bundle` into the app and pass it to `FFmpeg`/`FFprobe` with `-ca_file`.
 
 Examples:
 
