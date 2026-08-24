@@ -2,6 +2,10 @@ All notable changes to this project will be documented in this file.
 
 ## [development](https://github.com/arthenica/ffmpeg-kit-next/tree/development)
 
+## [FFmpegKitNext v9.0.0](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v9.0.0) - 24-08-2026
+- Updated to FFmpeg v9.0.1
+- Fixed issues [#22](https://github.com/arthenica/ffmpeg-kit-next/issues/22) and [#36](https://github.com/arthenica/ffmpeg-kit-next/issues/36)
+
 ## [FFmpegKitNext Windows v8.1.1](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v8.1.1.windows) - 21-08-2026
 - Added Windows platform support with MSYS2 / MinGW-w64 builds, Windows DLL packaging and native C/C++ API support
 - Direct native build scripts (`android.sh`, `ios.sh`, `linux.sh`, `macos.sh`, `tvos.sh`, `visionos.sh`, `web.sh`) moved to the project root

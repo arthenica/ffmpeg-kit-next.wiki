@@ -6,7 +6,7 @@ This summary is for documentation convenience only and is not legal advice. The 
 
 | Component | Source version ref | License | Notes |
 | :-- | :-- | :-- | :-- |
-| [FFmpegKitNext](https://github.com/arthenica/ffmpeg-kit-next) | 8.1.1 | LGPL-3.0-or-later | Applies to the FFmpegKitNext wrapper library itself. Bundled artifacts also include FFmpeg and any enabled external libraries |
+| [FFmpegKitNext](https://github.com/arthenica/ffmpeg-kit-next) | 9.0.0 | LGPL-3.0-or-later | Applies to the FFmpegKitNext wrapper library itself. Bundled artifacts also include FFmpeg and any enabled external libraries |
 
 ## External sources
 
@@ -17,7 +17,7 @@ This summary is for documentation convenience only and is not legal advice. The 
 | [cpu_features](https://github.com/arthenica/cpu_features) | [`v0.11.0`](https://github.com/arthenica/cpu_features/tree/v0.11.0) | Apache-2.0 |  |
 | [dav1d](https://github.com/arthenica/dav1d) | [`1.5.3`](https://github.com/arthenica/dav1d/tree/1.5.3) | BSD-2-Clause |  |
 | [Expat](https://github.com/arthenica/libexpat) | [`R_2_8_1`](https://github.com/arthenica/libexpat/tree/R_2_8_1) | MIT |  |
-| [FFmpeg](https://github.com/arthenica/FFmpeg) | [`n8.1.2`](https://github.com/arthenica/FFmpeg/tree/n8.1.2) | LGPL-2.1-or-later by default; GPL-2.0-or-later when GPL parts are enabled | `FFmpegKitNext` enables FFmpeg's `--enable-version3`; generated binaries are therefore LGPL-3.0-or-later by default, or GPL-3.0-or-later when GPL components are enabled |
+| [FFmpeg](https://github.com/arthenica/FFmpeg) | [`n9.0.1`](https://github.com/arthenica/FFmpeg/tree/n9.0.1) | LGPL-2.1-or-later by default; GPL-2.0-or-later when GPL parts are enabled | `FFmpegKitNext` enables FFmpeg's `--enable-version3`; generated binaries are therefore LGPL-3.0-or-later by default, or GPL-3.0-or-later when GPL components are enabled |
 | [fontconfig](https://github.com/arthenica/fontconfig) | [`2.18.1`](https://github.com/arthenica/fontconfig/tree/2.18.1) | MIT-style | Includes Unicode data under the Unicode terms of use |
 | [FreeType](https://github.com/arthenica/freetype2) | [`VER-2-14-3`](https://github.com/arthenica/freetype2/tree/VER-2-14-3) | FreeType License or GPL-2.0-or-later | FreeType allows choosing either license |
 | [FriBidi](https://github.com/arthenica/fribidi) | [`v1.0.16`](https://github.com/arthenica/fribidi/tree/v1.0.16) | LGPL-2.1-or-later |  |

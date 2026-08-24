@@ -2,6 +2,8 @@ The table below lists the library versions used by the active branches.
 
 For previous releases, see:
 
+[[Versions v9.0.x|Versions-v9.0]]
+
 [[Versions v8.1.x|Versions-v8.1]]
 
 [[Versions v7.1.x|Versions-v7.1]]
@@ -13,7 +15,7 @@ For previous releases, see:
 
 |        |     main      |  development  |
 | :----: |:-------------:|:-------------:|
-| [FFmpeg](https://github.com/arthenica/FFmpeg) | v8.1.2 | v8.1.2 |
+| [FFmpeg](https://github.com/arthenica/FFmpeg) | v9.0.1 | v9.0.1 |
 | [chromaprint](https://github.com/arthenica/chromaprint) | v1.6.0 | v1.6.0 |
 | [cpu-features](https://github.com/arthenica/cpu_features) | v0.11.0 | v0.11.0 |
 | [dav1d](https://github.com/arthenica/dav1d) | 1.5.3 | 1.5.3 |
