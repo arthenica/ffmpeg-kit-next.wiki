@@ -62,7 +62,7 @@ Toolchains are pinned so CI matches the versions this project targets, rather th
 | Platform | Pinned toolchain |
 | :---- | :---- |
 | Android | SDK Platform `34`, Build Tools `35.0.0`, NDK `27.3.13750724`, CMake `3.22.1`, Temurin JDK `21` |
-| iOS / tvOS / macOS / visionOS | Xcode and the platform SDKs provided by the `macos-26` image |
+| iOS / tvOS / macOS / visionOS | Xcode `26.6`, selected explicitly rather than the `macos-26` image default |
 | Linux | Distribution toolchain from `ubuntu-24.04` |
 | Web | Emscripten `5.0.6`, matching the version the Nix web profile provides |
 | Windows | MSYS2 `CLANGARM64` environment, providing `aarch64-w64-mingw32-clang` |
