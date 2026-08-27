@@ -56,6 +56,7 @@
      -  [[ASM Support]]
      -  [[Custom Libraries|Building-FFmpegKitNext-with-Custom-Libraries]]
      -  [[Reducing Binary Size|How-to-Reduce-Binary-Size]]
+     -  [[GitHub Actions|GitHub-Actions]]
      -  [[Host Support|Host-Support]]
      -  [[Libraries]]
      -  [[Logs]]
