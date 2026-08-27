@@ -59,6 +59,7 @@ Also install a host C/C++ compiler: Xcode Command Line Tools on macOS, or `gcc`/
 Some optional external libraries have extra host-package requirements:
 
 - Autotools regeneration uses `autoreconf` and may also need `autopoint` from `gettext`.
+- `autogen` is used by `libsndfile`.
 - CMake and Meson based libraries use `cmake`, `meson` and `ninja`.
 - `gperf` is used by `fontconfig`.
 - `groff` is used by `libiconv`.

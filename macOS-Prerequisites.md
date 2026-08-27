@@ -37,6 +37,7 @@ bash git curl wget zip unzip tar gzip xz make sed grep which autoconf automake l
 Some optional external libraries have extra host-package requirements:
 
 - Autotools regeneration uses `autoreconf` and may also need `autopoint` from `gettext`.
+- `autogen` is used by `libsndfile`.
 - CMake and Meson based libraries use `cmake`, `meson` and `ninja`.
 - `gperf` is used by `fontconfig`.
 - `gtk-doc-tools` and `libtasn1` may be needed when bootstrapping `gnutls` on some hosts.
@@ -46,3 +47,14 @@ Some optional external libraries have extra host-package requirements:
 - `yasm` for `libvpx` and some `x265` builds
 
 On Homebrew, `gettext` tools such as `autopoint` may not be on `PATH` by default. Use `brew --prefix gettext` to add the correct `bin` and `share/aclocal` locations for your machine instead of hard-coding an Intel or Apple Silicon prefix.
+
+### GNU sed on macOS
+
+The build scripts require GNU sed. macOS ships BSD sed, which the scripts reject with `ERROR: GNU sed is required`. Install GNU sed and point the scripts at it:
+
+```
+brew install gnu-sed
+export SED="$(brew --prefix gnu-sed)/bin/gsed"
+```
+
+The Nix profile already provides GNU sed, so this is only needed for non-Nix macOS builds.
