@@ -1,6 +1,6 @@
 `FFmpegKitNext` builds every platform script on GitHub Actions. There is one workflow per project-level `<platform>.sh` script, stored under `.github/workflows/<platform>-build-scripts.yml`.
 
-> **Status:** These workflows currently live on the `development` branch and have not been merged to `main` yet. If you are looking at `main`, you will not find them under `.github/workflows/` until the merge lands. Remove this note once they reach `main`.
+> **Status:** These workflows currently live on the `development` branch and have not been merged to `main` yet.
 
 The `nix-<platform>.sh` wrappers and `apple.sh` have no workflows. The Nix wrappers enter a pinned profile and then call the same direct scripts, so the direct scripts are the ones that need CI coverage: they are the build path most sensitive to host `PATH`, package manager, compiler and Autotools differences. `apple.sh` only packages already-built Apple frameworks; it does not compile anything.
 
@@ -14,8 +14,6 @@ The workflows are generated from the information already published in this wiki:
 | Dependency install step for each job | The matching Prerequisites page, "Requirements Without Nix" |
 | Toolchain versions | The matching Prerequisites page |
 | Build options passed to the script | The matching `<platform>.sh` page |
-
-When a build fails in CI because a host tool is missing, the fix belongs in both places: the workflow installs the tool, and the Prerequisites page is corrected so manual non-Nix builds get the same information.
 
 ### Jobs
 
@@ -43,7 +41,7 @@ The architecture matches the runner where the build is native rather than cross-
 
 ### Library Selection
 
-Every job builds with `--enable-lib-all --enable-gpl`, the widest configuration each script accepts. This exercises the most build code per run, and is the other reason a single architecture per job matters. The GPL-licensed libraries this adds are `x264`, `x265`, `xvidcore`, `libvidstab` and `rubberband`.
+Every job builds with `--enable-lib-all --enable-gpl`, the widest configuration each script accepts. This exercises the most build code per run, and is the other reason a single architecture per job matters.
 
 `gnutls` is the one exclusion. `FFmpeg` supports several HTTPS/TLS implementations but only one at a time, and its `configure` rejects the combination outright:
 
@@ -52,8 +50,6 @@ GnuTLS and OpenSSL must not be enabled at the same time.
 ```
 
 Since `--enable-lib-all` enables both, `gnutls` is disabled so `openssl` provides TLS. The option is `--disable-lib-gnutls` on every platform except Linux, where the system-package variant is named differently and the option is `--disable-lib-linux-gnutls`.
-
-Note that `--enable-lib-all` means different work on different platforms. On Linux the `--enable-lib-linux-*` options resolve against system development packages through `pkg-config`, so the Linux jobs install those `-dev` packages in a separate step. On the other platforms the libraries are compiled from source.
 
 ### Toolchain Versions
 
