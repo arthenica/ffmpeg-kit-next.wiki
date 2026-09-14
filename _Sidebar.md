@@ -61,6 +61,7 @@
      -  [[Libraries]]
      -  [[Logs]]
      -  [[Nix]]
+     -  [[Video Tutorials|Video-Tutorials]]
      -  [[Rebuild Option]]
      -  [[Reconf Option]]
      -  [[Redownload Option]]
