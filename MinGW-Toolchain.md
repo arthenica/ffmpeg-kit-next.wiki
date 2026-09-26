@@ -58,7 +58,7 @@ Some optional external libraries need additional tools. Install these when you e
 
 ```bash
 pacman -S --needed ${MINGW_PACKAGE_PREFIX}-meson ${MINGW_PACKAGE_PREFIX}-ninja \
-  ${MINGW_PACKAGE_PREFIX}-cmake gperf bison gettext-devel autogen gtk-doc
+  ${MINGW_PACKAGE_PREFIX}-cmake gperf bison gettext-devel autogen gtk-doc patch
 ```
 
 Install `nasm` only when experimenting with `x86-64` builds or libraries that require x86 assembly:

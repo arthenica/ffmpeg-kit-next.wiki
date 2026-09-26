@@ -31,6 +31,7 @@ Some optional external libraries have extra host-package requirements. Install t
 - `bison` for `gnutls`.
 - `autogen` for `libsndfile`; it is also used when bootstrapping `gnutls` and `fontconfig` on some hosts.
 - `gettext-devel` (provides `autopoint`) and `gtk-doc` may be needed when bootstrapping `gnutls` and `fontconfig` on some hosts.
+- `patch` for `libiconv`.
 - `nasm` for `x86-64` assembly optimizations; `arm64` does not use it.
 
 The `${MINGW_PACKAGE_PREFIX}-` builds of `meson`, `ninja` and `cmake` are required so they target Windows natively. The remaining tools are only run on the build machine, so their plain MSYS2 packages are fine.
