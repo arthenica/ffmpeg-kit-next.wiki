@@ -56,6 +56,10 @@ Package names vary by operating system and package manager, but the tools are:
 bash git curl wget zip unzip tar gzip xz make sed grep which autoconf automake libtool pkg-config gettext cmake bison meson ninja python3 perl ruby patch file find gawk rsync texinfo
 ```
 
+**Dynamic linking requires GNU Libtool 2.5.4 or newer.** This version added Emscripten shared-library support. Older versions, including Libtool 2.4.7 supplied by Ubuntu 24.04, can fall back to building `libffmpegkit.a` even when dynamic linking is selected. The resulting bundle is incomplete because `libffmpegkit.so` and the generated `libffmpegkit.js`/`libffmpegkit.wasm` runtime are missing.
+
+Check the host tool version before building. The `web-wasm32-emscripten` Nix profile already supplies a suitable Libtool version.
+
 Some optional external libraries need extra host tools. Install these when enabling the matching libraries:
 
 - `autogen` is used by `libsndfile`.
