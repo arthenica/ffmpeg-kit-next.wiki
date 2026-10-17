@@ -146,7 +146,7 @@
   the `msys` build of `meson`, `ninja` or `cmake` is on `PATH` instead of the MinGW one. Install the `${MINGW_PACKAGE_PREFIX}-` builds, which target Windows natively:
 
   ```
-  pacman -S ${MINGW_PACKAGE_PREFIX}-meson ${MINGW_PACKAGE_PREFIX}-ninja ${MINGW_PACKAGE_PREFIX}-cmake
+  pacman -S ${MINGW_PACKAGE_PREFIX}-meson ${MINGW_PACKAGE_PREFIX}-ninja ${MINGW_PACKAGE_PREFIX}-cmake ${MINGW_PACKAGE_PREFIX}-cmake-cmcldeps
   ```
 
 ### Library-specific issues

@@ -26,7 +26,7 @@ RapidJSON and `FFmpeg` are downloaded by `windows.sh` when they are not already 
 Some optional external libraries have extra host-package requirements. Install these only when enabling the matching library:
 
 - `${MINGW_PACKAGE_PREFIX}-meson` and `${MINGW_PACKAGE_PREFIX}-ninja` for Meson based libraries: `dav1d`, `harfbuzz`, `liblc3` and `rubberband`.
-- `${MINGW_PACKAGE_PREFIX}-cmake` for CMake based libraries such as `libaom`, `x265` and `srt`.
+- `${MINGW_PACKAGE_PREFIX}-cmake` and `${MINGW_PACKAGE_PREFIX}-cmake-cmcldeps` for CMake based libraries such as `libaom`, `x265` and `srt`.
 - `gperf` for `libiconv`, `fontconfig` and `gnutls`.
 - `bison` for `gnutls`.
 - `autogen` for `libsndfile`; it is also used when bootstrapping `gnutls` and `fontconfig` on some hosts.

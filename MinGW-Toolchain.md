@@ -58,7 +58,7 @@ Some optional external libraries need additional tools. Install these when you e
 
 ```bash
 pacman -S --needed ${MINGW_PACKAGE_PREFIX}-meson ${MINGW_PACKAGE_PREFIX}-ninja \
-  ${MINGW_PACKAGE_PREFIX}-cmake gperf bison gettext-devel autogen gtk-doc patch
+  ${MINGW_PACKAGE_PREFIX}-cmake ${MINGW_PACKAGE_PREFIX}-cmake-cmcldeps gperf bison gettext-devel autogen gtk-doc patch
 ```
 
 Install `nasm` only when experimenting with `x86-64` builds or libraries that require x86 assembly:
@@ -92,5 +92,5 @@ prebuilt/bundle-windows/ffmpeg-kit-next/
 ### Troubleshooting
 
 - If `clang` or `${MINGW_PACKAGE_PREFIX}-pkgconf` is missing, reopen the correct MinGW shell and reinstall the required packages.
-- If Meson or CMake reports that MSYS Python is being used in a MinGW environment, install the `${MINGW_PACKAGE_PREFIX}-meson`, `${MINGW_PACKAGE_PREFIX}-ninja` and `${MINGW_PACKAGE_PREFIX}-cmake` packages.
+- If Meson or CMake reports that MSYS Python is being used in a MinGW environment, install the `${MINGW_PACKAGE_PREFIX}-meson`, `${MINGW_PACKAGE_PREFIX}-ninja`, `${MINGW_PACKAGE_PREFIX}-cmake` and `${MINGW_PACKAGE_PREFIX}-cmake-cmcldeps` packages.
 - If a build fails after partially downloading or configuring a library, retry with `--redownload-lib-LIBRARY`, `--reconf-lib-LIBRARY` or `--rebuild-lib-LIBRARY` as needed. See [Redownload Option](Redownload-Option), [Reconf Option](Reconf-Option) and [Rebuild Option](Rebuild-Option).
