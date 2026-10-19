@@ -39,6 +39,27 @@
 
 ### Host tool errors
 
+- If an Android, Apple or Web build reports `No C compiler found for the build machine. Install clang or set HOST_CC`, install host `clang` or set `HOST_CC` to a compiler that produces executables for the build machine. For example, on Linux:
+
+  ```sh
+  export HOST_CC=/usr/bin/gcc
+  ./android.sh
+  ```
+
+  The host compiler builds tools used during compilation. The NDK, Xcode or Emscripten compiler still builds the target libraries. The Android and Web Nix profiles already supply host `clang`; Apple builds use Xcode's compiler.
+
+- Windows builds require MSYS2 `CLANG64` on x86-64 or `CLANGARM64` on arm64. If the script reports `Unsupported MSYSTEM` or `Architecture mismatch`, reopen the matching shell and remove architecture selections for the other target. Plain `MSYS`, `MINGW64` and `UCRT64` are not supported. If it reports that `nasm` is missing on x86-64, install:
+
+  ```sh
+  pacman -S --needed ${MINGW_PACKAGE_PREFIX}-nasm
+  ```
+
+  See [Windows Prerequisites](Windows-Prerequisites).
+
+- If a Web dynamic build reports that `libffmpegkit.so` is missing or empty, check GNU Libtool. Dynamic builds require version `2.5.4` or newer with Emscripten shared-library support; an older version may produce only `libffmpegkit.a`. Starting with `v9.0.1`, that result fails validation instead of being packaged as an incomplete bundle.
+
+  Use the `web-wasm32-emscripten` Nix profile, or upgrade host Libtool and rerun the build with your original options. The scripts also reject missing or empty generated `libffmpegkit.js` and `libffmpegkit.wasm` files. See [Web Prerequisites](Web-Prerequisites).
+
 - If a build wrapper cannot find GNU sed, it fails before the build starts:
 
   ```

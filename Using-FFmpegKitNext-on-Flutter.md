@@ -1,6 +1,6 @@
 This page shows how to use `FFmpegKitNext` in a Flutter application after the `ffmpeg_kit_next_flutter` plugin and its native binaries have already been added to the app.
 
-The plugin supports Android, iOS, iPadOS, macOS and Linux. Android-only APIs are marked below.
+The plugin supports Android, iOS, iPadOS, macOS, Linux and Windows. Android-only APIs are marked below.
 
 ## 1. Import the API
 
@@ -209,7 +209,20 @@ await session.cancel();
 
 Cancellation is asynchronous. The session callback is still the right place to observe the final state and return code.
 
-## 6. Use Storage Access Framework URIs on Android
+## 6. Permanent Shutdown
+
+`v9.0.1` adds permanent shutdown of the native library. Stop submitting work and stop stream writers before final application teardown:
+
+```dart
+final finished = await FFmpegKitConfig.shutdown(5000);
+final shutdownStarted = await FFmpegKitConfig.isShutdown();
+```
+
+The timeout must be a signed 32-bit integer in milliseconds: `0` does not wait for native work, a positive value bounds the native wait, and a negative value waits indefinitely. A `false` result means work remains; another call can wait longer. `isShutdown()` becomes true as soon as native shutdown starts. Shutdown is permanent, including when it returns `false`.
+
+Shutdown requests FFmpeg cancellation, closes streams and disables redirection. FFprobe/media-information work cannot be cancelled. Plugin callback delivery stops immediately, and in-flight results/output are not guaranteed. Cancel and await any execution/output you need first; new executions return failed sessions without running or invoking completion callbacks. A `true` result does not wait for asynchronous work started by application callbacks or make unloading the plugin safe.
+
+## 7. Use Storage Access Framework URIs on Android
 
 Android `content://` URIs from the system picker cannot be passed directly to FFmpeg. Convert them to `ffkitsaf:` URLs first.
 
@@ -285,7 +298,7 @@ if (reusableInputUrl != null) {
 
 The SAF picker and SAF URL conversion methods are Android-only.
 
-## 7. Configure Callbacks, Logs and Redirection
+## 8. Configure Callbacks, Logs and Redirection
 
 Global callbacks apply to all matching sessions. Pass no argument or `null` to disable a callback.
 
@@ -364,7 +377,7 @@ await FFmpegKitConfig.init(printLoadConfirmation: false);
 final session = await FFmpegKit.execute('-version');
 ```
 
-## 8. Use Fonts and drawtext
+## 9. Use Fonts and drawtext
 
 The FFmpeg `drawtext` filter requires native binaries that include `freetype` and `libharfbuzz`. If you want to use font family names through fontconfig, the native binaries must also include `fontconfig`. Without fontconfig, use an explicit `fontfile` path.
 
@@ -396,7 +409,7 @@ await FFmpegKit.executeWithArguments([
 
 Use `setFontDirectory(path)` for a single directory.
 
-## 9. Use FFmpegKit Protocols
+## 10. Use FFmpegKit Protocols
 
 `FFmpegKitNext` provides custom protocol helpers for data that is not represented by a normal filesystem path.
 
@@ -482,7 +495,9 @@ try {
 
 Close every `FFmpegKitInputBuffer`, `FFmpegKitOutputBuffer`, `FFmpegKitStreamInput` and `FFmpegKitStreamOutput` you create.
 
-## 10. Use Named Pipes
+## 11. Use Named Pipes
+
+Named-pipe helpers are deprecated in `v9.0.1`. Prefer [input/output buffers](FFmpegKit-Memory-Protocol) for finite data or [streams](FFmpegKit-Stream-Protocol) for incremental data. The examples below are retained for existing named-pipe integrations.
 
 Named pipes are useful when FFmpeg should read from or write to a path while another part of the app supplies the bytes.
 
@@ -505,7 +520,7 @@ await FFmpegKitConfig.writeToPipe(inputPath, pipe);
 
 Always close pipes with `closeFFmpegPipe` when the command is done.
 
-## 11. Platform and Diagnostic Helpers
+## 12. Platform and Diagnostic Helpers
 
 Read version and package information when reporting diagnostics.
 
@@ -538,6 +553,6 @@ Ignore a signal when embedding FFmpegKit in frameworks that also manage signals,
 await FFmpegKitConfig.ignoreSignal(Signal.sigXCpu);
 ```
 
-## 12. Test Application
+## 13. Test Application
 
 The Flutter test applications in the [ffmpeg-kit-next-test](https://github.com/arthenica/ffmpeg-kit-next-test) project show complete UI examples for commands, FFprobe, SAF, `ffkitmem`, pipes, fonts, concurrent execution and statistics.

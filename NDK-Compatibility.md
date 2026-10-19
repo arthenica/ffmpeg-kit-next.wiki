@@ -6,6 +6,7 @@ For `FFmpegKitNext`, we aim to test builds with the latest Android NDK LTS, such
 
 | FFmpegKitNext | Android NDK | Nix profile |
 | :----: | :----: | :----: |
+| [9.0.1](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v9.0.1) | r27d (`27.3.13750724`) | `android-r27d` |
 | [9.0.0](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v9.0.0) | r27d (`27.3.13750724`) | `android-r27d` |
 | [8.1.0](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v8.1.0) | r27d (`27.3.13750724`) | `android-r27d` |
 | [7.1.0](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v7.1.0) | r27d (`27.3.13750724`) | `android-r27d` |

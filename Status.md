@@ -1,4 +1,4 @@
-`main` branch includes the source code of the latest published release `v9.0.0`.
+`main` branch includes the source code of the latest published release `v9.0.1`, released on 18 October 2026.
 
 `development` is the current development branch for native platforms (`Android`, `Apple` platforms, `Linux` and `Windows`). It contains unreleased changes and the new features planned for the next native release.
 

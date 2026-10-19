@@ -80,6 +80,6 @@ Treat this as a starting point. Test every command your app runs and add back th
 
 ### Flutter and React Native
 
-Flutter and React Native packages use the native artifacts you build locally. To reduce their size, rebuild the native Android, iOS, macOS or Linux artifacts with the smaller configuration, then run the plugin's `copy_local_binaries.sh` again.
+Flutter and React Native packages use the native artifacts you build locally. To reduce their size, rebuild the native artifacts for the platforms you use (Android, iOS/iPadOS, macOS, Linux or Windows for Flutter) with the smaller configuration, then run the plugin's `copy_local_binaries.sh` again.
 
 For final Android app size, also restrict packaged ABIs in the consuming app if you do not ship every ABI contained in the local AAR.

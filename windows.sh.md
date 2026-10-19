@@ -4,9 +4,9 @@
 ./windows.sh [OPTION]... [VAR=VALUE]...
 ```
 
-Run it from an MSYS2 shell. Specify environment variables as `VARIABLE=VALUE` to override default build options.
+Run it from the MSYS2 `CLANG64` shell on an `x86-64` host or `CLANGARM64` on an `arm64` host. Specify environment variables as `VARIABLE=VALUE` to override default build options.
 
-By default, the Windows build enables only the native architecture of the host machine: `arm64` on `arm64` hosts and `x86-64` on `x86-64` hosts. No optional external libraries are enabled by default. Only `arm64` is supported for now; `x86-64` is implemented but not yet tested.
+By default, the Windows build enables only the native architecture of the host machine: `arm64` on `arm64` hosts and `x86-64` on `x86-64` hosts. No optional external libraries are enabled by default.
 
 ### General Options
 

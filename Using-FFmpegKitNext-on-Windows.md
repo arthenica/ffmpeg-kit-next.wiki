@@ -55,7 +55,7 @@ add_custom_command(TARGET app POST_BUILD
 
 By default, the MinGW-w64 toolchain runtime is linked statically into the generated DLLs, so the bundle does not need extra MSYS2 runtime DLLs at run time.
 
-When the bundle is built with `--no-static-mingw-runtime`, the required MinGW runtime DLLs are shipped under `bin` and listed in the generated metadata. The exact filenames are toolchain-dependent: `CLANGARM64` and `CLANG64` builds commonly use `libc++.dll`, `libunwind.dll` and `libwinpthread-1.dll`, while `MINGW64` and `UCRT64` builds may use `libstdc++-6.dll`, `libgcc_s_seh-1.dll` and `libwinpthread-1.dll`. Use `runtime_dlls` or `FFMPEG_KIT_NEXT_RUNTIME_DLLS` instead of hardcoding the DLL names.
+When the bundle is built with `--no-static-mingw-runtime`, the required MinGW runtime DLLs are shipped under `bin` and listed in the generated metadata. The exact filenames depend on the supported `CLANGARM64` or `CLANG64` toolchain and may include `libc++.dll`, `libunwind.dll` and `libwinpthread-1.dll`. `MINGW64` and `UCRT64` are not supported build environments. Use `runtime_dlls` or `FFMPEG_KIT_NEXT_RUNTIME_DLLS` instead of hardcoding the DLL names.
 
 ## 2. Run FFmpeg
 
@@ -238,7 +238,20 @@ FFmpegKit::cancel(session->getSessionId());
 FFmpegKit::cancel();
 ```
 
-## 6. Configure Logs and Callbacks
+## 6. Permanent Shutdown
+
+`v9.0.1` adds permanent library shutdown for final application teardown. Stop submitting work and stop stream writers first. Call the blocking API from a background thread:
+
+```cpp
+bool finished = FFmpegKitConfig::shutdown(5000);
+bool shutdownStarted = FFmpegKitConfig::isShutdown();
+```
+
+The timeout is a total wait budget in milliseconds: `0` does not wait, a positive value bounds the wait, and a negative value waits indefinitely. If shutdown returns `false`, call it again to wait longer. `isShutdown()` reports that shutdown has started, even while work remains.
+
+Shutdown requests cancellation of running FFmpeg sessions, closes streams and disables redirection. Running FFprobe/media-information work cannot be cancelled. Results, full output and completion callbacks are not guaranteed during shutdown; cancel and wait for any results you need beforehand. New executions fail without completion callbacks, and the library cannot restart after shutdown.
+
+## 7. Configure Logs and Callbacks
 
 Redirection is enabled by default. With redirection enabled, sessions collect logs and statistics, global/session callbacks receive messages and media information parsing works.
 
@@ -295,7 +308,7 @@ FFmpegKitConfig::setLogRedirectionStrategy(
 
 Use `FFmpegKitConfig::disableRedirection()` only when you want `FFmpeg` and `FFprobe` output to go directly to `stderr` and you do not need logs, statistics callbacks, or `getMediaInformation`.
 
-## 7. Use Fonts with drawtext
+## 8. Use Fonts with drawtext
 
 The `drawtext` filter requires a build that includes `freetype` and `harfbuzz`. Registering directories and using font family names additionally requires `fontconfig`.
 
@@ -328,7 +341,7 @@ If your application ships a custom `fonts.conf`, point `fontconfig` to that conf
 int result = FFmpegKitConfig::setFontconfigConfigurationPath("C:\\myapp\\fontconfig");
 ```
 
-## 8. Use In-Memory Input and Output
+## 9. Use In-Memory Input and Output
 
 `FFmpegKitInputBuffer` and `FFmpegKitOutputBuffer` expose finite, seekable in-memory resources through `ffkitmem:` URLs. They are useful when you already have bytes in memory or want the encoded output as bytes without writing a temporary file.
 
@@ -359,7 +372,7 @@ output->close();
 
 `fromBytes(data, size, extension)` is available when your input is already in a raw byte pointer. `create(extension, initialCapacity, maxCapacity)` lets you control the output buffer capacity.
 
-## 9. Use Streaming Input and Output
+## 10. Use Streaming Input and Output
 
 `FFmpegKitStreamInput` and `FFmpegKitStreamOutput` expose non-seekable memory-backed streams through `ffkitstream:` URLs. Use them for producer/consumer flows. Use `ffkitmem:` instead when the format needs seeking.
 
@@ -399,7 +412,7 @@ A stream `read(maxBytes, timeoutMs)` returns `nullptr` on timeout and an empty v
 
 Named pipes are not supported on Windows: `FFmpegKitConfig::registerNewFFmpegPipe()` returns `nullptr` and `closeFFmpegPipe()` does nothing. Use the `ffkitmem:` and `ffkitstream:` protocols instead.
 
-## 10. Runtime Diagnostics
+## 11. Runtime Diagnostics
 
 Use the configuration and package helpers to inspect the runtime your application loaded.
 
@@ -430,6 +443,6 @@ Set process environment variables before running sessions when an FFmpeg library
 int result = FFmpegKitConfig::setEnvironmentVariable("SSL_CERT_FILE", "C:\\myapp\\ca-certificates.crt");
 ```
 
-## 11. Test Application
+## 12. Test Application
 
 For a runnable Windows example, see the test application developed under the [ffmpeg-kit-next-test](https://github.com/arthenica/ffmpeg-kit-next-test) project. See also [Windows Test Application](Windows-Test-Application).

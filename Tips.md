@@ -73,8 +73,15 @@ allprojects {
         mavenCentral()
         def ffmpegKitProject = rootProject.findProject(":ffmpeg_kit_next_flutter")
         if (ffmpegKitProject != null) {
-            maven {
-                url "${ffmpegKitProject.projectDir}/libs-maven"
+            exclusiveContent {
+                forRepository {
+                    maven {
+                        url "${ffmpegKitProject.projectDir}/libs-maven"
+                    }
+                }
+                filter {
+                    includeModule('com.arthenica', 'ffmpeg-kit-next')
+                }
             }
         }
     }
@@ -100,13 +107,22 @@ allprojects {
     repositories {
         def ffmpegKitProject = rootProject.findProject(":ffmpeg-kit-next-react-native")
         if (ffmpegKitProject != null) {
-            maven {
-                url "${ffmpegKitProject.projectDir}/libs-maven"
+            exclusiveContent {
+                forRepository {
+                    maven {
+                        url "${ffmpegKitProject.projectDir}/libs-maven"
+                    }
+                }
+                filter {
+                    includeModule('com.arthenica', 'ffmpeg-kit-next')
+                }
             }
         }
     }
 }
 ```
+
+The `exclusiveContent` rules reserve `com.arthenica:ffmpeg-kit-next` for the copied local Maven repository. The plugins read the native version from its POM and use a strict dependency; keep exactly one native version and its matching AAR in that copy. Other dependencies continue to resolve from their normal repositories.
 
 On iOS, iPadOS and macOS, Flutter and React Native use the local plugin podspecs and copied local frameworks. They do not need an extra Maven-style repository step.
 
@@ -336,31 +352,38 @@ This resolves the packaging conflict only. It does not prove that all native dep
 
 #### 11. Match Apple deployment targets
 
-Current `FFmpegKitNext` Apple artifacts support these minimum deployment targets:
+Starting with `v9.0.1`, default Apple deployment targets depend on the detected platform SDK:
 
-- iOS and iPadOS: `12.1`
-- macOS: `10.15`
-- tvOS: `11.0`
-- visionOS: `1.0`
+| Platform | SDK 26 | SDK 27 or newer |
+| :--- | :---: | :---: |
+| iOS / iPadOS | 12.1 | 15.0 |
+| Mac Catalyst | 14.0 | 15.0 |
+| macOS | 10.15 | 11.0 |
+| tvOS | 11.0 | 15.0 |
+| visionOS | 1.0 | 1.0 |
+
+The `xcode26` Nix profile can use Xcode 27 or newer; its name does not select the older defaults. See [Xcode Compatibility](Xcode-Compatibility).
 
 If an application target is lower than the local artifact or plugin podspec, CocoaPods, Swift Package Manager or Xcode can fail with a higher-minimum-deployment-target error. Raise the app target to at least the supported value.
 
-For Flutter or CocoaPods-based iOS apps:
+For Flutter or CocoaPods-based iOS apps using artifacts built with SDK 26 defaults:
 
 ```ruby
 platform :ios, '12.1'
 ```
 
-For macOS CocoaPods targets:
+For macOS CocoaPods targets using artifacts built with SDK 26 defaults:
 
 ```ruby
 platform :osx, '10.15'
 ```
 
-When building your own Apple artifacts, you can override deployment target values with script options such as `--target` and `--mac-catalyst-target`, but do not go below the supported platform floor.
+With SDK 27+ artifacts, use at least `platform :ios, '15.0'` or `platform :osx, '11.0'`, respectively. Match any higher target selected in your build as well.
+
+When building your own Apple artifacts, you can override deployment target values with script options such as `--target` and `--mac-catalyst-target`, but do not go below the selected SDK's supported platform floor. These examples use SDK 26 defaults:
 
 ```sh
-./nix-ios.sh -p xcode26 --target=12.1 --mac-catalyst-target=12.1
+./nix-ios.sh -p xcode26 --target=12.1 --mac-catalyst-target=14.0
 ./nix-macos.sh -p xcode26 --target=10.15
 ./nix-tvos.sh -p xcode26 --target=11.0
 ./nix-visionos.sh -p xcode26 --target=1.0

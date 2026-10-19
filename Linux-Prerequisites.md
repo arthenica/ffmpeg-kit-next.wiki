@@ -16,7 +16,7 @@ The Linux Nix profile name is generated from the host glibc version. Use:
 ./nix-linux.sh --list-profiles
 ```
 
-The printed Linux profile provides the compiler toolchain and host build tools used by the build scripts, including `clang`, `llvm`, `lld`, `libclang`, `gcc`, `autoconf`, `automake`, `libtool`, `pkg-config`, `gettext`, `cmake`, `bison`, `meson`, `ninja`, `nasm`, `yasm`, `gperf`, `python3`, `perl`, `ruby`, `make`, `patch`, `curl`, `wget`, `git`, `zip`, `unzip`, `tar`, `gzip`, `xz`, `rsync`, `tcl`, `texinfo`, `ragel`, `groff` and `gtk-doc`.
+The printed Linux profile provides the compiler toolchain and host build tools used by the build scripts, including `clang`, `llvm`, `lld`, `libclang`, `autoconf`, `automake`, `libtool`, `pkg-config`, `gettext`, `cmake`, `bison`, `meson`, `ninja`, `nasm`, `yasm`, `gperf`, `python3`, `perl`, `ruby`, `make`, `patch`, `curl`, `wget`, `git`, `zip`, `unzip`, `tar`, `gzip`, `xz`, `rsync`, `tcl`, `texinfo`, `ragel`, `groff` and `gtk-doc`.
 
 No separate compiler, Autotools, CMake, Meson, Ninja, `pkg-config` or gettext installation is normally required when using this profile.
 

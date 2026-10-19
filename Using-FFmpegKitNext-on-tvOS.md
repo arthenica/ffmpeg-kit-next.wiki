@@ -241,7 +241,20 @@ NSArray *arguments = @[
 [FFmpegKit cancel:sessionId];
 ```
 
-## 6. Global callbacks and configuration
+## 6. Permanent Shutdown
+
+`v9.0.1` adds permanent library shutdown for final application teardown. Stop submitting work and stop stream writers first. Call the blocking API from a background thread:
+
+```objectivec
+BOOL finished = [FFmpegKitConfig shutdownWithTimeout:5000];
+BOOL shutdownStarted = [FFmpegKitConfig isShutdown];
+```
+
+The timeout is a total wait budget in milliseconds: `0` does not wait, a positive value bounds the wait, and a negative value waits indefinitely. If shutdown returns `false`, call it again to wait longer. `isShutdown()` reports that shutdown has started, even while work remains.
+
+Shutdown requests cancellation of running FFmpeg sessions, closes streams and disables redirection. Running FFprobe/media-information work cannot be cancelled. Results, full output and completion callbacks are not guaranteed during shutdown; cancel and wait for any results you need beforehand. New executions fail without completion callbacks, and the library cannot restart after shutdown.
+
+## 7. Global callbacks and configuration
 
 ```objectivec
 [FFmpegKitConfig enableFFmpegSessionCompleteCallback:^(FFmpegSession *session) {
@@ -284,7 +297,7 @@ withLogRedirectionStrategy:LogRedirectionStrategyNeverPrintLogs];
 [FFmpegKitConfig asyncFFmpegExecute:session];
 ```
 
-## 7. Fonts and drawtext
+## 8. Fonts and drawtext
 
 `drawtext` requires a tvOS artifact that includes `freetype` and `harfbuzz`. If you want font family lookup through registered font directories, the artifact must also include `fontconfig`.
 
@@ -307,11 +320,11 @@ NSString *command =
     @"-i input.mp4 -vf drawtext=font='MyFontName':text='Hello':x=20:y=20 output.mp4";
 ```
 
-## 8. FFmpegKit protocols
+## 9. FFmpegKit protocols
 
 Default FFmpegKitNext tvOS artifacts support the custom `ffkitmem:` and `ffkitstream:` protocols. If your artifact was built without FFmpegKit protocol support, these examples will not work.
 
-### 8.1 Seekable in-memory input and output
+### 9.1 Seekable in-memory input and output
 
 Use `FFmpegKitInputBuffer` and `FFmpegKitOutputBuffer` for finite, seekable memory-backed input and output. This avoids temporary files for data that already lives in memory.
 
@@ -347,7 +360,7 @@ NSArray *arguments = @[
 
 `asDataNoCopy` returns an `NSData` view backed by native memory. That view is valid only until the output buffer is closed or FFmpeg writes more data to the same resource.
 
-### 8.2 Non-seekable streaming input
+### 9.2 Non-seekable streaming input
 
 Use `FFmpegKitStreamInput` when data arrives over time. Choose an FFmpeg demuxer that can read non-seekable input.
 
@@ -379,7 +392,7 @@ dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
 });
 ```
 
-### 8.3 Non-seekable streaming output
+### 9.3 Non-seekable streaming output
 
 Use `FFmpegKitStreamOutput` when the application wants to consume output incrementally. Choose a muxer that can write to non-seekable output, such as `mpegts`.
 
@@ -408,7 +421,9 @@ dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
 });
 ```
 
-## 9. Named pipes
+## 10. Named pipes
+
+Named-pipe helpers are deprecated in `v9.0.1`. Prefer [input/output buffers](FFmpegKit-Memory-Protocol) for finite data or [streams](FFmpegKit-Stream-Protocol) for incremental data. The examples below are retained for existing named-pipe integrations.
 
 Named pipes are available for workflows that need a filesystem path.
 
@@ -436,7 +451,7 @@ dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
 });
 ```
 
-## 10. Signals
+## 11. Signals
 
 Applications that embed Mono-based runtimes, such as Unity or Xamarin applications, should ignore `SIGXCPU` before running FFmpeg commands.
 
@@ -444,6 +459,6 @@ Applications that embed Mono-based runtimes, such as Unity or Xamarin applicatio
 [FFmpegKitConfig ignoreSignal:SignalXcpu];
 ```
 
-## 11. Test Application
+## 12. Test Application
 
 See the tvOS test applications in the [ffmpeg-kit-next-test](https://github.com/arthenica/ffmpeg-kit-next-test) project for full Objective-C and Swift examples, including command execution, HTTPS media information, pipes, concurrent execution and FFmpegKit protocols.

@@ -1,6 +1,6 @@
 `FFmpegKitNext` builds every platform script on GitHub Actions. There is one workflow per project-level `<platform>.sh` script, stored under `.github/workflows/<platform>-build-scripts.yml`.
 
-> **Status:** These workflows currently live on the `development` branch and have not been merged to `main` yet.
+These workflows are included in `main`.
 
 The `nix-<platform>.sh` wrappers and `apple.sh` have no workflows. The Nix wrappers enter a pinned profile and then call the same direct scripts, so the direct scripts are the ones that need CI coverage: they are the build path most sensitive to host `PATH`, package manager, compiler and Autotools differences. `apple.sh` only packages already-built Apple frameworks; it does not compile anything.
 
@@ -29,6 +29,7 @@ The workflows are generated from the information already published in this wiki:
 | linux arm64 on ubuntu-24.04-arm | `ubuntu-24.04-arm` | `linux.sh` | `arm64` | all except `linux-gnutls` |
 | web wasm32 on ubuntu-24.04 | `ubuntu-24.04` | `web.sh` | `wasm32` | all except `gnutls` |
 | web wasm32 on macos-26 | `macos-26` | `web.sh` | `wasm32` | all except `gnutls` |
+| windows x86-64 on windows-2025 | `windows-2025` | `windows.sh` | `x86-64` | all except `gnutls` |
 | windows arm64 on windows-11-arm | `windows-11-arm` | `windows.sh` | `arm64` | all except `gnutls` |
 
 The Apple jobs additionally pass `--xcframework`, so they also exercise the xcframework packaging path.
@@ -61,7 +62,7 @@ Toolchains are pinned so CI matches the versions this project targets, rather th
 | iOS / tvOS / macOS / visionOS | Xcode `26.6`, selected explicitly rather than the `macos-26` image default |
 | Linux | Distribution toolchain from `ubuntu-24.04` |
 | Web | Emscripten `5.0.6`, matching the version the Nix web profile provides |
-| Windows | MSYS2 `CLANGARM64` environment, providing `aarch64-w64-mingw32-clang` |
+| Windows | MSYS2 `CLANG64` for x86-64 or `CLANGARM64` for arm64 |
 
 ### Host Coverage
 
@@ -70,4 +71,4 @@ The jobs cover every host combination listed in [Host Support](Host-Support), wi
 - **Android on arm64 Linux** has no job. The Android NDK ships `darwin-x86_64`, `linux-x86_64` and `windows-x86_64` toolchains only, so the Linux Android job runs on the x86-64 image. Android on Apple silicon is unaffected, because the NDK's `darwin` binaries are universal.
 - **Web on Windows** has no job. Host Support lists Linux and macOS as the supported non-Nix hosts for `web.sh`, and Emscripten has no native Windows arm64 build.
 
-`windows.sh` targets `arm64` only. `x86-64` is implemented but not yet tested, so it has no job.
+Windows jobs cover both supported native architectures: `x86-64` in `CLANG64` and `arm64` in `CLANGARM64`.

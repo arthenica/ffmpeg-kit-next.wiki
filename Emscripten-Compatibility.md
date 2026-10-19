@@ -11,6 +11,7 @@ Building with a different version is possible but is not covered by the tested m
 
 | FFmpegKitNext | Emscripten | Target | Nix profile |
 | :----: | :----: | :----: | :----: |
+| [9.0.1](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v9.0.1) | 5.0.6 | `wasm32-unknown-emscripten` | `web-wasm32-emscripten` |
 | [9.0.0](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v9.0.0) | 5.0.6 | `wasm32-unknown-emscripten` | `web-wasm32-emscripten` |
 | [8.1.1](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v8.1.1) | 5.0.6 | `wasm32-unknown-emscripten` | `web-wasm32-emscripten` |
 

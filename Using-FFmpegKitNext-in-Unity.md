@@ -39,7 +39,7 @@ com.arthenica:ffmpeg-kit-next:<version>
 
 #### 1.1 Integrate the AAR
 
-Prefer Gradle/Maven integration because it resolves `smart-exception-java`, the runtime dependency declared by the local POM.
+Prefer Gradle/Maven integration because it resolves `smart-exception-java` and `kotlin-stdlib`, the runtime dependencies declared by the local POM.
 
 Enable a custom Gradle template in Unity, then add the local Maven repository and dependency to the Gradle file that resolves app dependencies. Depending on the Unity version, this may be `mainTemplate.gradle`, `launcherTemplate.gradle`, `baseProjectTemplate.gradle` or a settings-level repository template.
 
@@ -54,7 +54,14 @@ dependencies {
 }
 ```
 
-If you copy the generated `ffmpeg-kit-next-<version>.aar` directly into `Assets/Plugins/Android`, make sure `smart-exception-java:0.2.1` and its transitive dependencies are also available to the Unity Android build. Copying only the AAR can fail at runtime with missing `smart-exception` classes.
+If you copy the generated `ffmpeg-kit-next-<version>.aar` directly into `Assets/Plugins/Android`, add both runtime dependencies and their transitive dependencies to the Unity Android build. For `v9.0.1`, the generated POM declares:
+
+```groovy
+implementation 'com.arthenica:smart-exception-java:0.2.1'
+implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
+```
+
+Copying only the AAR can fail at runtime with missing `smart-exception` or Kotlin classes. For other releases, use the versions from the matching generated POM.
 
 #### 1.2 Call FFmpegKit from C#
 
@@ -128,7 +135,7 @@ Add any FFmpeg features you need at build time:
 
 Unity's iOS build target covers both iPhone and iPad devices. There is no separate FFmpegKitNext build script for iPadOS; use the iOS artifacts for iPadOS.
 
-The generated Apple outputs are under `prebuilt`, for example:
+The generated Apple outputs are under `prebuilt`, for example with SDK 26 defaults:
 
 ```text
 prebuilt/bundle-apple-xcframework-ios-12.1/
@@ -138,11 +145,15 @@ prebuilt/bundle-apple-xcframework-visionos-1.0/
 
 Import `ffmpegkit.xcframework` and every generated FFmpeg xcframework it depends on, such as `libavcodec.xcframework`, `libavformat.xcframework`, `libavutil.xcframework`, `libavfilter.xcframework`, `libavdevice.xcframework`, `libswresample.xcframework` and `libswscale.xcframework`. Link every generated external-library framework as well when your build enables optional libraries.
 
-Set Unity's Apple deployment targets to at least:
+Match Unity's Apple deployment targets to the artifacts you built. Starting with `v9.0.1`, the defaults depend on the detected SDK:
 
-- iOS and iPadOS: `12.1`
-- tvOS: `11.0`
-- visionOS: `1.0`
+| Platform | SDK 26 | SDK 27 or newer |
+| :--- | :---: | :---: |
+| iOS / iPadOS | 12.1 | 15.0 |
+| tvOS | 11.0 | 15.0 |
+| visionOS | 1.0 | 1.0 |
+
+If you selected a higher target when building, use that target in Unity as well. Output directory names also reflect the selected target. See [Xcode Compatibility](Xcode-Compatibility).
 
 #### 2.1 Add a native Unity bridge
 

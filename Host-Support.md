@@ -70,4 +70,4 @@ Other direct-script host combinations should be treated as unsupported.
 
 <sup>1</sup> `apple.sh` and `nix-apple.sh` package existing Apple platform frameworks into an umbrella xcframework. They do not compile iOS, tvOS, macOS or visionOS libraries again. Build the platform-specific Apple frameworks first.
 
-<sup>2</sup> Windows builds target the native architecture of the Windows host. `arm64` (`aarch64`) is supported for now; `x86-64` is implemented but not yet tested.
+<sup>2</sup> Windows builds target the native architecture of the Windows host. Use `CLANG64` on an `x86-64` host or `CLANGARM64` on an `arm64` (`aarch64`) host. Both architectures are supported; cross-compilation between them is not supported.

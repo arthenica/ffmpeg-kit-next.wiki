@@ -33,7 +33,7 @@ Specify environment variables as `VARIABLE=VALUE` to override default build opti
 | `-x`, `--xcframework` | Build `xcframework` bundles instead of framework bundles |
 | `--spm` | Create a local `Package.swift` next to `xcframeworks`; requires `-x` |
 | `--jobs=N` | Number of jobs to run, default is auto |
-| `--target=version` | Override minimum tvOS deployment target, default is `11.0` |
+| `--target=version` | Override minimum tvOS deployment target; defaults to `11.0` with SDK 26, or `15.0` with SDK 27+ |
 | `--no-ffmpeg-kit-protocols` | Disable custom `ffkitmem` and `ffkitstream` protocols |
 
 ### Nix Wrapper Options

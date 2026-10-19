@@ -58,7 +58,7 @@ The project root includes platform directories, direct build scripts (`android.s
     - NDK build files under the `jni` folder
     - A `README.md` file
 
-- The `apple` directory includes the files necessary to build the `FFmpegKitNext` Objective-C library for iOS, macOS, iPadOS, tvOS and visionOS. They are:
+- The `apple` directory includes the files necessary to build the `FFmpegKitNext` Objective-C library for iOS, macOS, iPadOS, tvOS and visionOS, together with the C API exported by macOS builds. They are:
     - Configuration files required by `Autotools`
     - A documentation configuration for `doxygen`
     - The library source code inside the `src` folder
@@ -66,9 +66,9 @@ The project root includes platform directories, direct build scripts (`android.s
 
 - The `docs` folder contains the documentation and digital assets.
 
-- The `flutter` folder contains the files of the `flutter` plugin, which supports the `Android`, `iOS`, `macOS` and `Linux` platforms.
+- The `flutter` folder contains the files of the `flutter` plugin, which supports the `Android`, `iOS`, `iPadOS`, `macOS`, `Linux` and `Windows` platforms.
 
-- The `linux` directory includes the files necessary to build the `FFmpegKitNext` C++ library for Linux. These files are:
+- The `linux` directory includes the files necessary to build the `FFmpegKitNext` C/C++ library for Linux. These files are:
     - Configuration files required by `Autotools`
     - A documentation configuration for `doxygen`
     - The library source code inside the `src` folder

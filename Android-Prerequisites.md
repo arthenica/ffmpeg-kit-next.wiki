@@ -23,6 +23,7 @@ The `android-r27d` profile provides the Android toolchain and host build tools u
 - Android NDK r27d, `27.3.13750724`
 - CMake `3.22.1`
 - JDK `17`
+- Build-time tools compiler (`HOST_CC`): Clang, supplied by the profile
 - Common build tools such as `autoconf`, `automake`, `libtool`, `pkg-config`, `gettext`, `cmake`, `bison`, `meson`, `ninja`, `nasm`, `yasm`, `gperf`, `python3`, `perl`, `ruby`, `make`, `patch`, `curl`, `wget`, `git`, `zip`, `unzip`, `tar`, `gzip` and `xz`
 
 No separate Android SDK, Android NDK, CMake, JDK or host build-tool installation is normally required when using this profile.
@@ -54,7 +55,9 @@ Install the host build tools used by the scripts. Package names vary by operatin
 bash git curl wget zip unzip tar gzip xz make sed grep which autoconf automake libtool pkg-config gettext cmake bison meson ninja nasm yasm gperf python3 perl ruby patch file find doxygen
 ```
 
-Also install a host C/C++ compiler: Xcode Command Line Tools on macOS, or `gcc`/`clang` on Linux.
+The build-time tools compiler (`HOST_CC`) builds executables that run on the build machine. It defaults to `clang` from the active `PATH`: Xcode Command Line Tools supplies it on macOS; for direct Linux builds, install your distribution's `clang` package. The scripts select it before adding the NDK to `PATH`.
+
+To select another build-time tools compiler, set `HOST_CC` to its executable before building, for example `export HOST_CC=/usr/bin/gcc` on Linux. The NDK compiler still builds the Android libraries.
 
 Some optional external libraries have extra host-package requirements:
 

@@ -20,6 +20,7 @@ Install:
 
 - Emscripten SDK
 - CMake
+- A build-time tools compiler (`HOST_CC`), defaulting to `clang`
 - The host build tools used by the scripts
 
 `./web.sh` locates the Emscripten toolchain on `PATH` only. It does not read `EMSDK` and does not fall back to a known install location, so the SDK must be installed, activated and put on `PATH` in the shell that runs the build.
@@ -50,13 +51,15 @@ emcc em++ emar emranlib emstrip emnm emcmake emmake emconfigure
 
 See [Emscripten Compatibility](Emscripten-Compatibility) for the Emscripten version each release is tested with. `./web.sh` uses whatever version is on `PATH`, so verify it with `emcc --version` before building.
 
+The build-time tools compiler (`HOST_CC`) builds executables that run on the build machine. The scripts default to `clang` from the active `PATH`, and the Nix profile supplies Clang for this role. For a direct build, install Clang or set `HOST_CC` to a suitable C compiler. Emscripten's `emcc` remains the compiler for WebAssembly libraries.
+
 Package names vary by operating system and package manager, but the tools are:
 
 ```
 bash git curl wget zip unzip tar gzip xz make sed grep which autoconf automake libtool pkg-config gettext cmake bison meson ninja python3 perl ruby patch file find gawk rsync texinfo
 ```
 
-**Dynamic linking requires GNU Libtool 2.5.4 or newer.** This version added Emscripten shared-library support. Older versions, including Libtool 2.4.7 supplied by Ubuntu 24.04, can fall back to building `libffmpegkit.a` even when dynamic linking is selected. The resulting bundle is incomplete because `libffmpegkit.so` and the generated `libffmpegkit.js`/`libffmpegkit.wasm` runtime are missing.
+**Dynamic linking requires GNU Libtool 2.5.4 or newer.** This version added Emscripten shared-library support. Older versions, including Libtool 2.4.7 supplied by Ubuntu 24.04, can fall back to building `libffmpegkit.a` even when dynamic linking is selected. Starting with `v9.0.1`, the scripts reject that result and fail the build when the required `libffmpegkit.so` or generated `libffmpegkit.js`/`libffmpegkit.wasm` runtime is missing or empty.
 
 Check the host tool version before building. The `web-wasm32-emscripten` Nix profile already supplies a suitable Libtool version.
 

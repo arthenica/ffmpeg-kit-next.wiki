@@ -15,7 +15,7 @@ For previous releases, see:
 
 |        |     main      |  development  |
 | :----: |:-------------:|:-------------:|
-| [FFmpeg](https://github.com/arthenica/FFmpeg) | v9.0.1 | v9.0.1 |
+| [FFmpeg](https://github.com/arthenica/FFmpeg) | v9.0.2 | v9.0.2 |
 | [chromaprint](https://github.com/arthenica/chromaprint) | v1.6.0 | v1.6.0 |
 | [cpu-features](https://github.com/arthenica/cpu_features) | v0.11.0 | v0.11.0 |
 | [dav1d](https://github.com/arthenica/dav1d) | 1.5.3 | 1.5.3 |

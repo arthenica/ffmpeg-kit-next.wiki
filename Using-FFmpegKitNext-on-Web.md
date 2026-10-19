@@ -44,7 +44,7 @@ Most API calls boot the WebAssembly runtime automatically. Initialize explicitly
 await FFmpegKitConfig.init(false);
 ```
 
-Call `uninit()` when you want to terminate the worker and release the WebAssembly heap. A later API call starts a fresh runtime.
+Call `uninit()` when you want to terminate the worker and release the WebAssembly heap. A later API call starts a fresh runtime unless permanent `shutdown()` has been requested. See the shutdown section below.
 
 ```js
 await FFmpegKitConfig.uninit();
@@ -195,3 +195,18 @@ The Web build supports two linkage modes:
 - Static linkage is enabled with `--static`. FFmpeg libraries are linked into one main WebAssembly module.
 
 Choose the mode when building the local package. Application code imports the same JavaScript API in both modes.
+
+## 9. Permanent Shutdown
+
+`v9.0.1` adds permanent shutdown for the lifetime of the page:
+
+```js
+const finished = await FFmpegKitConfig.shutdown(5000);
+const shutdownStarted = FFmpegKitConfig.isShutdown();
+```
+
+The timeout is a total native wait budget in milliseconds: `0` makes a nonblocking worker round trip, a positive value bounds the native wait, and a negative value waits indefinitely. `false` means work remains; call again to wait longer. `isShutdown()` is synchronous and reports whether shutdown was requested, rather than whether it finished.
+
+Stop submissions and stream writers first. Shutdown requests FFmpeg cancellation, closes streams, disables redirection and drops pending log/statistics messages. FFprobe/media-information work cannot be cancelled. Required results and output should be collected before shutdown because completion delivery is not guaranteed; new executions fail without completion callbacks.
+
+The worker remains available until `uninit()`. After shutdown, `uninit()` releases the worker and WebAssembly heap permanently; subsequent calls cannot start another runtime on the same page.

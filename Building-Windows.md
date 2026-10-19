@@ -4,7 +4,7 @@ Before building, review [Windows Prerequisites](Windows-Prerequisites). For step
 
 Nix is the recommended build environment on the other platforms, but it does not provide a native Windows build toolchain, so it is not used here. Windows is built directly under MSYS2.
 
-Only `arm64` (`aarch64`) is supported for now. `x86-64` is implemented but not yet tested and will be fully enabled in a future release.
+Both `arm64` (`aarch64`) and `x86-64` are supported. Use `CLANGARM64` on an `arm64` Windows host or `CLANG64` on an `x86-64` Windows host. Other MSYS2 environments and cross-compilation between these architectures are not supported. The x86-64 build requires `nasm`; see [Windows Prerequisites](Windows-Prerequisites).
 
 ### Build
 
@@ -14,7 +14,7 @@ Run the wrapper from an MSYS2 shell in the project root:
 ./windows.sh
 ```
 
-This compiles the native `FFmpeg` and `FFmpegKitNext` shared libraries together with the `C++` API for the architecture of the host machine. Building `arm64` libraries requires an `arm64` Windows host.
+This compiles the native `FFmpeg` and `FFmpegKitNext` shared libraries together with the `C` and `C++` APIs for the architecture selected by the matching MSYS2 environment. Building `arm64` libraries requires an `arm64` Windows host; building `x86-64` libraries requires an `x86-64` Windows host.
 
 `FFmpegKitNext` does not publish binaries; building it yourself is the only way to use it.
 

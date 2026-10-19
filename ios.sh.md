@@ -33,8 +33,8 @@ Specify environment variables as `VARIABLE=VALUE` to override default build opti
 | `-x`, `--xcframework` | Build `xcframework` bundles instead of framework bundles |
 | `--spm` | Create a local `Package.swift` next to `xcframeworks`; requires `-x` |
 | `--jobs=N` | Number of jobs to run, default is auto |
-| `--target=version` | Override minimum iOS deployment target, default is `12.1` |
-| `--mac-catalyst-target=version` | Override minimum Mac Catalyst deployment target. Modern Xcode SDKs default to `14.0` |
+| `--target=version` | Override minimum iOS/iPadOS deployment target; defaults to `12.1` with SDK 26, or `15.0` with SDK 27+ |
+| `--mac-catalyst-target=version` | Override minimum Mac Catalyst deployment target; defaults to `14.0` with SDK 26, or `15.0` with SDK 27+ |
 | `--no-ffmpeg-kit-protocols` | Disable custom `ffkitmem` and `ffkitstream` protocols |
 
 ### Nix Wrapper Options

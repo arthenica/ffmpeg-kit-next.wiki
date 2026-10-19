@@ -11,9 +11,9 @@ Download and install MSYS2 from [msys2.org](https://www.msys2.org/).
 Use the native installer for the Windows host:
 
 - `arm64` Windows host: install the ARM64 MSYS2 package and use the `CLANGARM64` shell.
-- `x86-64` Windows host: use the `CLANG64` shell for experimental `x86-64` builds. `x86-64` support is implemented but not yet tested.
+- `x86-64` Windows host: install the x86-64 MSYS2 package and use the `CLANG64` shell.
 
-Do not run the build from the plain `MSYS` shell. It provides POSIX host tools, not the MinGW-w64 compiler environment used to produce native Windows DLLs.
+The build requires `CLANG64` or `CLANGARM64` and rejects plain `MSYS`, `MINGW64` and `UCRT64`. Select the environment matching the native host architecture; the scripts do not cross-compile between Windows architectures.
 
 ### 2. Update MSYS2
 
@@ -39,18 +39,27 @@ echo "$MINGW_PACKAGE_PREFIX"
 clang --version
 ```
 
-For supported `arm64` builds, the values should identify `CLANGARM64`, and `MINGW_PACKAGE_PREFIX` should be `mingw-w64-clang-aarch64`.
+For `arm64` builds, the values should identify `CLANGARM64`, and `MINGW_PACKAGE_PREFIX` should be `mingw-w64-clang-aarch64`. For `x86-64` builds, they should identify `CLANG64` and `mingw-w64-clang-x86_64`.
 
 ### 4. Install Required Packages
 
-Install the compiler, `pkg-config` implementation and mandatory host build tools:
+Install the compiler, LLVM linker and binutils, `pkg-config` implementation and mandatory host build tools:
 
 ```bash
-pacman -S --needed ${MINGW_PACKAGE_PREFIX}-clang ${MINGW_PACKAGE_PREFIX}-pkgconf make autoconf \
+pacman -S --needed ${MINGW_PACKAGE_PREFIX}-clang ${MINGW_PACKAGE_PREFIX}-lld \
+  ${MINGW_PACKAGE_PREFIX}-llvm ${MINGW_PACKAGE_PREFIX}-pkgconf make autoconf \
   automake libtool git curl rsync pkg-config
 ```
 
 The `${MINGW_PACKAGE_PREFIX}` variable is set by MSYS2. It selects packages for the active MinGW environment, such as `mingw-w64-clang-aarch64` in `CLANGARM64`.
+
+For `x86-64`, `nasm` is mandatory even when no optional libraries are enabled:
+
+```bash
+pacman -S --needed ${MINGW_PACKAGE_PREFIX}-nasm
+```
+
+The script checks for it before downloading or building libraries. `arm64` builds do not require it.
 
 ### 5. Optional Library Tooling
 
@@ -59,12 +68,6 @@ Some optional external libraries need additional tools. Install these when you e
 ```bash
 pacman -S --needed ${MINGW_PACKAGE_PREFIX}-meson ${MINGW_PACKAGE_PREFIX}-ninja \
   ${MINGW_PACKAGE_PREFIX}-cmake ${MINGW_PACKAGE_PREFIX}-cmake-cmcldeps gperf bison gettext-devel autogen gtk-doc patch
-```
-
-Install `nasm` only when experimenting with `x86-64` builds or libraries that require x86 assembly:
-
-```bash
-pacman -S --needed nasm
 ```
 
 Use the `${MINGW_PACKAGE_PREFIX}-` builds of `meson`, `ninja` and `cmake`. The plain MSYS versions run as POSIX host tools and can fail inside a MinGW build with Python or executable-format errors.

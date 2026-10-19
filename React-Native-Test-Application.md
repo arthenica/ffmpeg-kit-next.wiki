@@ -1,4 +1,4 @@
-The [FFmpegKitNext Test](https://github.com/arthenica/ffmpeg-kit-next-test) project includes a React Native test application that demonstrates how `FFmpegKitNext` can be used in a `React Native` application.
+The [FFmpegKitNext Test](https://github.com/arthenica/ffmpeg-kit-next-test) project includes two React Native test applications: a [JavaScript application](https://github.com/arthenica/ffmpeg-kit-next-test/tree/v9.0.1/react-native/js) and a [TypeScript application](https://github.com/arthenica/ffmpeg-kit-next-test/tree/v9.0.1/react-native/tsx). Both consume the same local plugin and provide the same tabs and examples; they differ in source language.
 
 <br/>
 

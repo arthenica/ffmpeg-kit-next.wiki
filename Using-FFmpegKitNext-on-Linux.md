@@ -1,6 +1,8 @@
 This page shows how to use `FFmpegKitNext` from a Linux `C++` application after the Linux headers and shared libraries
 have already been added to the application.
 
+Starting with `v9.0.1`, Linux also exports a C API through `ffmpegkit_c.h`. C applications can use that header from the same native bundle; the examples below use the C++ API. See the [C API header](https://github.com/arthenica/ffmpeg-kit-next/blob/v9.0.1/linux/src/ffmpegkit_c.h) for the exported functions and ownership rules.
+
 ## 1. Include the API
 
 Use the headers for the features you need:
@@ -196,7 +198,20 @@ FFmpegKit::cancel(session->getSessionId());
 FFmpegKit::cancel();
 ```
 
-## 6. Configure Logs and Callbacks
+## 6. Permanent Shutdown
+
+`v9.0.1` adds permanent library shutdown for final application teardown. Stop submitting work and stop stream writers first. Call the blocking API from a background thread:
+
+```cpp
+bool finished = FFmpegKitConfig::shutdown(5000);
+bool shutdownStarted = FFmpegKitConfig::isShutdown();
+```
+
+The timeout is a total wait budget in milliseconds: `0` does not wait, a positive value bounds the wait, and a negative value waits indefinitely. If shutdown returns `false`, call it again to wait longer. `isShutdown()` reports that shutdown has started, even while work remains.
+
+Shutdown requests cancellation of running FFmpeg sessions, closes streams and disables redirection. Running FFprobe/media-information work cannot be cancelled. Results, full output and completion callbacks are not guaranteed during shutdown; cancel and wait for any results you need beforehand. New executions fail without completion callbacks, and the library cannot restart after shutdown.
+
+## 7. Configure Logs and Callbacks
 
 Redirection is enabled by default. With redirection enabled, sessions collect logs and statistics, global/session
 callbacks receive messages and media information parsing works.
@@ -256,7 +271,7 @@ FFmpegKitConfig::setLogRedirectionStrategy(
 Use `FFmpegKitConfig::disableRedirection()` only when you want `FFmpeg` and `FFprobe` output to go directly to `stderr`
 and you do not need logs, statistics callbacks, or `getMediaInformation`.
 
-## 7. Use Fonts with drawtext
+## 8. Use Fonts with drawtext
 
 The `drawtext` filter requires a Linux build that includes `freetype` and `harfbuzz`. Registering directories and using
 font family names additionally requires `fontconfig`.
@@ -290,7 +305,7 @@ If your application ships a custom `fonts.conf`, point `fontconfig` to that conf
 int result = FFmpegKitConfig::setFontconfigConfigurationPath("/opt/myapp/fontconfig");
 ```
 
-## 8. Use In-Memory Input and Output
+## 9. Use In-Memory Input and Output
 
 `FFmpegKitInputBuffer` and `FFmpegKitOutputBuffer` expose finite, seekable in-memory resources through `ffkitmem:`
 URLs. They are useful when you already have bytes in memory or want the encoded output as bytes without writing a
@@ -324,7 +339,7 @@ output->close();
 `fromBytes(data, size, extension)` is available when your input is already in a raw byte pointer. `create(extension,
 initialCapacity, maxCapacity)` lets you control the output buffer capacity.
 
-## 9. Use Streaming Input and Output
+## 10. Use Streaming Input and Output
 
 `FFmpegKitStreamInput` and `FFmpegKitStreamOutput` expose non-seekable memory-backed streams through `ffkitstream:`
 URLs. Use them for producer/consumer flows. Use `ffkitmem:` instead when the format needs seeking.
@@ -364,7 +379,9 @@ streamOutput->close();
 A stream `read(maxBytes, timeoutMs)` returns `nullptr` on timeout and an empty vector at EOF. Read output while the
 session runs if the produced data may exceed the stream capacity.
 
-## 10. Use Named Pipes
+## 11. Use Named Pipes
+
+Named-pipe helpers are deprecated in `v9.0.1`. Prefer [input/output buffers](FFmpegKit-Memory-Protocol) for finite data or [streams](FFmpegKit-Stream-Protocol) for incremental data. The examples below are retained for existing named-pipe integrations.
 
 Use a named pipe when you need a filesystem path that another part of your application can write to while `FFmpeg`
 reads from it.
@@ -397,7 +414,7 @@ if (pipePath != nullptr) {
 
 Close every pipe created with `registerNewFFmpegPipe()` after the command and writer finish.
 
-## 11. Runtime Diagnostics
+## 12. Runtime Diagnostics
 
 Use the configuration and package helpers to inspect the runtime your application loaded.
 
@@ -436,7 +453,7 @@ FFmpegKitConfig::ignoreSignal(SignalPipe);
 FFmpegKitConfig::ignoreSignal(SignalXcpu);
 ```
 
-## 12. Test Application
+## 13. Test Application
 
 For runnable Linux examples, see the test applications in the [ffmpeg-kit-next-test](https://github.com/arthenica/ffmpeg-kit-next-test) project. It contains C++ examples for command execution, audio/video operations, subtitles, pipes, concurrent execution, HTTPS,
 `ffkitmem:`/`ffkitstream:` protocols, media information parsing and other runtime API features.
