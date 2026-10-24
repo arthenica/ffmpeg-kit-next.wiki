@@ -2,11 +2,15 @@ All notable changes to this project will be documented in this file.
 
 ## [development](https://github.com/arthenica/ffmpeg-kit-next/tree/development)
 
+## [FFmpegKitNext v9.0.2](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v9.0.2) - 24-10-2026
+- Fixes [#85](https://github.com/arthenica/ffmpeg-kit-next/issues/85)
+- Deprecates named pipes in Flutter and React Native in favour of FFmpegKit input/output buffers and streams
+
 ## [FFmpegKitNext v9.0.1](https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v9.0.1) - 18-10-2026
 - Updated to FFmpeg v9.0.2
 - Adds Windows support (arm64 and x86_64) to Flutter
 - Introduces a flat C API for Linux and macOS
-- Deprecates named pipes across all platforms in favour of FFmpegKit input/output buffers and streams
+- Deprecates named pipes across all native platforms in favour of FFmpegKit input/output buffers and streams
 - Adds a shutdown API across all platforms
 - Aligns the execute() methods of FFmpegKit and FFprobeKit across all platforms
 - Fixes issues [#41](https://github.com/arthenica/ffmpeg-kit-next/issues/41), [#47](https://github.com/arthenica/ffmpeg-kit-next/issues/47), [#62](https://github.com/arthenica/ffmpeg-kit-next/issues/62), [#66](https://github.com/arthenica/ffmpeg-kit-next/issues/66) and [#77](https://github.com/arthenica/ffmpeg-kit-next/issues/77)

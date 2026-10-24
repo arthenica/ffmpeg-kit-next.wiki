@@ -497,7 +497,7 @@ Close every `FFmpegKitInputBuffer`, `FFmpegKitOutputBuffer`, `FFmpegKitStreamInp
 
 ## 11. Use Named Pipes
 
-Named-pipe helpers are deprecated in `v9.0.1`. Prefer [input/output buffers](FFmpegKit-Memory-Protocol) for finite data or [streams](FFmpegKit-Stream-Protocol) for incremental data. The examples below are retained for existing named-pipe integrations.
+Named-pipe helpers are deprecated in `v9.0.2`. Prefer [input/output buffers](FFmpegKit-Memory-Protocol) for finite data or [streams](FFmpegKit-Stream-Protocol) for incremental data. The examples below are retained for existing named-pipe integrations.
 
 Named pipes are useful when FFmpeg should read from or write to a path while another part of the app supplies the bytes.
 

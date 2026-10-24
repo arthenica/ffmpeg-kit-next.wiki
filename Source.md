@@ -5,11 +5,12 @@ released version.
 
 The `main` branch includes the latest frozen source release. Therefore, there is no separate page for it.
 
-Development branches are omitted because they are continuously being worked on and do not represent frozen source
-releases.
+The `development` branch is omitted because it is continuously being worked on and does not represent a frozen source
+release.
 
 | FFmpegKitNext release | FFmpeg release | Source page |
 | :--- | :--- | :--- |
+| `v9.0.2` | `9.0.2` | [Source v9.0.2](Source-v9.0.2) |
 | `v9.0.1` | `9.0.2` | [Source v9.0.1](Source-v9.0.1) |
 | `v9.0.0` | `9.0.1` | [Source v9.0.0](Source-v9.0.0) |
 | `v8.1.1` | `8.1.2` | [Source v8.1.1](Source-v8.1.1) |

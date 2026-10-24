@@ -1,6 +1,6 @@
 `FFmpegKitNext` executes `ffmpeg` and `ffprobe` commands directly. It does not run commands through a shell, so shell features such as starting another process and piping its output into `ffmpeg` or `ffprobe` are not supported inside `execute()` calls.
 
-Starting with `v9.0.1`, named-pipe helpers such as `registerNewFFmpegPipe` and `closeFFmpegPipe` are deprecated. For new integrations, use [FFmpegKit input/output buffers](FFmpegKit-Memory-Protocol) for finite in-memory data or [FFmpegKit streams](FFmpegKit-Stream-Protocol) for producer/consumer flows. The named-pipe examples below are retained for existing integrations.
+Named-pipe helpers such as `registerNewFFmpegPipe` and `closeFFmpegPipe` are deprecated in the native APIs starting with `v9.0.1` and in Flutter and React Native starting with `v9.0.2`. For new integrations, use [FFmpegKit input/output buffers](FFmpegKit-Memory-Protocol) for finite in-memory data or [FFmpegKit streams](FFmpegKit-Stream-Protocol) for producer/consumer flows. The named-pipe examples below are retained for existing integrations.
 
 For example, the following command will fail if passed to an `execute()` method:
 
@@ -100,7 +100,7 @@ Use the `ffkitmem:` protocol for finite in-memory input/output or the `ffkitstre
 
 ### Flutter / React Native
 
-On platforms that support named pipes, `FFmpegKitNext` plugins for Flutter and React Native also provide a `writeToPipe` method on the `FFmpegKitConfig` class. Existing integrations can use it instead of starting another process to feed data into a pipe. Prefer buffers or streams for new code because named-pipe helpers are deprecated.
+On platforms that support named pipes, `FFmpegKitNext` plugins for Flutter and React Native also provide a `writeToPipe` method on the `FFmpegKitConfig` class. Existing integrations can use it instead of starting another process to feed data into a pipe. All three methods (`registerNewFFmpegPipe`, `closeFFmpegPipe` and `writeToPipe`) are deprecated in both plugins starting with `v9.0.2`; prefer buffers or streams for new code.
 
 Flutter on Windows does not support named pipes: `registerNewFFmpegPipe()` returns `null`, `closeFFmpegPipe()` does nothing, and `writeToPipe()` reports a `NOT_SUPPORTED` platform error.
 

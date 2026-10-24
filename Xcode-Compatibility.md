@@ -15,6 +15,25 @@ The following table shows the default minimum deployment targets by `FFmpegKitNe
 </thead>
 <tbody>
 <tr>
+<td align="center" rowspan="2"><a href="https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v9.0.2">9.0.2</a></td>
+<td align="center">27.x</td>
+<td align="center">15.0</td>
+<td align="center">15.0</td>
+<td align="center">15.0</td>
+<td align="center">11.0</td>
+<td align="center">15.0</td>
+<td align="center">1.0</td>
+</tr>
+<tr>
+<td align="center">26.x</td>
+<td align="center">12.1</td>
+<td align="center">12.1</td>
+<td align="center">14.0</td>
+<td align="center">10.15</td>
+<td align="center">11.0</td>
+<td align="center">1.0</td>
+</tr>
+<tr>
 <td align="center" rowspan="2"><a href="https://github.com/arthenica/ffmpeg-kit-next/releases/tag/v9.0.1">9.0.1</a></td>
 <td align="center">27.x</td>
 <td align="center">15.0</td>
@@ -98,8 +117,8 @@ The following table shows the default minimum deployment targets by `FFmpegKitNe
 
 ## Notes
 
-- The `v9.0.1` rows describe build-script defaults for the SDKs supplied by Xcode 26.x and 27.x. SDK 27 or newer requires the higher iOS, Mac Catalyst, macOS and tvOS targets because of libc++; do not override them with the older defaults.
-- The [Apple build workflows in v9.0.1](https://github.com/arthenica/ffmpeg-kit-next/blob/v9.0.1/.github/workflows/ios-build-scripts.yml) pin Xcode `26.6`. The `xcode26` Nix profile also accepts newer Xcode installations, so its name does not determine the SDK or deployment targets.
+- The `v9.0.1` and `v9.0.2` rows describe build-script defaults for the SDKs supplied by Xcode 26.x and 27.x. SDK 27 or newer requires the higher iOS, Mac Catalyst, macOS and tvOS targets because of libc++; do not override them with the older defaults.
+- The [Apple build workflows in v9.0.2](https://github.com/arthenica/ffmpeg-kit-next/blob/v9.0.2/.github/workflows/ios-build-scripts.yml) pin Xcode `26.6`. The `xcode26` Nix profile also accepts newer Xcode installations, so its name does not determine the SDK or deployment targets.
 - iPadOS uses the same build target and minimum version as iOS.
 - Mac Catalyst uses a separate minimum target from iOS.
 - The Apple umbrella build supports overriding these defaults with `--ios-target`, `--mac-catalyst-target`, `--macos-target`, `--tvos-target`, and `--visionos-target`.
